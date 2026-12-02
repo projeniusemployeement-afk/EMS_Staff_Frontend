@@ -1,0 +1,127 @@
+.staff-support {
+  color: #17243a;
+}
+
+.support-grid {
+  width: 100%;
+}
+
+.support-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+
+.support-options article {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #dce3ed;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(23 36 58 / 4%);
+}
+
+.support-options article > i {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #e8efff;
+  color: #285fc4;
+  font-size: 17px;
+  font-style: normal;
+}
+
+.support-options h2 {
+  margin: 14px 0 7px;
+  color: #17243a;
+  font-size: 16px;
+}
+
+.support-options article > p {
+  margin: 0 0 12px;
+  color: #526176;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.support-options article > a {
+  color: #285fc4;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.support-options article > a:hover {
+  color: #1e4fae;
+  text-decoration: underline;
+}
+
+.support-options article > small {
+  display: block;
+  margin-top: 8px;
+  color: #526176;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.support-options details {
+  padding: 13px 0;
+  border-top: 1px solid #dce3ed;
+  color: #17243a;
+}
+
+.support-options summary {
+  color: #17243a;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.support-options details p {
+  margin: 8px 0 0;
+  color: #526176;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.portal-layout[data-theme="dark"] .staff-support .support-options article {
+  border-color: #35465f;
+  background: #172337;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 12%);
+}
+
+.portal-layout[data-theme="dark"] .staff-support .support-options article > i {
+  color: #c4d5ff;
+  background: #26395c;
+}
+
+.portal-layout[data-theme="dark"] .staff-support .support-options h2,
+.portal-layout[data-theme="dark"] .staff-support .support-options details,
+.portal-layout[data-theme="dark"] .staff-support .support-options summary {
+  color: #e4ebf5;
+}
+
+.portal-layout[data-theme="dark"] .staff-support .support-options article > p,
+.portal-layout[data-theme="dark"] .staff-support .support-options article > small,
+.portal-layout[data-theme="dark"] .staff-support .support-options details p {
+  color: #c2cede;
+}
+
+.portal-layout[data-theme="dark"] .staff-support .support-options article > a {
+  color: #a9c2ff;
+}
+
+.portal-layout[data-theme="dark"] .staff-support .support-options details {
+  border-color: #35465f;
+}
+
+@media (max-width: 760px) {
+  .support-options {
+    grid-template-columns: 1fr;
+  }
+}

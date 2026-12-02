@@ -1,0 +1,56 @@
+.staff-modal__backdrop {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #14213a78;
+}
+
+.staff-modal {
+  width: min(440px,100%);
+  max-height: min(90vh,760px);
+  overflow-y: auto;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 20px 65px #101d3540;
+  overflow: hidden;
+}
+
+.staff-modal>header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 20px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.staff-modal h2 {
+  margin: 0;
+  color: #26364d;
+  font-size: 14px;
+}
+
+.staff-modal>header button {
+  border: 0;
+  background: none;
+  color: #7d899b;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.staff-modal__body {
+  padding: 20px;
+  color: #617087;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.staff-modal>footer {
+  padding: 13px 20px;
+  border-top: 1px solid #edf0f4;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

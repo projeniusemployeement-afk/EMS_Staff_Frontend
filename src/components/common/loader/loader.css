@@ -1,0 +1,23 @@
+.staff-loader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  color: #738198;
+  font-size: 10px;
+}
+
+.staff-loader__spinner {
+  width: 17px;
+  height: 17px;
+  border: 2px solid #dfe6f2;
+  border-top-color: #5876d1;
+  border-radius: 50%;
+  animation: staff-loader-spin .75s linear infinite;
+}
+
+@keyframes staff-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

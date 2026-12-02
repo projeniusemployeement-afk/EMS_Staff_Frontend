@@ -1,0 +1,187 @@
+.staff-attendance {
+  color: #1c2b41;
+}
+
+.attendance-today {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 23px;
+  border-radius: 12px;
+  background: linear-gradient(110deg,#eaf0ff,#f4f6ff);
+  border: 1px solid #e1e8fa;
+}
+
+.attendance-today h2 {
+  margin: 9px 0 5px;
+  font-size: 17px;
+}
+
+.attendance-today p {
+  margin: 0;
+  color: #7c8aa0;
+  font-size: 10px;
+}
+
+.attendance-today>a {
+  padding: 10px 14px;
+  border-radius: 7px;
+  background: #4569d5;
+  color: white;
+  text-decoration: none;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.attendance-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0 14px;
+}
+
+.attendance-toolbar h2 {
+  margin: 0;
+  color: var(--portal-copy);
+  font-size: 16px;
+}
+
+/* Keep the title visually aligned with the shared summary month control. */
+.attendance-toolbar {
+  align-items: center;
+  margin: 22px 0 12px;
+  gap: 16px;
+}
+.attendance-toolbar h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.attendance-kpis {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.attendance-kpis article {
+  position: relative;
+  padding: 17px;
+  border: 1px solid #e8edf4;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.attendance-kpis i {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: #6683d8;
+  font-style: normal;
+  font-size: 18px;
+}
+
+.attendance-kpis small,.attendance-kpis b,.attendance-kpis span {
+  display: block;
+}
+
+.attendance-kpis small {
+  color: #52637a;
+  font-size: 11px;
+  letter-spacing: .09em;
+}
+
+.attendance-kpis b {
+  margin: 9px 0 4px;
+  font-size: 23px;
+}
+
+.attendance-kpis span {
+  color: #5f7086;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.attendance-recent {
+  padding: 19px;
+}
+
+.attendance-recent h2 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.attendance-recent p {
+  margin: 4px 0 12px;
+  color: #96a1b0;
+  font-size: 9px;
+}
+
+.attendance-rows>div {
+  display: grid;
+  grid-template-columns: minmax(75px,1fr) minmax(92px,1fr) minmax(100px,1fr) 110px;
+  align-items: center;
+  padding: 12px 5px;
+  border-top: 1px solid #eff1f5;
+  color: #647288;
+  font-size: 12px;
+}
+
+.attendance-rows b {
+  color: #50856a;
+  font-weight: 600;
+}
+
+.attendance-status--grace {
+  color: #3659aa !important;
+}
+
+.attendance-status--delayed {
+  color: #865713 !important;
+}
+
+.attendance-status--present { color: #2f7655 !important; }
+
+.attendance-date {
+  color: #3c4e67;
+  font-weight: 650;
+}
+
+.attendance-config-note { margin: 0 0 12px; color: var(--portal-muted); font-size: 11px; }
+
+@media (max-width:600px) {
+  .attendance-today {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .attendance-kpis {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .attendance-kpis article {
+    padding: 14px;
+  }
+  .attendance-rows>div {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 6px;
+    font-size: 11px;
+  }
+  .attendance-rows b { display: inline-block; justify-self: start; }
+  .attendance-toolbar { align-items: flex-start; }
+}
+
+@media (max-width:380px) {
+  .attendance-toolbar { flex-direction: column; align-items: stretch; }
+}
+
+@media (max-width:600px) {
+  .attendance-toolbar { flex-direction: column; align-items: stretch; }
+}
+
+@media (min-width:601px) and (max-width:950px) {
+  .attendance-kpis { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

@@ -1,0 +1,147 @@
+.staff-history {
+  color: #1c2b41;
+}
+
+.history-summary {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 11px;
+  margin-bottom: 16px;
+}
+
+.history-summary article {
+  padding: 15px 17px;
+  border: 1px solid #e8edf4;
+  border-radius: 9px;
+  background: white;
+}
+
+.history-summary small {
+  display: block;
+  color: #96a1b0;
+  font-size: 8px;
+  letter-spacing: .1em;
+}
+
+.history-summary strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 22px;
+}
+
+.history-card {
+  padding: 18px;
+}
+
+.history-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 16px;
+}
+
+.history-toolbar h2 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.history-toolbar p {
+  margin: 4px 0 0;
+  color: #8f9aab;
+  font-size: 9px;
+}
+
+.history-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #7d8a9b;
+  font-size: 9px;
+}
+
+.history-toolbar input {
+  height: 32px;
+  border: 1px solid #e1e6ee;
+  border-radius: 6px;
+  padding: 0 8px;
+  color: #4b5a70;
+  font: inherit;
+}
+
+.history-table-wrap {
+  overflow: auto;
+}
+
+.history-table-wrap table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+}
+
+.history-location-coordinates {
+  display: block;
+  margin-top: 4px;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.history-table-wrap th {
+  text-align: left;
+  padding: 10px;
+  color: #9ba6b4;
+  font-size: 8px;
+  letter-spacing: .1em;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.history-table-wrap td {
+  padding: 13px 10px;
+  color: #57667c;
+  font-size: 10px;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.history-table-wrap tbody tr:last-child td {
+  border: 0;
+}
+
+.history-badge {
+  padding: 5px 8px;
+  border-radius: 20px;
+  font-size: 8px;
+}
+
+.history-badge.present {
+  background: #e8f6ef;
+  color: #408b67;
+}
+
+.history-badge.delayed {
+  background: #fff2df;
+  color: #ba8132;
+}
+
+.history-badge.grace {
+  background: #edf2ff;
+  color: #5775c5;
+}
+
+.history-empty {
+  text-align: center;
+  padding: 40px !important;
+  color: #97a2b0 !important;
+}
+
+@media (max-width:700px) {
+  .history-summary {
+    grid-template-columns: repeat(2,1fr);
+  }
+  .history-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .history-card {
+    padding: 14px;
+  }
+}

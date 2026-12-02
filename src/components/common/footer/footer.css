@@ -1,0 +1,21 @@
+.portal-footer {
+  padding: 14px 38px 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #96a0af;
+  font-size: 9px;
+  border-top: 1px solid #e9edf3;
+  background: #fff;
+}
+
+.portal-footer span:last-child {
+  color: #adb5c1;
+}
+
+@media (max-width:600px) {
+  .portal-footer {
+    padding: 13px 15px 78px;
+    flex-direction: column;
+  }
+}

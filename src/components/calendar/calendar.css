@@ -1,0 +1,153 @@
+.staff-calendar {
+  color: #1c2b41;
+}
+
+.calendar-card {
+  padding: 19px;
+}
+
+.calendar-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.calendar-toolbar button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #e2e7ef;
+  border-radius: 6px;
+  background: #fff;
+  color: #65748a;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.calendar-toolbar h2 {
+  margin: 0 auto 0 4px;
+  font-size: 14px;
+}
+
+.calendar-toolbar .calendar-today {
+  width: auto;
+  padding: 0 10px;
+  font-size: 10px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  border-top: 1px solid #edf0f4;
+  border-left: 1px solid #edf0f4;
+}
+
+.calendar-grid>b {
+  padding: 10px 4px;
+  text-align: center;
+  color: #929eae;
+  font-size: 10px;
+  font-weight: 700;
+  border-right: 1px solid #edf0f4;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.calendar-day {
+  position: relative;
+  min-height: 83px;
+  padding: 8px;
+  border-right: 1px solid #edf0f4;
+  border-bottom: 1px solid #edf0f4;
+  box-sizing: border-box;
+  color: #53637a;
+  font-size: 11px;
+}
+
+.calendar-day.is-blank {
+  background: #fafbfd;
+}
+
+.calendar-day.is-today>span {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: -4px;
+  border-radius: 50%;
+  background: #4c6ed4;
+  color: white;
+}
+
+.calendar-day small {
+  display: block;
+  margin-top: 6px;
+  padding: 4px;
+  border-radius: 4px;
+  color: #4965b3;
+  font-size: 9px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-day .calendar-attendance {
+  background: #edf2ff;
+}
+
+.calendar-day .calendar-leave {
+  background: #f4edfa;
+  color: #795a9d;
+}
+
+.calendar-legend {
+  display: flex;
+  gap: 17px;
+  padding-top: 14px;
+  color: #718096;
+  font-size: 10px;
+}
+
+.calendar-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.calendar-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.attendance-dot {
+  background: #718cdf;
+}
+
+.leave-dot {
+  background: #a987d2;
+}
+
+.today-dot {
+  background: #3f9b75;
+}
+
+@media (max-width:600px) {
+  .calendar-card {
+    padding: 12px;
+  }
+  .calendar-day {
+    min-height: 60px;
+    padding: 5px;
+  }
+  .calendar-day small {
+    padding: 3px;
+    font-size: 0;
+  }
+  .calendar-day small:first-letter {
+    font-size: 9px;
+  }
+  .calendar-legend {
+    gap: 9px;
+    font-size: 8px;
+  }
+}
