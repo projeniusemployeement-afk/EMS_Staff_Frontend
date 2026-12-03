@@ -43,6 +43,6 @@ export default function Sidebar({ path }) {
         </a>;
       })}
     </nav>
-    <div className="portal-sidebar__foot">ProJenius</div>
+    <div className="portal-sidebar__foot"><span>ProJenius</span><small>Version 1.0</small></div>
   </aside>;
 }
