@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { deflateSync, inflateSync } from "node:zlib";
-import { PDFDocument, PDFDict, PDFName } from "pdf-lib";
+import { PDFArray, PDFDocument, PDFDict, PDFName } from "pdf-lib";
 import { buildEmployeeCardPdf } from "../src/components/profile/employeeIdCardPdf.js";
 
 const templateBytes = await readFile(new URL("../src/assets/documents/employee-id-template.pdf", import.meta.url));
@@ -72,4 +72,25 @@ test("ID card generation rejects missing photo and invalid or missing joining da
   await assert.rejects(buildEmployeeCardPdf({ employee: base, photoPngBytes: null, templateBytes }), /Upload or capture a profile photo/);
   await assert.rejects(buildEmployeeCardPdf({ employee: { ...base, joinedDate: "" }, photoPngBytes: onePixelPng, templateBytes }), /Date of Joining is not available/);
   await assert.rejects(buildEmployeeCardPdf({ employee: { ...base, joinedDate: "2025-02-30" }, photoPngBytes: onePixelPng, templateBytes }), /Date of Joining is not available/);
+});
+
+test("ID card generation reads a template whose page contents are an indirect stream array", async () => {
+  const sourceDoc = await PDFDocument.load(templateBytes);
+  const sourcePage = sourceDoc.getPage(0);
+  const stream = sourcePage.node.Contents();
+  const contents = PDFArray.withContext(sourceDoc.context);
+  contents.push(sourceDoc.context.register(stream));
+  sourcePage.node.set(PDFName.of("Contents"), contents);
+  const arrayTemplateBytes = await sourceDoc.save({ useObjectStreams: false });
+
+  const bytes = await buildEmployeeCardPdf({
+    employee: { name: "Array Stream Employee", id: "EMP125", joinedDate: "2025-01-15" },
+    photoPngBytes: onePixelPng,
+    templateBytes: arrayTemplateBytes
+  });
+  const result = await PDFDocument.load(bytes);
+  const page = result.getPage(0);
+  const streams = page.node.Contents().asArray().map(ref => uncompressedContent(result, ref)).join("\n");
+  assert.equal(streams.includes("/x2 Do"), false);
+  assert.ok(streams.includes(Buffer.from("EMP NO: EMP125").toString("hex").toUpperCase()));
 });
