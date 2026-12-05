@@ -105,9 +105,17 @@ export async function buildEmployeeCardPdf({ employee, photoPngBytes, templateBy
   const department = typeof employee.department === "string" && employee.department.trim() ? employee.department.trim() : "Not Provided";
   const employeeName = employee.name.trim();
   page.drawText(employeeNumber, { x: 14.706297, y: 205.530044, size: fitTextSize(employeeNumber, bold, 115, 4.63, 3.8), font: bold, color: white });
-  page.drawText(employeeName, { x: 14.706297, y: 43.4, size: fitTextSize(employeeName, bold, 123, 11, 6), font: bold, color: white });
+  page.drawText(employeeName, { x: 14.706297, y: 43.4, size: fitTextSize(employeeName, bold, 123, 15, 7), font: bold, color: white });
   page.drawText(designation, { x: 14.893247, y: 34.2, size: fitTextSize(designation, regular, 123, 6.5, 4.2), font: regular, color: white });
   page.drawText(department, { x: 14.893247, y: 26.4, size: fitTextSize(department, regular, 100, 6.2, 4.2), font: regular, color: white });
-  page.drawText(joiningDate, { x: 122.85091, y: 14.5, size: fitTextSize(joiningDate, bold, 27, 4.6, 3.8), font: bold, color: white });
+  const joinLabel = "JOIN :";
+  const joinDateSize = fitTextSize(joiningDate, bold, 27, 4.6, 3.8);
+  const joinLabelSize = 4.6;
+  const joinGap = 2;
+  const joinRowWidth = bold.widthOfTextAtSize(joinLabel, joinLabelSize) + joinGap + bold.widthOfTextAtSize(joiningDate, joinDateSize);
+  const joinRowX = 150.07086 - joinRowWidth - 4;
+  const joinRowY = 14.5;
+  page.drawText(joinLabel, { x: joinRowX, y: joinRowY, size: joinLabelSize, font: bold, color: white });
+  page.drawText(joiningDate, { x: joinRowX + bold.widthOfTextAtSize(joinLabel, joinLabelSize) + joinGap, y: joinRowY, size: joinDateSize, font: bold, color: white });
   return pdfDoc.save({ useObjectStreams: false });
 }
