@@ -109,7 +109,8 @@ export async function buildEmployeeCardPdf({ employee, photoPngBytes, templateBy
   page.drawText(designation, { x: 14.893247, y: 34.2, size: fitTextSize(designation, regular, 123, 6.5, 4.2), font: regular, color: white });
   page.drawText(department, { x: 14.893247, y: 26.4, size: fitTextSize(department, regular, 100, 6.2, 4.2), font: regular, color: white });
   const joinDateSize = fitTextSize(joiningDate, bold, 27, 4.6, 3.8);
-  const joinRowY = 14.5;
+  // The template's outlined JOIN label uses a scaled, flipped text transform.
+  const joinRowY = 13.517075 - 0.38333243 * 12;
   page.drawText(joiningDate, { x: 123.05, y: joinRowY, size: joinDateSize, font: bold, color: white });
   return pdfDoc.save({ useObjectStreams: false });
 }
