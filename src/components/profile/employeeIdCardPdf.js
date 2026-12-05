@@ -101,10 +101,13 @@ export async function buildEmployeeCardPdf({ employee, photoPngBytes, templateBy
   const bold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
   const white = rgb(1, 1, 1);
   const employeeNumber = `EMP NO: ${employee.id.trim()}`;
-  const departmentDesignation = [employee.department, employee.designation].filter(value => typeof value === "string" && value.trim()).map(value => value.trim()).join(" / ") || "Not Provided";
+  const designation = typeof employee.designation === "string" && employee.designation.trim() ? employee.designation.trim() : "Not Provided";
+  const department = typeof employee.department === "string" && employee.department.trim() ? employee.department.trim() : "Not Provided";
+  const employeeName = employee.name.trim();
   page.drawText(employeeNumber, { x: 14.706297, y: 205.530044, size: fitTextSize(employeeNumber, bold, 115, 4.63, 3.8), font: bold, color: white });
-  page.drawText(departmentDesignation, { x: 14.893247, y: 47.206804, size: fitTextSize(departmentDesignation, regular, 123, 6.5, 4.2), font: regular, color: white });
-  page.drawText(employee.name.trim(), { x: 14.706297, y: 27.563449, size: fitTextSize(employee.name.trim(), bold, 123, 16.99, 8), font: bold, color: white });
-  page.drawText(joiningDate, { x: 122.85091, y: 8.878748, size: fitTextSize(joiningDate, bold, 27, 4.6, 3.8), font: bold, color: white });
+  page.drawText(employeeName, { x: 14.706297, y: 43.4, size: fitTextSize(employeeName, bold, 123, 11, 6), font: bold, color: white });
+  page.drawText(designation, { x: 14.893247, y: 34.2, size: fitTextSize(designation, regular, 123, 6.5, 4.2), font: regular, color: white });
+  page.drawText(department, { x: 14.893247, y: 26.4, size: fitTextSize(department, regular, 100, 6.2, 4.2), font: regular, color: white });
+  page.drawText(joiningDate, { x: 122.85091, y: 14.5, size: fitTextSize(joiningDate, bold, 27, 4.6, 3.8), font: bold, color: white });
   return pdfDoc.save({ useObjectStreams: false });
 }
