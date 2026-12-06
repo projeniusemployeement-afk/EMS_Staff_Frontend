@@ -257,14 +257,14 @@ export default function App() {
     onSaveProfilePhoto: updateProfilePhoto,
     onRemoveProfilePhoto: deleteProfilePhoto,
     onCheckout: updateCheckout,
-    onLeaveRequest: async request => { try { const item = await staffApi.request("/leaves", { method: "POST", body: { type: request.type, startDate: request.start, endDate: request.end, reason: request.reason } }); setLeaveRequests(current => [{ ...item, start: item.startDate, end: item.endDate }, ...current]); setApiError(""); return true; } catch (error) { setApiError(error.message); return false; } },
+    onLeaveRequest: async request => { try { const item = await staffApi.request("/leaves", { method: "POST", body: { type: request.type, startDate: request.start, endDate: request.end, reason: request.reason, duration: request.duration } }); setLeaveRequests(current => [{ ...item, start: item.startDate, end: item.endDate }, ...current]); setApiError(""); return true; } catch (error) { setApiError(error.message); return false; } },
     onSubmitMorningUpdate: message => workReportMutation("/work-reports/mine/morning", "PUT", { message }),
     onSubmitEveningUpdate: message => workReportMutation("/work-reports/mine/evening", "PUT", { message }),
     onLoadWorkUpdateHistory: loadWorkUpdateHistory,
     onMarkWorkSuggestionRead: markWorkSuggestionRead,
-    onCancelLeave: async id => {
+    onCancelLeave: async (id, reason) => {
       try {
-        const item = await staffApi.request(`/leaves/${encodeURIComponent(id)}/cancel`, { method: "PATCH", body: {} });
+        const item = await staffApi.request(`/leaves/${encodeURIComponent(id)}/cancel`, { method: "PATCH", body: { reason } });
         setLeaveRequests(current => current.map(request => request.id === item.id ? { ...request, ...item, start: item.startDate, end: item.endDate, submitted: item.submittedAt } : request));
         return { ok: true };
       } catch (error) {
