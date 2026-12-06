@@ -10,6 +10,10 @@
 .notification-feedback { margin:14px 22px 0; color:var(--portal-muted); }
 .notification-list { padding:0 22px; }
 .notification-row { display:flex; align-items:flex-start; gap:14px; padding:18px 0; border-bottom:1px solid var(--portal-border); }
+.notification-row.is-selected { background:color-mix(in srgb, #4879e5 9%, transparent); }
+.notification-select { display:grid; place-items:center; flex:none; width:24px; min-height:40px; cursor:pointer; }
+.notification-select input { width:18px; height:18px; accent-color:#3568d4; }
+.notification-toolbar button { min-height:40px; padding-inline:13px; font-size:13px; }
 .notification-row:last-child { border-bottom:0; }
 .notification-row>i { display:grid; flex:none; place-items:center; width:40px; height:40px; border-radius:11px; color:#3868c9; background:#eaf0ff; }
 .notification-row>i svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
