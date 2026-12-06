@@ -8,6 +8,12 @@ export default function Attendance({
   const [month, setMonth] = useState(localMonthKey);
   const [workingDayConfiguration, setWorkingDayConfiguration] = useState(null);
   const [workingDaysLoading, setWorkingDaysLoading] = useState(false);
+  const [correctionRequests, setCorrectionRequests] = useState([]);
+  const [requestDate, setRequestDate] = useState(localDateKey(new Date()));
+  const [requestField, setRequestField] = useState("checkIn");
+  const [requestedTime, setRequestedTime] = useState("");
+  const [requestReason, setRequestReason] = useState("");
+  const [requestMessage, setRequestMessage] = useState("");
   useEffect(() => {
     let active = true;
     setWorkingDayConfiguration(null);
@@ -15,6 +21,14 @@ export default function Attendance({
     staffApi.request(`/attendance/working-days/${month}`).then(value => active && setWorkingDayConfiguration(value)).catch(() => active && setWorkingDayConfiguration(null)).finally(() => active && setWorkingDaysLoading(false));
     return () => { active = false; };
   }, [month]);
+  useEffect(() => { let active = true; staffApi.request("/attendance/correction-requests").then(value => active && setCorrectionRequests(Array.isArray(value) ? value : [])).catch(() => active && setCorrectionRequests([])); return () => { active = false; }; }, []);
+  async function submitCorrectionRequest(event) {
+    event.preventDefault(); setRequestMessage("");
+    try {
+      const saved = await staffApi.request("/attendance/correction-requests", { method: "POST", body: { date: requestDate, requestedValues: { [requestField]: requestedTime }, reason: requestReason } });
+      setCorrectionRequests(current => [saved, ...current]); setRequestReason(""); setRequestedTime(""); setRequestMessage("Correction request sent to your administrator.");
+    } catch (error) { setRequestMessage(error.message || "Correction request could not be sent."); }
+  }
   const monthlyRecords = useMemo(() => records.filter(record => record.date.startsWith(month)).sort((a, b) => b.date.localeCompare(a.date) || (b.checkin || "").localeCompare(a.checkin || "")), [records, month]);
   const today = new Date();
   const todayKey = localDateKey(today);
@@ -40,6 +54,7 @@ export default function Attendance({
               month: "short",
               day: "numeric"
             })}</span><span>{record.checkin}</span><span>{record.checkout || "No check-out"}</span><b className={`attendance-status attendance-status--${record.status === "Grace Time" ? "grace" : record.status.toLowerCase()}`}>{record.status}</b></div>)}</div> : <p className="attendance-empty">No attendance records for this month.</p>}</article>
+      <article className="portal-card attendance-recent"><div><h2>Attendance correction requests</h2><p>Request a correction when a check-in or check-out is missing or incorrect.</p></div><form className="attendance-correction-request" onSubmit={submitCorrectionRequest}><label>Date<input type="date" value={requestDate} onChange={event => setRequestDate(event.target.value)} required /></label><label>Field<select value={requestField} onChange={event => setRequestField(event.target.value)}><option value="checkIn">Check-in</option><option value="checkOut">Check-out</option></select></label><label>Requested time<input type="time" value={requestedTime} onChange={event => setRequestedTime(event.target.value)} required /></label><label>Reason<textarea value={requestReason} onChange={event => setRequestReason(event.target.value)} maxLength="1000" required /></label><button className="portal-button-primary">Submit request</button></form>{requestMessage && <p role="status">{requestMessage}</p>}{correctionRequests.filter(item => item.workDate?.startsWith(month)).map(item => <p key={item._id || item.id}>{item.workDate} · {item.status}{item.status === "Rejected" && item.reviewReason ? ` · ${item.reviewReason}` : ""}</p>)}</article>
       <p className="portal-disclaimer">Attendance status follows your organization&apos;s policy. A missing record does not imply an absence.</p>
     </section>;
 }
