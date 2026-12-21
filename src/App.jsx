@@ -18,6 +18,7 @@ import { getAll, getCurrentStaff, getStaffProfilePhoto, logoutStaff, removeStaff
 import { navigateTo, routes as routeNames, subscribeToNavigation } from "./routing.js";
 import { readStoredValue, saveStoredValue } from "./storage.js";
 const STAFF_THEME_KEY = "theme-v2";
+const validPhone = value => typeof value === "string" && /^\d{10}$/.test(value.trim());
 const pageComponents = {
   dashboard: DashboardPage,
   dailyWorkReport: DailyWorkReportPage,
@@ -65,6 +66,8 @@ export default function App() {
   const [records, setRecords] = useState([]);
   const [leaveRequests, setLeaveRequests] = useState([]);
   const [notifications, setNotifications] = useState([]);
+  const [notificationsLoading, setNotificationsLoading] = useState(true);
+  const [notificationsError, setNotificationsError] = useState("");
   const [events, setEvents] = useState([]);
   const [workReport, setWorkReport] = useState(null);
   const [workReportDate, setWorkReportDate] = useState("");
@@ -79,13 +82,16 @@ export default function App() {
     if (!user || user.role !== "staff") return;
     setOrganizationTimeZone(timeZone || "Asia/Kolkata");
     setStaffDataReady(false);
+    setNotificationsLoading(true);
+    setNotificationsError("");
     const profilePhotoUrl = await getStaffProfilePhoto().catch(() => null);
     setEmployee(current => {
       if (current?.profilePhotoUrl && current.profilePhotoUrl !== profilePhotoUrl) URL.revokeObjectURL(current.profilePhotoUrl);
-      return { name: user.name, id: user.employeeId?.toUpperCase(), email: user.email, phone: user.phone || profile?.phone, department: user.department, designation: user.designation, joinedDate: user.joinedDate || profile?.joinedDate || "", status: profile?.status || (user.status === "active" ? "Active" : user.status === "inactive" ? "Inactive" : ""), workLocation: user.workLocation || profile?.workLocation || "", profilePhotoUrl };
+      return { name: user.name || profile?.name, id: user.employeeId?.toUpperCase() || profile?.employeeId?.toUpperCase(), email: user.email || profile?.email, phone: validPhone(user.phone) ? user.phone : validPhone(profile?.phone) ? profile.phone : "", department: user.department || profile?.department, designation: user.designation || profile?.designation, joinedDate: user.joinedDate || profile?.joinedDate || "", status: profile?.status || (user.status === "active" ? "Active" : user.status === "inactive" ? "Inactive" : ""), workLocation: user.workLocation || profile?.workLocation || "", profilePhotoUrl };
     });
-    const [attendance, leaves, notices, calendar] = await Promise.all([
-      getAll("/attendance/mine"), getAll("/leaves"), getAll("/notifications"), getAll("/calendar")
+    const noticesPromise = getAll("/notifications").then(items => { setNotifications(items.map(item => ({ ...item, id: item._id || item.id }))); return items; }).catch(error => { setNotificationsError(error.message || "Notifications could not be loaded."); return []; }).finally(() => setNotificationsLoading(false));
+    const [attendance, leaves, calendar] = await Promise.all([
+      getAll("/attendance/mine"), getAll("/leaves"), getAll("/calendar")
     ]);
     let workReportLoadError = "";
     const todayWork = await staffApi.request("/work-reports/mine/today").catch(error => {
@@ -94,7 +100,6 @@ export default function App() {
     });
     setRecords((Array.isArray(attendance) ? attendance : []).map(item => ({ ...item, date: item.date || item.workDate, checkin: displayTime(item.checkin || item.checkIn), checkout: displayTime(item.checkout || item.checkOut), status: item.status })));
     setLeaveRequests((Array.isArray(leaves) ? leaves : []).map(item => ({ ...item, start: item.startDate, end: item.endDate, submitted: item.submittedAt })));
-    setNotifications((Array.isArray(notices) ? notices : []).map(item => ({ ...item, id: item._id || item.id })));
     setEvents((Array.isArray(calendar) ? calendar : []).map(item => ({ ...item, id: item._id || item.id })));
     setWorkReport(todayWork?.update || null);
     setWorkReportDate(todayWork?.workDate || "");
@@ -129,16 +134,17 @@ export default function App() {
       try {
         const [calendar, notices, todayWork] = await Promise.all([
           ["/calendar", "/dashboard"].includes(path) ? getAll("/calendar") : Promise.resolve(null),
-          ["/notifications", "/daily-work-report"].includes(path) ? getAll("/notifications") : Promise.resolve(null),
+          ["/notifications", "/daily-work-report"].includes(path) ? getAll("/notifications").catch(error => { setNotificationsError(error.message || "Notifications could not be loaded."); return null; }) : Promise.resolve(null),
           ["/dashboard", "/daily-work-report"].includes(path) ? staffApi.request("/work-reports/mine/today") : Promise.resolve(null)
         ]);
         if (!active) return;
         if (Array.isArray(calendar)) setEvents(calendar.filter(item => item && typeof item === "object").map(item => ({ ...item, id: item._id || item.id, status: String(item.status || "").toLowerCase() === "published" ? "Published" : "Draft" })));
-        if (Array.isArray(notices)) setNotifications(notices.map(item => ({ ...item, id: item._id || item.id })));
+        if (Array.isArray(notices)) { setNotifications(notices.map(item => ({ ...item, id: item._id || item.id }))); setNotificationsError(""); }
+        setNotificationsLoading(false);
           if (todayWork) { setWorkReport(todayWork.update || null); setWorkReportDate(todayWork.workDate || ""); }
         setApiError("");
       } catch (error) { if (active) setApiError(error.message || "Shared portal data could not be loaded."); }
-      finally { loading = false; }
+      finally { loading = false; setNotificationsLoading(false); }
     };
     loadSharedUpdates();
     const timer = ["/calendar", "/notifications", "/daily-work-report", "/dashboard"].includes(path) ? window.setInterval(loadSharedUpdates, 60000) : null;
@@ -165,7 +171,7 @@ export default function App() {
         const result = await getCurrentStaff();
         if (!active || !result?.user || result.user.role !== "staff") return;
         const user = result.user;
-        setEmployee(current => current ? { ...current, name: user.name, id: user.employeeId?.toUpperCase(), email: user.email, phone: user.phone || result.employee?.phone, department: user.department, designation: user.designation, joinedDate: user.joinedDate || result.employee?.joinedDate || "", status: result.employee?.status || (user.status === "active" ? "Active" : user.status === "inactive" ? "Inactive" : ""), workLocation: user.workLocation || result.employee?.workLocation || "" } : current);
+        setEmployee(current => current ? { ...current, name: user.name || result.employee?.name, id: user.employeeId?.toUpperCase() || result.employee?.employeeId?.toUpperCase(), email: user.email || result.employee?.email, phone: validPhone(user.phone) ? user.phone : validPhone(result.employee?.phone) ? result.employee.phone : "", department: user.department || result.employee?.department, designation: user.designation || result.employee?.designation, joinedDate: user.joinedDate || result.employee?.joinedDate || "", status: result.employee?.status || (user.status === "active" ? "Active" : user.status === "inactive" ? "Inactive" : ""), workLocation: user.workLocation || result.employee?.workLocation || "" } : current);
       } catch { /* Keep the current profile visible during temporary network failures. */ }
       finally { refreshing = false; }
     };
@@ -234,6 +240,12 @@ export default function App() {
     setWorkReport(current => current ? { ...current, suggestions: (current.suggestions || []).map(item => item.id === id ? { ...item, readAt: result?.readAt || new Date().toISOString() } : item) } : current);
     return result;
   }, []);
+  async function reloadNotifications() {
+    setNotificationsLoading(true); setNotificationsError("");
+    try { const items = await getAll("/notifications"); setNotifications(items.map(item => ({ ...item, id: item._id || item.id }))); }
+    catch (error) { setNotificationsError(error.message || "Notifications could not be loaded."); }
+    finally { setNotificationsLoading(false); }
+  }
   const props = {
     employee,
     organizationTimeZone,
@@ -271,7 +283,7 @@ export default function App() {
         return { ok: false, message: error.message || "This leave request could not be cancelled." };
       }
     },
-    notifications, events,
+    notifications, notificationsLoading, notificationsError, onReloadNotifications: reloadNotifications, events,
     markNotificationRead: async id => { try { await staffApi.request(`/notifications/${id}/read`, { method: "PATCH", body: {} }); setNotifications(current => current.map(item => item.id === id ? { ...item, read: true } : item)); } catch (error) { setApiError(error.message); } },
     markNotificationUnread: async id => { try { await staffApi.request(`/notifications/${id}/unread`, { method: "PATCH", body: {} }); setNotifications(current => current.map(item => item.id === id ? { ...item, read: false } : item)); } catch (error) { setApiError(error.message); } },
     markAllNotificationsRead: async () => { try { await staffApi.request("/notifications/read-all", { method: "PATCH", body: {} }); setNotifications(current => current.map(item => ({ ...item, read: true }))); } catch (error) { setApiError(error.message); } },
