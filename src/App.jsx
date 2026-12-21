@@ -82,7 +82,7 @@ export default function App() {
     const profilePhotoUrl = await getStaffProfilePhoto().catch(() => null);
     setEmployee(current => {
       if (current?.profilePhotoUrl && current.profilePhotoUrl !== profilePhotoUrl) URL.revokeObjectURL(current.profilePhotoUrl);
-      return { name: user.name, id: user.employeeId?.toUpperCase(), email: user.email, department: user.department, designation: user.designation, joinedDate: user.joinedDate || profile?.joinedDate || "", location: profile?.location || "", profilePhotoUrl };
+      return { name: user.name, id: user.employeeId?.toUpperCase(), email: user.email, phone: user.phone || profile?.phone, department: user.department, designation: user.designation, joinedDate: user.joinedDate || profile?.joinedDate || "", status: profile?.status || (user.status === "active" ? "Active" : user.status === "inactive" ? "Inactive" : ""), workLocation: user.workLocation || profile?.workLocation || "", profilePhotoUrl };
     });
     const [attendance, leaves, notices, calendar] = await Promise.all([
       getAll("/attendance/mine"), getAll("/leaves"), getAll("/notifications"), getAll("/calendar")
@@ -165,7 +165,7 @@ export default function App() {
         const result = await getCurrentStaff();
         if (!active || !result?.user || result.user.role !== "staff") return;
         const user = result.user;
-        setEmployee(current => current ? { ...current, name: user.name, id: user.employeeId?.toUpperCase(), email: user.email, department: user.department, designation: user.designation, joinedDate: user.joinedDate || result.employee?.joinedDate || "" } : current);
+        setEmployee(current => current ? { ...current, name: user.name, id: user.employeeId?.toUpperCase(), email: user.email, phone: user.phone || result.employee?.phone, department: user.department, designation: user.designation, joinedDate: user.joinedDate || result.employee?.joinedDate || "", status: result.employee?.status || (user.status === "active" ? "Active" : user.status === "inactive" ? "Inactive" : ""), workLocation: user.workLocation || result.employee?.workLocation || "" } : current);
       } catch { /* Keep the current profile visible during temporary network failures. */ }
       finally { refreshing = false; }
     };

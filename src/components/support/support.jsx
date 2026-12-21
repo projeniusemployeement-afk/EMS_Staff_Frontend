@@ -1,40 +1,23 @@
+import { useEffect, useRef, useState } from "react";
+import { createSupportTicket, getMySupportTickets, getSupportAttachment, getSupportContact } from "../../api.js";
 import "./support.css";
-
+const categories = ["Attendance", "Leave Management", "Profile", "Login & Account Access", "Calendar", "Notifications", "Technical Issue", "Other"];
+const when = value => value ? new Date(value).toLocaleString() : "—";
 export default function Support() {
-  return (
-    <section className="staff-support">
-      <header className="portal-page-heading">
-        <span className="portal-eyebrow">WE&apos;RE HERE TO HELP</span>
-        <h1>Help &amp; support</h1>
-        <p>Find help with the portal or contact your organization&apos;s Super Admin.</p>
-      </header>
-
-      <div className="support-grid">
-        <div className="support-options">
-          <article className="support-panel-card support-contact-card">
-            <i aria-hidden="true">&#9993;</i>
-            <h2>Contact your Super Admin</h2>
-            <p>For account access or workplace policy questions, contact your organization&apos;s Super Admin.</p>
-          </article>
-
-          <article className="support-panel-card support-faq-card">
-            <i aria-hidden="true">&#63;</i>
-            <h2>Common questions</h2>
-            <details>
-              <summary>Why is my attendance marked delayed?</summary>
-              <p>Attendance status is determined by your organization&apos;s configured attendance policy.</p>
-            </details>
-            <details>
-              <summary>Who can approve my leave?</summary>
-              <p>Leave requests are reviewed by an authorized administrator. Contact your manager if you need an update.</p>
-            </details>
-            <details>
-              <summary>Who can view my information?</summary>
-              <p>Your account information is available to you and authorized administrators in your organization.</p>
-            </details>
-          </article>
-        </div>
-      </div>
-    </section>
-  );
+  const [contact, setContact] = useState(null), [tickets, setTickets] = useState([]), [busy, setBusy] = useState(false), [loading, setLoading] = useState(true), [error, setError] = useState(""), [success, setSuccess] = useState(""), [selected, setSelected] = useState(null), [attachmentUrl, setAttachmentUrl] = useState("");
+  const [form, setForm] = useState({ subject: "", category: "", description: "" }), [file, setFile] = useState(null);
+  const fileRef = useRef(null); const [fileUrl, setFileUrl] = useState("");
+  useEffect(() => { if (!file) { setFileUrl(""); return undefined; } const url = URL.createObjectURL(file); setFileUrl(url); return () => URL.revokeObjectURL(url); }, [file]);
+  useEffect(() => { let active = true; Promise.all([getSupportContact(), getMySupportTickets()]).then(([admin, rows]) => { if (active) { setContact(admin); setTickets(rows || []); } }).catch(e => active && setError(e.message || "Support data could not be loaded.")).finally(() => active && setLoading(false)); return () => { active = false; }; }, []);
+  useEffect(() => { let active = true; let url; if (selected?.attachmentUrl) getSupportAttachment(selected.attachmentUrl).then(value => { url = value; if (active) setAttachmentUrl(value); else URL.revokeObjectURL(value); }).catch(e => active && setError(e.message)); else setAttachmentUrl(""); return () => { active = false; if (url) URL.revokeObjectURL(url); }; }, [selected]);
+  function chooseFile(value) { setError(""); if (!value) { setFile(null); return; } if (!["image/jpeg", "image/png", "image/webp"].includes(value.type)) { setFile(null); if (fileRef.current) fileRef.current.value = ""; setError("Choose a JPEG, PNG, or WebP screenshot."); return; } if (value.size > 5 * 1024 * 1024) { setFile(null); if (fileRef.current) fileRef.current.value = ""; setError("Screenshot must be 5 MB or smaller."); return; } setFile(value); }
+  async function submit(event) { event.preventDefault(); if (busy) return; setBusy(true); setError(""); setSuccess(""); try { const ticket = await createSupportTicket(form, file); setTickets(current => [ticket, ...current]); setSuccess(`Support request ${ticket.ticketId} was submitted.`); setForm({ subject: "", category: "", description: "" }); setFile(null); if (fileRef.current) fileRef.current.value = ""; } catch (e) { setError(e.message || "Your request could not be submitted."); } finally { setBusy(false); } }
+  return <section className="staff-support"><header className="portal-page-heading"><span className="portal-eyebrow">SUPPORT CENTRE</span><h1>Help &amp; support</h1><p>Contact your administrator or raise a request and follow its progress here.</p></header>
+    {error && <p className="support-feedback is-error" role="alert">{error}</p>}{success && <p className="support-feedback is-success" role="status">{success}</p>}
+    <div className="support-options"><article className="support-panel-card"><span className="support-icon" aria-hidden="true">✉</span><h2>Contact your Super Admin</h2>{contact ? <><strong>{contact.name}</strong><p>For account access or workplace policy questions.</p>{contact.email ? <a className="support-contact-link" href={`mailto:${encodeURIComponent(contact.email)}`}>Email {contact.email}</a> : <small>Email contact is not available.</small>}{contact.phone ? <a className="support-contact-link" href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`}>Call {contact.phone}</a> : <small>Phone contact is not available.</small>}</> : <p>No active Super Admin contact is available.</p>}</article>
+    <article className="support-panel-card"><span className="support-icon" aria-hidden="true">?</span><h2>Common questions</h2><details><summary>Why is my attendance marked delayed?</summary><p>Attendance status is determined by your organization&apos;s configured attendance policy.</p></details><details><summary>Who can approve my leave?</summary><p>Leave requests are reviewed by an authorized administrator.</p></details><details><summary>Who can view my information?</summary><p>Your account information is available to you and authorized administrators.</p></details></article></div>
+    <article className="support-panel-card support-form-card"><div><span className="portal-eyebrow">NEED MORE HELP?</span><h2>Raise a support request</h2><p>Describe the issue and the support team will respond in your request.</p></div><form onSubmit={submit}><label>Subject<input required maxLength="160" value={form.subject} onChange={e => setForm({ ...form, subject: e.target.value })} /></label><label>Issue category<select required value={form.category} onChange={e => setForm({ ...form, category: e.target.value })}><option value="">Choose a category</option>{categories.map(item => <option key={item}>{item}</option>)}</select></label><label className="support-description">Description<textarea required maxLength="5000" rows="5" value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} /></label><label className="support-description">Screenshot (optional)<input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={e => chooseFile(e.target.files?.[0])} />{file && <span>{file.name} <button type="button" onClick={() => { setFile(null); if (fileRef.current) fileRef.current.value = ""; }}>Remove</button></span>}{fileUrl && <img className="support-selected-preview" src={fileUrl} alt="Screenshot preview" />}</label><button className="portal-button-primary" disabled={busy}>{busy ? "Submitting…" : "Submit request"}</button></form></article>
+    <article className="support-panel-card support-ticket-card"><div className="support-ticket-heading"><div><h2>My support requests</h2><p>Requests are visible only to you and authorized support administrators.</p></div><span>{tickets.length} request{tickets.length === 1 ? "" : "s"}</span></div>{loading ? <p>Loading requests…</p> : tickets.length ? <div className="support-ticket-table-wrap"><table><thead><tr><th>Ticket</th><th>Subject</th><th>Category</th><th>Submitted</th><th>Status</th><th>Last updated</th><th></th></tr></thead><tbody>{tickets.map(ticket => <tr key={ticket.id}><td>{ticket.ticketId}</td><td>{ticket.subject}</td><td>{ticket.category}</td><td>{when(ticket.createdAt)}</td><td><span className={`support-status status-${ticket.status.toLowerCase().replace(" ", "-")}`}>{ticket.status}</span></td><td>{when(ticket.updatedAt)}</td><td><button type="button" className="support-view-button" onClick={() => setSelected(ticket)}>View</button></td></tr>)}</tbody></table></div> : <div className="support-empty"><h3>No support requests yet</h3><p>Submitted requests and replies will appear here.</p></div>}</article>
+    {selected && <div className="support-modal-backdrop" onMouseDown={e => e.target === e.currentTarget && setSelected(null)}><section className="support-modal" role="dialog" aria-modal="true" aria-labelledby="support-ticket-title"><header><div><span className="portal-eyebrow">{selected.ticketId}</span><h2 id="support-ticket-title">{selected.subject}</h2></div><button type="button" aria-label="Close" onClick={() => setSelected(null)}>×</button></header><dl><div><dt>Category</dt><dd>{selected.category}</dd></div><div><dt>Status</dt><dd><span className={`support-status status-${selected.status.toLowerCase().replace(" ", "-")}`}>{selected.status}</span></dd></div><div><dt>Submitted</dt><dd>{when(selected.createdAt)}</dd></div><div><dt>Last updated</dt><dd>{when(selected.updatedAt)}</dd></div></dl><h3>Description</h3><p className="support-ticket-description">{selected.description}</p>{attachmentUrl && <img className="support-attachment" src={attachmentUrl} alt="Attached screenshot" />}<h3>Conversation</h3>{selected.replies?.length ? selected.replies.map(reply => <div key={reply.id} className={`support-reply ${reply.authorRole === "staff" ? "is-own" : "is-admin"}`}><strong>{reply.authorName} · {reply.authorRole === "staff" ? "You" : reply.authorRole === "super_admin" ? "Super Admin" : "Admin"}</strong><time>{when(reply.createdAt)}</time><p>{reply.message}</p></div>) : <p>No replies yet.</p>}<button className="portal-button-secondary" onClick={() => setSelected(null)}>Close</button></section></div>}
+  </section>;
 }

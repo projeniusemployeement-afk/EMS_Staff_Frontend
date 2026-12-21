@@ -1,7 +1,7 @@
 ﻿import { useState } from "react";
 import "./notifications.css";
 
-const categoryLabels = { leave: "Leave", calendar: "Calendar", attendance: "Attendance", employee: "Employee update", work_suggestion: "Work report", system: "System" };
+const categoryLabels = { leave: "Leave", calendar: "Calendar", attendance: "Attendance", employee: "Employee update", work_suggestion: "Work report", support: "Support request", system: "System" };
 
 export default function Notifications({ notifications: list = [], markNotificationRead, markNotificationUnread, markAllNotificationsRead, deleteNotification, deleteAllNotifications, deleteSelectedNotifications }) {
   const [message, setMessage] = useState("");
@@ -31,7 +31,7 @@ export default function Notifications({ notifications: list = [], markNotificati
     setMessage(result?.ok ? `${result.deleted} notification${result.deleted === 1 ? "" : "s"} deleted.` : result?.message || "Notifications could not be deleted. Please try again.");
   }
   return <section className="staff-notifications">
-    <header className="portal-page-heading"><span className="portal-eyebrow">YOUR UPDATES</span><h1>Notifications</h1><p>Stay up to date with updates for your account.</p></header>
+    <header className="portal-page-heading"><span className="portal-eyebrow">YOUR UPDATES</span><h1>Notifications</h1><p>Stay updated with your workplace activities and important announcements.</p><span className="staff-notification-count">{unreadCount} unread notification{unreadCount === 1 ? "" : "s"}</span></header>
     <article className="portal-card notification-card">
       <div className="notification-toolbar"><div><h2>All notifications</h2><p>{unreadCount ? `${unreadCount} unread` : "You’re all caught up"} · {selectedCount} selected</p></div><div className="notification-toolbar-actions"><button type="button" onClick={selectAll} disabled={!list.length || selectedCount === list.length}>Select all</button><button type="button" onClick={deselectAll} disabled={!selectedCount}>Deselect all</button><button type="button" className="notification-delete-all" disabled={!selectedCount || deletingSelected} onClick={confirmDeleteSelected}>{deletingSelected ? "Deleting…" : `Delete selected${selectedCount ? ` (${selectedCount})` : ""}`}</button><button type="button" disabled={!unreadCount} onClick={markAllNotificationsRead}>Mark all as read</button><button type="button" className="notification-delete-all" disabled={!list.length || deletingAll} onClick={confirmDeleteAll}>{deletingAll ? "Deleting…" : "Delete all"}</button></div></div>
       {message && <p className="notification-feedback" role="status">{message}</p>}

@@ -64,6 +64,10 @@ export async function getStaffProfilePhoto() {
 }
 export async function saveStaffProfilePhoto(file) { const body = new FormData(); body.append("photo", file, file.name || "profile-photo.jpg"); return request("/users/me/photo", { method: "PUT", body }); }
 export async function removeStaffProfilePhoto() { return request("/users/me/photo", { method: "DELETE" }); }
+export async function getSupportContact() { return request("/support/contact"); }
+export async function getMySupportTickets() { return request("/support/mine"); }
+export async function createSupportTicket(values, screenshot) { const body = new FormData(); Object.entries(values).forEach(([key, value]) => body.append(key, value)); if (screenshot) body.append("screenshot", screenshot, screenshot.name); return request("/support", { method: "POST", body }); }
+export async function getSupportAttachment(path) { const response = await fetch(`${API_BASE_URL}${path}`, { credentials: "include", headers: { "X-Portal": "staff" } }); if (!response.ok) throw new Error("The screenshot could not be loaded."); return URL.createObjectURL(await response.blob()); }
 export async function logoutStaff() { try { await request("/auth/logout", { method: "POST" }); } finally { csrfToken = ""; } }
 export async function getAll(path, limit = 100) {
   let page = 1, pages = 1, items = [];

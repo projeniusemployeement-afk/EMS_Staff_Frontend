@@ -1,4 +1,5 @@
-.staff-notifications { width: min(100%, 1040px); margin-inline: auto; color: var(--portal-copy); }
+.staff-notifications { width: min(100%, 1120px); margin-inline: auto; color: var(--portal-copy); }
+.staff-notification-count { display:inline-flex; margin-top:10px; padding:5px 10px; border:1px solid var(--portal-border); border-radius:20px; color:var(--portal-muted); font-size:12px; font-weight:650; }
 .notification-card { padding: 0; overflow: hidden; }
 .notification-toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 22px; border-bottom:1px solid var(--portal-border); }
 .notification-toolbar h2 { margin:0; font-size:16px; color:var(--portal-copy); }
