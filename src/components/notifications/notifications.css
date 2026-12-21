@@ -6,10 +6,10 @@
 .notification-toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 22px; border-bottom:1px solid var(--portal-border); }
 .notification-toolbar h2 { margin:0; font-size:16px; color:var(--portal-copy); }
 .notification-toolbar p { margin:4px 0 0; color:var(--portal-muted); }
-.notification-toolbar-actions,.notification-actions { display:flex; align-items:center; gap:10px; }
+.notification-toolbar-actions,.notification-actions { display:flex; align-items:center; gap:12px; }.notification-selection-actions,.notification-bulk-actions{display:flex;align-items:center;gap:8px}.notification-bulk-actions{padding-left:12px;border-left:1px solid var(--portal-border)}
 .notification-toolbar button,.notification-actions button { min-height:36px; padding:0 11px; border:1px solid var(--portal-border); border-radius:7px; background:var(--portal-card); color:var(--portal-copy); font:inherit; font-weight:650; cursor:pointer; }
-.notification-toolbar button:disabled { opacity:.5; cursor:not-allowed; }
-.notification-toolbar .notification-delete-all,.notification-actions .notification-delete { color:#b34039; }
+.notification-toolbar button:disabled { opacity:.5; cursor:not-allowed; }.notification-row{min-width:0}.notification-copy h3,.notification-copy p{min-width:0;overflow-wrap:anywhere}.notification-actions{min-width:max-content;justify-content:flex-end}.notification-row.is-unread{border-left:2px solid color-mix(in srgb,#3568d4 55%,var(--portal-border));padding-left:10px}.notification-row.is-read{border-left:2px solid transparent;padding-left:10px}
+.notification-toolbar .notification-delete-selected,.notification-actions .notification-delete { color:#b34039; }.notification-toolbar .notification-delete-all{min-height:34px;padding-inline:9px;color:var(--portal-muted);background:transparent;font-size:12px}
 .notification-feedback { margin:14px 22px 0; color:var(--portal-muted); }
 .notification-list { padding:0 22px; }
 .notification-row { display:grid; grid-template-columns:24px 36px minmax(0,1fr) auto; align-items:start; gap:12px; padding:16px 0; border-bottom:1px solid var(--portal-border); }
@@ -26,6 +26,7 @@
 .notification-category { padding:3px 8px; border-radius:20px; background:#edf2ff; color:#345eaa; font-size:11px; font-weight:700; }
 .notification-meta time { font-size:12px; }
 .notification-unread-label { color:#315fc1; font-size:11px; }
+.notification-read-label{color:var(--portal-muted);font-size:11px}
 .notification-row h3 { margin:7px 0 4px; color:var(--portal-copy); font-size:15px; }
 .notification-row p { margin:0; color:var(--portal-muted); line-height:1.6; overflow-wrap:anywhere; white-space:pre-wrap; }
 .notification-copy>a { display:inline-block; margin-top:9px; color:#3568d4; font-size:12px; font-weight:700; text-decoration:none; }
@@ -40,5 +41,5 @@
 .portal-layout[data-theme="dark"] .notification-unread-label,.portal-layout[data-theme="dark"] .notification-copy>a { color:#a9c2ff; }
 .portal-layout[data-theme="dark"] .notification-row.is-unread { background:linear-gradient(90deg, rgb(70 105 177 / 16%), transparent 75%); }
 .portal-layout[data-theme="dark"] .notification-empty>span { background:#203d32; color:#b8e4c7; }
-@media(max-width:700px) { .notification-page-heading{align-items:flex-start;flex-direction:column}.notification-toolbar { align-items:flex-start; flex-direction:column; padding:16px; } .notification-toolbar-actions { flex-wrap:wrap; } .notification-list { padding:0 16px; } .notification-row { grid-template-columns:22px 32px minmax(0,1fr); gap:9px; } .notification-actions { grid-column:2/-1; width:100%; justify-content:flex-start; flex-wrap:wrap; padding-top:9px;border-top:1px solid var(--portal-border) } }
+@media(max-width:700px) { .notification-page-heading{align-items:flex-start;flex-direction:column}.notification-toolbar { align-items:flex-start; flex-direction:column; padding:16px; } .notification-toolbar-actions { align-items:flex-start;flex-wrap:wrap; }.notification-selection-actions,.notification-bulk-actions{flex-wrap:wrap}.notification-bulk-actions{padding-left:0;border-left:0} .notification-list { padding:0 16px; } .notification-row { grid-template-columns:22px 32px minmax(0,1fr); gap:9px; } .notification-actions { grid-column:2/-1; width:100%; justify-content:flex-start; flex-wrap:wrap; padding-top:9px;border-top:1px solid var(--portal-border) } }
 @media(max-width:420px){.notification-heading-actions{width:100%;justify-content:space-between}.notification-heading-actions button{flex:1}.notification-toolbar-actions button{flex:1 1 130px}.notification-row{grid-template-columns:20px 30px minmax(0,1fr);gap:8px}.notification-row>i{width:30px;height:30px}.notification-row>i svg{width:18px;height:18px}.notification-copy h3{overflow-wrap:anywhere}}
