@@ -1,4 +1,4 @@
-﻿.portal-layout {
+.portal-layout {
   --portal-copy: #17243a;
   --portal-muted: #526176;
   --portal-border: #dce3ed;
@@ -62,7 +62,7 @@
 
 .portal-eyebrow {
   color: #8b98aa;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: .14em;
 }
@@ -78,7 +78,7 @@
 .portal-disclaimer {
   margin-top: 15px;
   color: #9aa5b3;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.55;
   text-align: right;
 }
@@ -87,7 +87,7 @@
   min-height: 40px;
   padding: 0 13px;
   border-radius: 7px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -134,7 +134,7 @@
   border-radius: 9px;
   background: #fff8e9;
   color: #805b20;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -319,7 +319,7 @@ body {
   font-size: 14px;
   line-height: 1.5;
 }
-.portal-layout .portal-layout__content :is(small,th) { font-size: 13px; }
+.portal-layout .portal-layout__content :is(small,th) { font-size: 15px; }
 .portal-layout .portal-layout__content :is(time,[class*="status"],[class*="badge"],[class*="count"],[class*="tag"]) { font-size: max(12px, 1em); }
 .portal-layout .portal-layout__content :is(p:not(.checkin-error):not(.portal-storage-warning),small,label,dt,dd) { color: var(--portal-muted); }
 .portal-layout .portal-layout__content :is(table th,table td) { color: var(--portal-copy); }
@@ -327,11 +327,11 @@ body {
 .portal-layout :is(button,a,input,select,textarea) { transition: color .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
 .portal-layout .portal-layout__content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),select,textarea) { min-height: 42px; font-size: 15px; }
 .portal-layout .portal-layout__content textarea { min-height: 108px; }
-.portal-layout .portal-footer { color: #5c6c82; font-size: 13px; }
+.portal-layout .portal-footer { color: #5c6c82; font-size: 15px; }
 .portal-layout .portal-sidebar nav a { font-size: 14px; }
 .portal-layout .portal-navbar { font-size: 14px; }
 .portal-layout .portal-navbar p strong { font-size: 14px; }
-.portal-layout .portal-navbar p small { font-size: 12px; }
+.portal-layout .portal-navbar p small { font-size: 14px; }
 .portal-layout[data-theme="dark"] .portal-layout__content :is(p:not(.checkin-error):not(.portal-storage-warning),small,label,dt,dd,table th,table td) { color: var(--portal-muted); }
 .portal-layout[data-theme="dark"] .portal-layout__content :is(.checkin-error,.portal-form-error) { color: #ffaaa0; }
 .portal-layout[data-theme="dark"] .portal-layout__content :is(.portal-form-success,.checkin-success) { color: #9de0b7; }

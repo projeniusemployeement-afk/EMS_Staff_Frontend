@@ -15,13 +15,13 @@
 
 .attendance-today h2 {
   margin: 9px 0 5px;
-  font-size: 17px;
+  font-size: 20px;
 }
 
 .attendance-today p {
   margin: 0;
   color: #7c8aa0;
-  font-size: 10px;
+  font-size: 14px;
 }
 
 .attendance-today>a {
@@ -30,7 +30,7 @@
   background: #4569d5;
   color: white;
   text-decoration: none;
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -92,7 +92,7 @@
 
 .attendance-kpis small {
   color: #52637a;
-  font-size: 11px;
+  font-size: 15px;
   letter-spacing: .09em;
 }
 
@@ -103,7 +103,7 @@
 
 .attendance-kpis span {
   color: #5f7086;
-  font-size: 11px;
+  font-size: 15px;
   line-height: 1.45;
 }
 
@@ -113,13 +113,13 @@
 
 .attendance-recent h2 {
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .attendance-recent p {
   margin: 4px 0 12px;
   color: #96a1b0;
-  font-size: 9px;
+  font-size: 14px;
 }
 
 .attendance-rows>div {
@@ -129,7 +129,7 @@
   padding: 12px 5px;
   border-top: 1px solid #eff1f5;
   color: #647288;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .attendance-rows b {
@@ -152,7 +152,7 @@
   font-weight: 650;
 }
 
-.attendance-config-note { margin: 0 0 12px; color: var(--portal-muted); font-size: 11px; }
+.attendance-config-note { margin: 0 0 12px; color: var(--portal-muted); font-size: 15px; }
 
 @media (max-width:600px) {
   .attendance-today {
@@ -168,7 +168,7 @@
   .attendance-rows>div {
     grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 6px;
-    font-size: 11px;
+    font-size: 15px;
   }
   .attendance-rows b { display: inline-block; justify-self: start; }
   .attendance-toolbar { align-items: flex-start; }
@@ -186,7 +186,7 @@
   .attendance-kpis { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 .attendance-correction-request { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0; }
-.attendance-correction-request label { display:grid;gap:6px;font-size:12px;font-weight:650; }
+.attendance-correction-request label { display:grid;gap:6px;font-size: 14px;font-weight:650; }
 .attendance-correction-request input,.attendance-correction-request select,.attendance-correction-request textarea { min-width:0;width:100%;padding:9px;border:1px solid var(--portal-border,#dce3ed);border-radius:8px;background:var(--portal-surface,#fff);color:var(--portal-text,#17243a); }
 .attendance-correction-request button { justify-self:start; }
 @media(max-width:600px) { .attendance-correction-request { grid-template-columns:1fr; } }

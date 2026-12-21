@@ -41,7 +41,7 @@
   display: block;
   margin-top: 2px;
   color: #526176;
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: .17em;
 }
@@ -53,7 +53,7 @@
   padding: 0 12px;
   overflow: hidden;
   color: #526176;
-  font-size: 12px;
+  font-size: 14px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -113,7 +113,7 @@
   border-radius: 50%;
   color: #fff;
   background: #df655e;
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 750;
   object-fit: cover;
 }
@@ -148,7 +148,7 @@
   border-radius: 50%;
   color: #fff;
   background: #354b70;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 750;
 }
 
@@ -171,14 +171,14 @@
 
 .portal-navbar-account strong {
   color: #17243a;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 650;
 }
 
 .portal-navbar-account small {
   margin-top: 3px;
   color: #526176;
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .portal-navbar-controls .portal-navbar-logout {
@@ -249,7 +249,7 @@
 
   .portal-topbar-brand {
     gap: 7px;
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .portal-topbar-brand img {
@@ -259,7 +259,7 @@
   }
 
   .portal-topbar-brand small {
-    font-size: 8px;
+    font-size: 14px;
   }
 
   .portal-navbar-controls {

@@ -19,7 +19,7 @@
 .history-summary small {
   display: block;
   color: #96a1b0;
-  font-size: 8px;
+  font-size: 14px;
   letter-spacing: .1em;
 }
 
@@ -43,13 +43,13 @@
 
 .history-toolbar h2 {
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .history-toolbar p {
   margin: 4px 0 0;
   color: #8f9aab;
-  font-size: 9px;
+  font-size: 14px;
 }
 
 .history-toolbar label {
@@ -57,7 +57,7 @@
   align-items: center;
   gap: 8px;
   color: #7d8a9b;
-  font-size: 9px;
+  font-size: 14px;
 }
 
 .history-toolbar input {
@@ -82,7 +82,7 @@
 .history-location-coordinates {
   display: block;
   margin-top: 4px;
-  font-size: 9px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -90,7 +90,7 @@
   text-align: left;
   padding: 10px;
   color: #9ba6b4;
-  font-size: 8px;
+  font-size: 14px;
   letter-spacing: .1em;
   border-bottom: 1px solid #edf0f4;
 }
@@ -98,7 +98,7 @@
 .history-table-wrap td {
   padding: 13px 10px;
   color: #57667c;
-  font-size: 10px;
+  font-size: 14px;
   border-bottom: 1px solid #f0f2f5;
 }
 
@@ -109,7 +109,7 @@
 .history-badge {
   padding: 5px 8px;
   border-radius: 20px;
-  font-size: 8px;
+  font-size: 14px;
 }
 
 .history-badge.present {

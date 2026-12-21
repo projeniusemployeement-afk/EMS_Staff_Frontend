@@ -19,8 +19,8 @@
   background: var(--portal-card);
 }
 .notification-page-title { min-width: 0; }
-.notification-page-title h1 { margin: 0; color: var(--portal-copy); font-size: 24px; font-weight: 700; letter-spacing: -.025em; }
-.notification-page-title p { margin: 4px 0 0; color: var(--portal-muted); font-size: 13px; line-height: 1.45; }
+.notification-page-title h1 { margin: 0; color: var(--portal-copy); font-size: 28px; font-weight: 700; letter-spacing: -.025em; }
+.notification-page-title p { margin: 4px 0 0; color: var(--portal-muted); font-size: 15px; line-height: 1.45; }
 .notification-heading-actions { display: flex; align-items: center; gap: 8px; }
 .staff-notification-count {
   display: inline-flex;
@@ -31,7 +31,7 @@
   border-radius: 999px;
   background: var(--portal-soft, var(--portal-card));
   color: var(--portal-muted);
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 650;
   white-space: nowrap;
 }
@@ -50,7 +50,7 @@
   background: var(--portal-card);
   color: var(--portal-copy);
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 650;
   line-height: 1.2;
   text-align: center;
@@ -76,8 +76,8 @@
   border-bottom: 1px solid var(--portal-border);
 }
 .notification-toolbar-title { min-width: 0; }
-.notification-toolbar h2 { margin: 0; color: var(--portal-copy); font-size: 15px; font-weight: 700; }
-.notification-toolbar p { margin: 4px 0 0; color: var(--portal-muted); font-size: 12px; }
+.notification-toolbar h2 { margin: 0; color: var(--portal-copy); font-size: 18px; font-weight: 700; }
+.notification-toolbar p { margin: 4px 0 0; color: var(--portal-muted); font-size: 14px; }
 .notification-toolbar-actions,
 .notification-selection-actions,
 .notification-bulk-actions { display: flex; align-items: center; gap: 8px; }
@@ -85,7 +85,7 @@
 .notification-toolbar .notification-delete-selected,
 .notification-actions .notification-delete { color: var(--portal-danger, #b34039); }
 .notification-toolbar .notification-delete-all { color: var(--portal-muted); background: transparent; }
-.notification-feedback { margin: 12px 18px 0; color: var(--portal-muted); font-size: 12px; }
+.notification-feedback { margin: 12px 18px 0; color: var(--portal-muted); font-size: 14px; }
 .notification-list { display: grid; gap: 9px; padding: 12px 18px 18px; }
 .notification-row {
   display: grid;
@@ -122,15 +122,15 @@
 .notification-row > i.kind-support { color: var(--portal-brand, #7652ad); }
 .notification-row > i.kind-employee { color: var(--portal-warning, #b16c28); }
 .notification-copy { grid-area: content; min-width: 0; }
-.notification-copy h3 { margin: 0; color: var(--portal-copy); font-size: 14px; font-weight: 650; line-height: 1.4; overflow-wrap: anywhere; }
-.notification-copy p { margin: 4px 0 7px; color: var(--portal-muted); font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.notification-copy h3 { margin: 0; color: var(--portal-copy); font-size: 16px; font-weight: 650; line-height: 1.4; overflow-wrap: anywhere; }
+.notification-copy p { margin: 4px 0 7px; color: var(--portal-muted); font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
 .notification-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--portal-muted); }
-.notification-category { display: inline-flex; align-items: center; min-height: 22px; padding: 3px 8px; border-radius: 999px; background: var(--portal-soft, color-mix(in srgb, var(--portal-brand, #3568d4) 9%, var(--portal-card))); color: var(--portal-brand, #3568d4); font-size: 10px; font-weight: 700; }
-.notification-meta time { color: var(--portal-muted); font-size: 11px; }
-.notification-copy > a { display: inline-flex; margin-top: 9px; color: var(--portal-brand, #3568d4); font-size: 12px; font-weight: 700; text-decoration: none; }
+.notification-category { display: inline-flex; align-items: center; min-height: 22px; padding: 3px 8px; border-radius: 999px; background: var(--portal-soft, color-mix(in srgb, var(--portal-brand, #3568d4) 9%, var(--portal-card))); color: var(--portal-brand, #3568d4); font-size: 14px; font-weight: 700; }
+.notification-meta time { color: var(--portal-muted); font-size: 15px; }
+.notification-copy > a { display: inline-flex; margin-top: 9px; color: var(--portal-brand, #3568d4); font-size: 14px; font-weight: 700; text-decoration: none; }
 .notification-primary-actions { grid-area: primary; display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-height: 34px; }
 .notification-read-label,
-.notification-unread-label { font-size: 11px; font-weight: 650; white-space: nowrap; }
+.notification-unread-label { font-size: 15px; font-weight: 650; white-space: nowrap; }
 .notification-read-label { color: var(--portal-muted); }
 .notification-unread-label { color: var(--portal-brand, #3568d4); }
 .notification-open { min-width: 78px; min-height: 34px; text-decoration: none; }
@@ -139,14 +139,14 @@
 .notification-actions button:hover,
 .notification-toolbar button:not(:disabled):hover,
 .notification-open:hover { border-color: var(--portal-brand, #3568d4); }
-.notification-state { padding: 28px 18px; color: var(--portal-muted); font-size: 13px; text-align: center; }
+.notification-state { padding: 28px 18px; color: var(--portal-muted); font-size: 15px; text-align: center; }
 .notification-state.is-error { color: var(--portal-danger, #a33d37); }
 .notification-state p { margin: 0 0 10px; }
 .notification-empty { padding: 34px 18px; border: 1px dashed var(--portal-border); border-radius: var(--notification-radius); background: var(--portal-card); color: var(--portal-muted); text-align: center; }
 .notification-empty > span { display: grid; place-items: center; width: 38px; height: 38px; margin: 0 auto 10px; border: 1px solid var(--portal-border); border-radius: 50%; color: var(--portal-success, #35845b); font-size: 18px; }
-.notification-empty h3 { margin: 0 0 5px; color: var(--portal-copy); font-size: 14px; }
-.notification-empty p { margin: 0; font-size: 12px; }
-.portal-disclaimer { margin: 0; color: var(--portal-muted); font-size: 11px; }
+.notification-empty h3 { margin: 0 0 5px; color: var(--portal-copy); font-size: 16px; }
+.notification-empty p { margin: 0; font-size: 14px; }
+.portal-disclaimer { margin: 0; color: var(--portal-muted); font-size: 15px; }
 
 @media (max-width: 760px) {
   .notification-page-heading { grid-template-columns: minmax(0, 1fr); gap: 10px; }

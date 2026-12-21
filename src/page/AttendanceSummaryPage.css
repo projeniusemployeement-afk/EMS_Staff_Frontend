@@ -8,16 +8,16 @@
 .portal-layout[data-theme="dark"] .staff-monthly-toolbar input { color-scheme:dark; }
 .staff-monthly-kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
 .staff-monthly-kpis article { display:grid; gap:8px; padding:16px; border:1px solid var(--portal-border); border-radius:11px; background:var(--portal-card); }
-.staff-monthly-kpis small { color:var(--portal-muted); font-size:12px; }
+.staff-monthly-kpis small { color:var(--portal-muted); font-size: 14px; }
 .staff-monthly-kpis b { color:var(--portal-copy); font-size:23px; }
 .staff-monthly-calendar-card,.staff-monthly-delays { padding:18px; }
-.staff-monthly-calendar-card h2,.staff-monthly-delays h2 { margin:0 0 7px; color:var(--portal-copy); font-size:16px; }
-.staff-monthly-calendar-card>p,.staff-monthly-delays>p { margin:0 0 14px; color:var(--portal-muted); font-size:12px; }
+.staff-monthly-calendar-card h2,.staff-monthly-delays h2 { margin:0 0 7px; color:var(--portal-copy); font-size:18px; }
+.staff-monthly-calendar-card>p,.staff-monthly-delays>p { margin:0 0 14px; color:var(--portal-muted); font-size: 14px; }
 .staff-monthly-weekdays,.staff-monthly-calendar { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:7px; }
 .staff-monthly-weekdays { margin-bottom:7px; }
-.staff-monthly-weekdays b { padding:7px 4px; color:var(--portal-muted); text-align:center; font-size:11px; }
+.staff-monthly-weekdays b { padding:7px 4px; color:var(--portal-muted); text-align:center; font-size: 15px; }
 .staff-monthly-day { display:grid; align-content:start; gap:3px; min-width:0; min-height:78px; padding:8px; border:1px solid var(--portal-border); border-radius:8px; background:var(--portal-card); color:var(--portal-copy); text-align:left; cursor:pointer; }
-.staff-monthly-day small,.staff-monthly-day span { color:inherit; font-size:10px; }
+.staff-monthly-day small,.staff-monthly-day span { color:inherit; font-size: 14px; }
 .staff-monthly-day b { color:inherit; font-size:17px; }
 .staff-monthly-day:hover { border-color:#6487df; transform:translateY(-1px); }
 .staff-monthly-day.is-selected { outline:3px solid #587fe0; outline-offset:1px; }
@@ -27,12 +27,12 @@
 .staff-monthly-day.status-absent { background:#fff0ed; border-color:#e9aaa1; color:#8e352c; }
 .staff-monthly-day.status-weekly-off,.staff-monthly-day.status-holiday,.staff-monthly-day.status-non-working-day { background:#eff2f6; color:#526176; }
 .staff-monthly-legend { display:flex; gap:7px; flex-wrap:wrap; margin-top:14px; }
-.staff-monthly-legend span { padding:5px 8px; border-radius:20px; background:#eff2f6; color:#526176; font-size:10px; }
+.staff-monthly-legend span { padding:5px 8px; border-radius:20px; background:#eff2f6; color:#526176; font-size: 14px; }
 .staff-monthly-legend .status-present { background:#e7f6ed; color:#205d38; }
 .staff-monthly-legend .status-delayed { background:#fff4df; color:#72521a; }
 .staff-monthly-legend .status-approved-leave { background:#ededff; color:#42468e; }
 .staff-monthly-legend .status-absent { background:#fff0ed; color:#8e352c; }
-.staff-monthly-delays>div { display:flex; justify-content:space-between; padding:9px 0; border-top:1px solid var(--portal-border); color:var(--portal-copy); font-size:12px; }
+.staff-monthly-delays>div { display:flex; justify-content:space-between; padding:9px 0; border-top:1px solid var(--portal-border); color:var(--portal-copy); font-size: 14px; }
 .staff-monthly-error { color:#a33d31; }
 .staff-monthly-unconfigured { padding:12px; border:1px solid var(--portal-border); border-radius:8px; color:var(--portal-muted); }
 .staff-monthly-overlay { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:20px; background:#101b2c88; }
@@ -48,5 +48,5 @@
 .portal-layout[data-theme="dark"] .staff-monthly-legend .status-delayed { background:#40351f; color:#f1d38d; }
 .portal-layout[data-theme="dark"] .staff-monthly-legend .status-approved-leave { background:#302b4c; color:#d2c7ff; }
 .portal-layout[data-theme="dark"] .staff-monthly-legend .status-absent { background:#442b2b; color:#ffb5aa; }
-@media(max-width:650px) { .staff-monthly-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .staff-monthly-weekdays,.staff-monthly-calendar { gap:4px; } .staff-monthly-day { min-height:68px; padding:5px; } .staff-monthly-day small,.staff-monthly-day span { font-size:9px; } }
+@media(max-width:650px) { .staff-monthly-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .staff-monthly-weekdays,.staff-monthly-calendar { gap:4px; } .staff-monthly-day { min-height:68px; padding:5px; } .staff-monthly-day small,.staff-monthly-day span { font-size: 14px; } }
 @media(max-width:420px) { .staff-monthly-day span { overflow-wrap:anywhere; } .staff-monthly-toolbar { align-items:flex-start; } }

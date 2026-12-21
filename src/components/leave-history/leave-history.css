@@ -23,7 +23,7 @@
 
 .leave-history-summary small {
   color: #243247;
-  font-size: 9px;
+  font-size: 14px;
   letter-spacing: .1em;
 }
 
@@ -51,7 +51,7 @@
 
 .leave-history-kind {
   color: #6179c3;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 750;
 }
 
@@ -65,7 +65,7 @@
   border-radius: 20px;
   background: #fff3e2;
   color: #956524;
-  font-size: 9px;
+  font-size: 14px;
   white-space: nowrap;
 }
 
@@ -83,7 +83,7 @@
   background: #fff;
   color: #3459a5;
   font: inherit;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 650;
   cursor: pointer;
 }
@@ -104,7 +104,7 @@
   border-radius: 8px;
   background: #eff9f2;
   color: #245c39;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .leave-history-feedback.is-error {
@@ -116,26 +116,26 @@
 .leave-history-list p {
   margin: 7px 0;
   color: #627188;
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .leave-history-list article>small {
   color: #7b8797;
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
 .leave-history-empty {
   padding: 22px;
   color: #748198;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .leave-history-link {
   display: inline-block;
   margin-top: 15px;
   color: #5573c8;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 700;
   text-decoration: none;
 }
@@ -148,7 +148,7 @@
     padding: 11px;
   }
   .leave-history-summary b {
-    font-size: 13px;
+    font-size: 15px;
   }
   .leave-history-head {
     align-items: flex-start;

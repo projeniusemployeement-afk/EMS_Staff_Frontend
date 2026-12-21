@@ -13,7 +13,7 @@
 .portal-sidebar label {
   padding: 0 12px 10px;
   color: #71809a;
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: .15em;
 }
@@ -32,7 +32,7 @@
   gap: 11px;
   color: #b4bfd2;
   text-decoration: none;
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .portal-sidebar nav a:hover {
@@ -57,12 +57,12 @@
 .portal-sidebar__foot {
   margin-top: auto;
   color: #6e7d98;
-  font-size: 8px;
+  font-size: 14px;
   letter-spacing: .12em;
   padding: 10px;
 }
 
-.portal-sidebar__foot small { display:block; margin-top:5px; color:#8c9ab0; font-size:9px; letter-spacing:.02em; }
+.portal-sidebar__foot small { display:block; margin-top:5px; color:#8c9ab0; font-size: 12px; letter-spacing:.02em; }
 
 .portal-sidebar__foot:after {
   content: "";
@@ -82,7 +82,7 @@
   }
   .portal-sidebar__foot { display:block; padding:8px 0; }
   .portal-sidebar__foot span { display:none; }
-  .portal-sidebar__foot small { font-size:8px; writing-mode:vertical-rl; transform:rotate(180deg); }
+  .portal-sidebar__foot small { font-size: 12px; writing-mode:vertical-rl; transform:rotate(180deg); }
   .portal-sidebar nav {
     width: 100%;
   }
