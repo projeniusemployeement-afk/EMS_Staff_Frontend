@@ -1,4 +1,4 @@
-.staff-monthly-attendance { display:grid; gap:16px; width:min(1080px,100%); margin-inline:auto; color:var(--portal-copy,#1c2b41); }
+.staff-monthly-attendance { display:grid; gap:16px; width:min(100%,1320px); margin-inline:auto; color:var(--portal-copy,#1c2b41); }
 .staff-monthly-toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
 .staff-monthly-month-label { display:flex; align-items:center; gap:10px; }
 .staff-monthly-month-label h2 { margin:0; font-size:18px; color:var(--portal-copy); }
