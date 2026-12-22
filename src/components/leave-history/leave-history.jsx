@@ -15,7 +15,7 @@ export default function LeaveHistory({ leaveRequests = [], onCancelLeave }) {
   const [typeFilter, setTypeFilter] = useState("All types");
   const [statusFilter, setStatusFilter] = useState("All statuses");
   const pending = leaveRequests.filter(item => item.status === "Pending").length;
-  const leaveTypes = [...new Set(leaveRequests.map(item => item.type).filter(Boolean))].sort();
+  const leaveTypes = [...new Set([...leaveRequests.map(item => item.type).filter(Boolean), "Permission"])].sort();
   const visibleRequests = leaveRequests.filter(item => (typeFilter === "All types" || item.type === typeFilter) && (statusFilter === "All statuses" || item.status === statusFilter));
 
   async function confirmCancellation() {

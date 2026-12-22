@@ -34,6 +34,20 @@
   font-weight: 700;
   white-space: nowrap;
 }
+.attendance-today-content { flex:1; min-width:0; }
+.attendance-today-details { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:14px; }
+.attendance-today-details p { display:grid; gap:4px; min-width:0; padding:9px 11px; border:1px solid #dbe4fa; border-radius:8px; background:rgb(255 255 255 / 70%); }
+.attendance-today-details p>span { color:#65758e; font-size:12px; font-weight:650; text-transform:uppercase; letter-spacing:.04em; }
+.attendance-today-details p>strong { color:#263b60; font-size:15px; overflow-wrap:anywhere; }
+.attendance-today-details .attendance-today-status { display:inline-flex; justify-self:start; padding:4px 9px; border:1px solid transparent; border-radius:20px; font-size:13px; }
+.attendance-today-status.is-present { background:#e7f6ed; border-color:#8fc9a0; color:#205d38; }
+.attendance-today-status.is-grace { background:#eaf1ff; border-color:#9bb4ed; color:#304f9a; }
+.attendance-today-status.is-delayed { background:#fff4df; border-color:#e2bf78; color:#72521a; }
+.attendance-today-status.is-absent { background:#fff0ed; border-color:#e9aaa1; color:#8e352c; }
+.attendance-today-status.is-leave { background:#f1eaff; border-color:#c5ade8; color:#5e378d; }
+.attendance-today-status.is-permission { background:#fff0e2; border-color:#e5b382; color:#85440b; }
+.attendance-today-status.is-unrecorded,.attendance-today-status.is-other { background:#edf0f4; border-color:#d2d9e2; color:#526176; }
+.attendance-corrections-section { margin-top:18px; }
 
 .attendance-toolbar {
   display: flex;
@@ -182,6 +196,9 @@
     align-items: flex-start;
     flex-direction: column;
   }
+  .attendance-today-details { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .attendance-today-status-row { grid-column:1/-1; }
+  .attendance-corrections-section { margin-top:12px; }
   .attendance-kpis {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
@@ -200,6 +217,7 @@
   .attendance-rows b { display: inline-block; justify-self: start; }
   .attendance-toolbar { align-items: flex-start; }
 }
+@media (max-width:380px) { .attendance-today-details { grid-template-columns:minmax(0,1fr); } .attendance-today-status-row { grid-column:auto; } }
 
 @media (max-width:380px) {
   .attendance-toolbar { flex-direction: column; align-items: stretch; }
@@ -256,6 +274,19 @@
 .attendance-correction-request button { justify-self: start; }
 .portal-layout[data-theme="dark"] .attendance-correction-request input[type="date"],
 .portal-layout[data-theme="dark"] .attendance-correction-request input[type="time"] { color-scheme: dark; }
+.portal-layout[data-theme="dark"] .attendance-today { border-color:#35465f; background:linear-gradient(110deg,#1a2940,#1b2537); }
+.portal-layout[data-theme="dark"] .attendance-today h2 { color:#e4ebf5; }
+.portal-layout[data-theme="dark"] .attendance-today>div>p { color:#c2cede; }
+.portal-layout[data-theme="dark"] .attendance-today-details p { border-color:#3a4b64; background:#202f45; }
+.portal-layout[data-theme="dark"] .attendance-today-details p>span { color:#aebdd2; }
+.portal-layout[data-theme="dark"] .attendance-today-details p>strong { color:#e4ebf5; }
+.portal-layout[data-theme="dark"] .attendance-today-status.is-present { background:#203d32; border-color:#3f7756; color:#b8e4c7; }
+.portal-layout[data-theme="dark"] .attendance-today-status.is-grace { background:#1e2e52; border-color:#435f9d; color:#bbceff; }
+.portal-layout[data-theme="dark"] .attendance-today-status.is-delayed { background:#40351f; border-color:#806b38; color:#f1d38d; }
+.portal-layout[data-theme="dark"] .attendance-today-status.is-absent { background:#442b2b; border-color:#82504b; color:#ffb5aa; }
+.portal-layout[data-theme="dark"] .attendance-today-status.is-leave { background:#302043; border-color:#62507a; color:#dec7ff; }
+.portal-layout[data-theme="dark"] .attendance-today-status.is-permission { background:#452b18; border-color:#8c5b36; color:#ffd0a4; }
+.portal-layout[data-theme="dark"] .attendance-today-status.is-unrecorded,.portal-layout[data-theme="dark"] .attendance-today-status.is-other { background:#1c2a3e; border-color:#35465f; color:#c2cede; }
 @media (max-width: 760px) {
   .attendance-correction-request { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .attendance-correction-request .attendance-correction-reason { grid-column: auto; }
