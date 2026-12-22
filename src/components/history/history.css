@@ -126,6 +126,20 @@
   background: #edf2ff;
   color: #5775c5;
 }
+.history-badge.absent { background:#ffebe9; color:#a63831; }
+.history-badge.leave { background:#f1eaff; color:#7042a8; }
+.history-badge.permission { background:#fff0e2; color:#a95816; }
+.history-badge.other { background:#edf0f4; color:#526176; }
+.history-period-selectors { display:flex; flex-wrap:wrap; align-items:end; gap:8px; }
+.history-period-selectors label { display:grid; gap:4px; color:var(--portal-muted); }
+.history-period-selectors select,.history-period-selectors button,.history-photo-button { min-height:38px; padding:7px 10px; border:1px solid var(--portal-input-border); border-radius:7px; background:var(--portal-card); color:var(--portal-copy); font:inherit; }
+.history-period-selectors button,.history-photo-button { cursor:pointer; }
+.history-photo-button { display:block; margin-top:7px; color:var(--portal-link); }
+.history-photo-overlay { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:18px; background:rgb(9 17 29 / 62%); }
+.history-photo-overlay section { width:min(640px,100%); max-height:90vh; overflow:auto; padding:18px; border:1px solid var(--portal-border); border-radius:14px; background:var(--portal-card); color:var(--portal-copy); }
+.history-photo-overlay section>button { float:right; }
+.history-photo-overlay img { display:block; max-width:100%; max-height:68vh; margin:12px auto 0; border-radius:8px; object-fit:contain; }
+.history-photo-error { color:var(--portal-danger,#a63831); }
 
 .history-empty {
   text-align: center;
@@ -144,4 +158,12 @@
   .history-card {
     padding: 14px;
   }
+  .history-period-selectors { width:100%; }
+  .history-period-selectors label { flex:1 1 110px; }
 }
+.portal-layout[data-theme="dark"] .history-badge.present { background:#173b2b; color:#b5ebc6; }
+.portal-layout[data-theme="dark"] .history-badge.absent { background:#432726; color:#ffd1ca; }
+.portal-layout[data-theme="dark"] .history-badge.leave { background:#302043; color:#dec7ff; }
+.portal-layout[data-theme="dark"] .history-badge.permission { background:#452b18; color:#ffd0a4; }
+.portal-layout[data-theme="dark"] .history-badge.delayed { background:#453619; color:#ffe19a; }
+.portal-layout[data-theme="dark"] .history-badge.grace { background:#1e2e52; color:#bbceff; }

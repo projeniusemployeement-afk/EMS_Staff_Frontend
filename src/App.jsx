@@ -269,7 +269,7 @@ export default function App() {
     onSaveProfilePhoto: updateProfilePhoto,
     onRemoveProfilePhoto: deleteProfilePhoto,
     onCheckout: updateCheckout,
-    onLeaveRequest: async request => { try { const item = await staffApi.request("/leaves", { method: "POST", body: { type: request.type, startDate: request.start, endDate: request.end, reason: request.reason, duration: request.duration } }); setLeaveRequests(current => [{ ...item, start: item.startDate, end: item.endDate }, ...current]); setApiError(""); return true; } catch (error) { setApiError(error.message); return false; } },
+    onLeaveRequest: async request => { try { const item = await staffApi.request("/leaves", { method: "POST", body: { type: request.type, startDate: request.start, endDate: request.end, reason: request.reason, duration: request.duration, startTime: request.startTime, endTime: request.endTime } }); setLeaveRequests(current => [{ ...item, start: item.startDate, end: item.endDate }, ...current]); setApiError(""); return true; } catch (error) { setApiError(error.message); return false; } },
     onSubmitMorningUpdate: message => workReportMutation("/work-reports/mine/morning", "PUT", { message }),
     onSubmitEveningUpdate: message => workReportMutation("/work-reports/mine/evening", "PUT", { message }),
     onLoadWorkUpdateHistory: loadWorkUpdateHistory,

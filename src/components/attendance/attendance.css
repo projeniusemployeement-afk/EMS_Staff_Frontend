@@ -131,6 +131,10 @@
   color: #647288;
   font-size: 14px;
 }
+.attendance-rows .attendance-row-header,.attendance-rows .attendance-record-row { display:grid; grid-template-columns:minmax(105px,1fr) minmax(85px,.8fr) minmax(100px,.9fr) minmax(105px,.9fr) minmax(155px,1.5fr); align-items:center; gap:10px; }
+.attendance-rows .attendance-row-header { border-top:0; color:var(--portal-muted); font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
+.attendance-location-cell small { display:block; margin-top:3px; color:var(--portal-muted); font-size:12px; }
+.attendance-location-cell button { display:block; margin-top:5px; padding:4px 8px; border:1px solid var(--portal-input-border); border-radius:6px; background:var(--portal-card); color:var(--portal-link); font:inherit; cursor:pointer; }
 
 .attendance-rows b {
   color: #50856a;
@@ -146,6 +150,25 @@
 }
 
 .attendance-status--present { color: #2f7655 !important; }
+.attendance-status--absent { color:#a63831 !important; }
+.attendance-status--leave { color:#7042a8 !important; }
+.attendance-status--permission { color:#a95816 !important; }
+.attendance-status--other { color:var(--portal-muted) !important; }
+.portal-layout[data-theme="dark"] .attendance-status--present { color:#b5ebc6 !important; }
+.portal-layout[data-theme="dark"] .attendance-status--absent { color:#ffd1ca !important; }
+.portal-layout[data-theme="dark"] .attendance-status--leave { color:#dec7ff !important; }
+.portal-layout[data-theme="dark"] .attendance-status--permission { color:#ffd0a4 !important; }
+.portal-layout[data-theme="dark"] .attendance-status--grace { color:#bbceff !important; }
+.portal-layout[data-theme="dark"] .attendance-status--delayed { color:#ffe19a !important; }
+.attendance-period-selectors { display:flex; flex-wrap:wrap; align-items:end; gap:8px; }
+.attendance-period-selectors label { display:grid; gap:4px; color:var(--portal-muted); }
+.attendance-period-selectors select,.attendance-period-selectors button { min-height:38px; padding:7px 10px; border:1px solid var(--portal-input-border); border-radius:8px; background:var(--portal-card); color:var(--portal-copy); font:inherit; }
+.attendance-period-selectors button { cursor:pointer; }
+.attendance-photo-overlay { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:18px; background:rgb(9 17 29 / 62%); }
+.attendance-photo-overlay section { width:min(640px,100%); max-height:90vh; overflow:auto; padding:18px; border:1px solid var(--portal-border); border-radius:14px; background:var(--portal-card); color:var(--portal-copy); }
+.attendance-photo-overlay section>button { float:right; }
+.attendance-photo-overlay img { display:block; max-width:100%; max-height:68vh; margin:12px auto 0; border-radius:8px; object-fit:contain; }
+.attendance-photo-error { color:#a63831; }
 
 .attendance-date {
   color: #3c4e67;
@@ -170,6 +193,10 @@
     gap: 6px;
     font-size: 15px;
   }
+  .attendance-rows .attendance-row-header { display:none; }
+  .attendance-rows .attendance-record-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .attendance-location-cell { grid-column:1/-1; overflow-wrap:anywhere; }
+  .attendance-record-row>[data-label]::before { display:block; margin-bottom:3px; color:var(--portal-muted); content:attr(data-label); font-size:12px; font-weight:600; }
   .attendance-rows b { display: inline-block; justify-self: start; }
   .attendance-toolbar { align-items: flex-start; }
 }

@@ -3,9 +3,10 @@
 .staff-monthly-month-label { display:flex; align-items:center; gap:10px; }
 .staff-monthly-month-label h2 { margin:0; font-size:18px; color:var(--portal-copy); }
 .staff-monthly-month-label button { display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--portal-border); border-radius:8px; background:var(--portal-card); color:var(--portal-copy); font-size:24px; cursor:pointer; }
-.staff-monthly-toolbar label { display:flex; align-items:center; gap:8px; color:var(--portal-muted); }
-.staff-monthly-toolbar input { padding:9px; border:1px solid var(--portal-input-border); border-radius:8px; background:var(--portal-card); color:var(--portal-copy); color-scheme:light; }
-.portal-layout[data-theme="dark"] .staff-monthly-toolbar input { color-scheme:dark; }
+.staff-monthly-toolbar label { display:grid; gap:4px; color:var(--portal-muted); }
+.staff-monthly-selectors { display:flex; align-items:end; flex-wrap:wrap; gap:8px; }
+.staff-monthly-selectors select,.staff-monthly-selectors button { min-height:40px; padding:8px 10px; border:1px solid var(--portal-input-border); border-radius:8px; background:var(--portal-card); color:var(--portal-copy); font:inherit; }
+.staff-monthly-selectors button { cursor:pointer; }
 .staff-monthly-kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
 .staff-monthly-kpis article { display:grid; gap:8px; padding:16px; border:1px solid var(--portal-border); border-radius:11px; background:var(--portal-card); }
 .staff-monthly-kpis small { color:var(--portal-muted); font-size: 14px; }
@@ -25,6 +26,8 @@
 .staff-monthly-day.status-delayed { background:#fff4df; border-color:#e2bf78; color:#72521a; }
 .staff-monthly-day.status-approved-leave { background:#ededff; border-color:#b7b9ef; color:#42468e; }
 .staff-monthly-day.status-absent { background:#fff0ed; border-color:#e9aaa1; color:#8e352c; }
+.staff-monthly-day.status-grace-time { background:#eaf1ff; border-color:#9bb4ed; color:#304f9a; }
+.staff-monthly-day.status-permission { background:#fff0e2; border-color:#e5b07e; color:#914c13; }
 .staff-monthly-day.status-weekly-off,.staff-monthly-day.status-holiday,.staff-monthly-day.status-non-working-day { background:#eff2f6; color:#526176; }
 .staff-monthly-legend { display:flex; gap:7px; flex-wrap:wrap; margin-top:14px; }
 .staff-monthly-legend span { padding:5px 8px; border-radius:20px; background:#eff2f6; color:#526176; font-size: 14px; }
@@ -32,6 +35,9 @@
 .staff-monthly-legend .status-delayed { background:#fff4df; color:#72521a; }
 .staff-monthly-legend .status-approved-leave { background:#ededff; color:#42468e; }
 .staff-monthly-legend .status-absent { background:#fff0ed; color:#8e352c; }
+.staff-monthly-legend .status-grace-time { background:#eaf1ff; color:#304f9a; }
+.staff-monthly-legend .status-permission { background:#fff0e2; color:#914c13; }
+.staff-monthly-legend .status-approved-leave { background:#f1eaff; color:#7042a8; }
 .staff-monthly-delays>div { display:flex; justify-content:space-between; padding:9px 0; border-top:1px solid var(--portal-border); color:var(--portal-copy); font-size: 14px; }
 .staff-monthly-error { color:#a33d31; }
 .staff-monthly-unconfigured { padding:12px; border:1px solid var(--portal-border); border-radius:8px; color:var(--portal-muted); }
@@ -39,10 +45,16 @@
 .staff-monthly-detail { width:min(420px,100%); padding:20px; color:var(--portal-copy); }
 .staff-monthly-detail button { float:right; }
 .staff-monthly-detail h2 { margin-top:35px; }
+.staff-monthly-photo { display:block; max-width:100%; max-height:65vh; margin:12px auto; border-radius:9px; object-fit:contain; }
 .portal-layout[data-theme="dark"] .staff-monthly-day.status-present { background:#203d32; border-color:#3f7756; color:#b8e4c7; }
 .portal-layout[data-theme="dark"] .staff-monthly-day.status-delayed { background:#40351f; border-color:#806b38; color:#f1d38d; }
 .portal-layout[data-theme="dark"] .staff-monthly-day.status-approved-leave { background:#302b4c; border-color:#625895; color:#d2c7ff; }
 .portal-layout[data-theme="dark"] .staff-monthly-day.status-absent { background:#442b2b; border-color:#82504b; color:#ffb5aa; }
+.portal-layout[data-theme="dark"] .staff-monthly-day.status-grace-time { background:#1e2e52; border-color:#435f9d; color:#bbceff; }
+.portal-layout[data-theme="dark"] .staff-monthly-day.status-permission { background:#452b18; border-color:#8c5b36; color:#ffd0a4; }
+.portal-layout[data-theme="dark"] .staff-monthly-legend .status-grace-time { background:#1e2e52; color:#bbceff; }
+.portal-layout[data-theme="dark"] .staff-monthly-legend .status-permission { background:#452b18; color:#ffd0a4; }
+.portal-layout[data-theme="dark"] .staff-monthly-legend .status-approved-leave { background:#302043; color:#dec7ff; }
 .portal-layout[data-theme="dark"] .staff-monthly-day.status-weekly-off,.portal-layout[data-theme="dark"] .staff-monthly-day.status-holiday,.portal-layout[data-theme="dark"] .staff-monthly-day.status-non-working-day,.portal-layout[data-theme="dark"] .staff-monthly-legend span { background:#1c2a3e; border-color:#35465f; color:#c2cede; }
 .portal-layout[data-theme="dark"] .staff-monthly-legend .status-present { background:#203d32; color:#b8e4c7; }
 .portal-layout[data-theme="dark"] .staff-monthly-legend .status-delayed { background:#40351f; color:#f1d38d; }

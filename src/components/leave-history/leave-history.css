@@ -73,6 +73,13 @@
   background: #edf0f4;
   color: #526176;
 }
+.leave-history-status.is-approved { background:#e8f6ed; color:#267044; }
+.leave-history-status.is-rejected { background:#fff0ee; color:#a53b32; }
+.leave-history-filters { display:flex; flex-wrap:wrap; align-items:end; gap:12px; margin:0 0 14px; padding:14px; border:1px solid var(--portal-border); border-radius:10px; background:var(--portal-card); }
+.leave-history-filters label { display:grid; gap:5px; min-width:160px; color:var(--portal-copy); font-size:14px; font-weight:650; }
+.leave-history-filters select { min-height:40px; padding:7px 10px; border:1px solid var(--portal-input-border); border-radius:8px; background:var(--portal-card); color:var(--portal-copy); font:inherit; }
+.leave-history-clear { min-height:40px; padding:7px 12px; border:1px solid var(--portal-input-border); border-radius:8px; background:transparent; color:var(--portal-copy); font:inherit; cursor:pointer; }
+.leave-history-permission-time { font-weight:700; }
 
 .leave-history-cancel {
   display: block;
@@ -184,6 +191,8 @@
   background: #303c4f;
   color: #d0dae8;
 }
+.portal-layout[data-theme="dark"] .leave-history-status.is-approved { background:#173b2b; color:#b5ebc6; }
+.portal-layout[data-theme="dark"] .leave-history-status.is-rejected { background:#432726; color:#ffd1ca; }
 
 .portal-layout[data-theme="dark"] .leave-history-feedback.is-success {
   border-color: #356347;
