@@ -3,10 +3,11 @@
 }
 
 .attendance-today {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
   padding: 23px;
   border-radius: 12px;
   background: linear-gradient(110deg,#eaf0ff,#f4f6ff);
@@ -14,7 +15,7 @@
 }
 
 .attendance-today h2 {
-  margin: 9px 0 5px;
+  margin: 7px 0 0;
   font-size: 20px;
 }
 
@@ -24,8 +25,14 @@
   font-size: 14px;
 }
 
-.attendance-today>a {
-  padding: 10px 14px;
+.attendance-today-actions>a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 132px;
+  min-height: 46px;
+  box-sizing: border-box;
+  padding: 10px 18px;
   border-radius: 7px;
   background: #4569d5;
   color: white;
@@ -35,10 +42,10 @@
   white-space: nowrap;
 }
 .attendance-today-content { flex:1; min-width:0; }
-.attendance-today-details { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:14px; }
-.attendance-today-details p { display:grid; gap:4px; min-width:0; padding:9px 11px; border:1px solid #dbe4fa; border-radius:8px; background:rgb(255 255 255 / 70%); }
+.attendance-today-details { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:16px; }
+.attendance-today-details p { display:flex; flex-direction:column; align-items:flex-start; gap:8px; box-sizing:border-box; min-width:0; min-height:92px; margin:0; padding:14px 15px; border:1px solid #dbe4fa; border-radius:9px; background:rgb(255 255 255 / 70%); }
 .attendance-today-details p>span { color:#65758e; font-size:12px; font-weight:650; text-transform:uppercase; letter-spacing:.04em; }
-.attendance-today-details p>strong { color:#263b60; font-size:15px; overflow-wrap:anywhere; }
+.attendance-today-details p>strong { display:flex; align-items:center; min-height:24px; color:#263b60; font-size:15px; line-height:1.35; overflow-wrap:anywhere; }
 .attendance-today-details .attendance-today-status { display:inline-flex; justify-self:start; padding:4px 9px; border:1px solid transparent; border-radius:20px; font-size:13px; }
 .attendance-today-status.is-present { background:#e7f6ed; border-color:#8fc9a0; color:#205d38; }
 .attendance-today-status.is-grace { background:#eaf1ff; border-color:#9bb4ed; color:#304f9a; }
@@ -47,6 +54,8 @@
 .attendance-today-status.is-leave { background:#f1eaff; border-color:#c5ade8; color:#5e378d; }
 .attendance-today-status.is-permission { background:#fff0e2; border-color:#e5b382; color:#85440b; }
 .attendance-today-status.is-unrecorded,.attendance-today-status.is-other { background:#edf0f4; border-color:#d2d9e2; color:#526176; }
+.attendance-today-actions { display:flex; justify-content:flex-end; padding-top:14px; border-top:1px solid #dbe4fa; }
+.attendance-today-actions a { flex:none; }
 .attendance-corrections-section { margin-top:18px; }
 
 .attendance-toolbar {
@@ -193,12 +202,14 @@
 
 @media (max-width:600px) {
   .attendance-today {
-    align-items: flex-start;
-    flex-direction: column;
+    gap:14px;
+    padding:18px;
   }
-  .attendance-today-details { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .attendance-today-status-row { grid-column:1/-1; }
+  .attendance-today-details { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .attendance-today-details p { min-height:88px; padding:12px; }
   .attendance-corrections-section { margin-top:12px; }
+  .attendance-today-actions { justify-content:stretch; }
+  .attendance-today-actions>a { width:100%; }
   .attendance-kpis {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
@@ -217,7 +228,8 @@
   .attendance-rows b { display: inline-block; justify-self: start; }
   .attendance-toolbar { align-items: flex-start; }
 }
-@media (max-width:380px) { .attendance-today-details { grid-template-columns:minmax(0,1fr); } .attendance-today-status-row { grid-column:auto; } }
+@media (min-width:601px) and (max-width:900px) { .attendance-today-details { gap:10px; } .attendance-today-details p { padding:12px; } }
+@media (max-width:380px) { .attendance-today-details { grid-template-columns:minmax(0,1fr); } .attendance-today-details p { min-height:0; } }
 
 @media (max-width:380px) {
   .attendance-toolbar { flex-direction: column; align-items: stretch; }
@@ -276,7 +288,7 @@
 .portal-layout[data-theme="dark"] .attendance-correction-request input[type="time"] { color-scheme: dark; }
 .portal-layout[data-theme="dark"] .attendance-today { border-color:#35465f; background:linear-gradient(110deg,#1a2940,#1b2537); }
 .portal-layout[data-theme="dark"] .attendance-today h2 { color:#e4ebf5; }
-.portal-layout[data-theme="dark"] .attendance-today>div>p { color:#c2cede; }
+.portal-layout[data-theme="dark"] .attendance-today-actions { border-color:#3a4b64; }
 .portal-layout[data-theme="dark"] .attendance-today-details p { border-color:#3a4b64; background:#202f45; }
 .portal-layout[data-theme="dark"] .attendance-today-details p>span { color:#aebdd2; }
 .portal-layout[data-theme="dark"] .attendance-today-details p>strong { color:#e4ebf5; }
