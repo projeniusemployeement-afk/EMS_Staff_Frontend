@@ -19,7 +19,7 @@ function LocationPhotoDetails({ location, hasPhoto, onViewPhoto }) {
   const label = location.address || (location.coordinates ? "Address unavailable" : "Location unavailable");
   return <div className="staff-location-photo">
     <div className="staff-location-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg><span>{label}</span></div>
-    {location.coordinates && <div className="staff-location-coordinates"><span className="staff-location-coordinate-label">GPS</span><span>{location.coordinates}</span></div>}
+    {location.coordinates && <div className="staff-location-coordinates"><svg className="staff-location-gps-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg><span className="staff-location-coordinate-label">GPS</span><span>{location.coordinates}</span></div>}
     <div className="staff-location-photo-action">{hasPhoto ? <button type="button" className="staff-photo-action" onClick={onViewPhoto}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l1.5-2h5L16 7h4v12H4z"/><circle cx="12" cy="13" r="3.2"/></svg>View photo</button> : <span className="staff-photo-unavailable">No photo</span>}</div>
   </div>;
 }
