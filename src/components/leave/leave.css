@@ -62,6 +62,15 @@
   box-shadow: 0 0 0 3px #e9efff;
 }
 
+.leave-form .leave-permission-times label { min-width:0; }
+.leave-form .leave-permission-times input { background:var(--portal-card,#fff); color:var(--portal-copy,#3b4b63); }
+.leave-form .leave-permission-times .leave-time-hint { display:block; margin-top:6px; color:var(--portal-muted,#65758e); font-size:12px; font-weight:500; line-height:1.4; }
+.leave-form .leave-permission-times .leave-field-error { display:block; margin-top:5px; color:#a63831; font-size:13px; font-weight:650; line-height:1.4; }
+.leave-form .leave-permission-times label.has-error input { border-color:#b94a43; }
+.portal-layout[data-theme="dark"] .staff-leave .leave-permission-times .leave-time-hint { color:#bdc9d9; }
+.portal-layout[data-theme="dark"] .staff-leave .leave-permission-times .leave-field-error { color:#ffaaa0; }
+.portal-layout[data-theme="dark"] .staff-leave .leave-permission-times input { border-color:var(--portal-input-border); background:var(--portal-card); color:var(--portal-copy); color-scheme:dark; }
+
 .leave-dates {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -136,4 +145,6 @@
   .leave-form {
     padding: 17px;
   }
+  .leave-form .leave-permission-times { gap:4px; }
+  .leave-form .leave-permission-times label { margin-block:10px; }
 }

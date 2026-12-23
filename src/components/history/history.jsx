@@ -15,6 +15,15 @@ function displayLocation(location) {
 }
 const statusClass = status => ({ "Grace Time":"grace", Delayed:"delayed", Absent:"absent", Leave:"leave", Permission:"permission", Present:"present" }[status] || "other");
 
+function LocationPhotoDetails({ location, hasPhoto, onViewPhoto }) {
+  const label = location.address || (location.coordinates ? "Address unavailable" : "Location unavailable");
+  return <div className="staff-location-photo">
+    <div className="staff-location-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg><span>{label}</span></div>
+    {location.coordinates && <div className="staff-location-coordinates"><span className="staff-location-coordinate-label">GPS</span><span>{location.coordinates}</span></div>}
+    <div className="staff-location-photo-action">{hasPhoto ? <button type="button" className="staff-photo-action" onClick={onViewPhoto}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l1.5-2h5L16 7h4v12H4z"/><circle cx="12" cy="13" r="3.2"/></svg>View photo</button> : <span className="staff-photo-unavailable">No photo</span>}</div>
+  </div>;
+}
+
 export default function History({ records = [] }) {
   const currentMonth = localMonthKey();
   const [year, setYear] = useState(currentMonth.slice(0, 4));
@@ -44,7 +53,7 @@ export default function History({ records = [] }) {
       <div className="history-toolbar"><div><h2>Daily records</h2><p>Attendance records for {monthLabel}</p></div><div className="history-period-selectors"><label>Month<select value={monthNumber} onChange={event => setMonthNumber(event.target.value)}>{Array.from({ length: 12 }, (_, index) => <option key={index + 1} value={String(index + 1).padStart(2, "0")}>{new Date(2000, index, 1).toLocaleDateString("en-US", { month: "long" })}</option>)}</select></label><label>Year<select value={year} onChange={event => setYear(event.target.value)}>{years.map(value => <option key={value}>{value}</option>)}</select></label><button type="button" onClick={() => { setYear(currentMonth.slice(0, 4)); setMonthNumber(currentMonth.slice(5)); }}>Current month</button></div></div>
       <div className="history-table-wrap"><table><thead><tr><th>DATE</th><th>DAY</th><th>CHECK IN</th><th>CHECK OUT</th><th>STATUS</th><th>LOCATION & PHOTO</th></tr></thead><tbody>{data.length ? data.map(record => {
         const location = displayLocation(record.location);
-        return <tr key={record.id || `${record.date}-${record.checkin}`}><td>{new Date(`${record.date}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" })}</td><td>{new Date(`${record.date}T12:00:00`).toLocaleDateString("en-US", { weekday: "long" })}</td><td>{record.checkin || "—"}</td><td>{record.checkout || "—"}</td><td><span className={`history-badge ${statusClass(record.status)}`}>{record.status || "Other"}</span></td><td>{location.address ? <><span>{location.address}</span>{location.coordinates && <small className="history-location-coordinates">GPS: {location.coordinates}</small>}</> : location.coordinates ? <><span>Address unavailable</span><small className="history-location-coordinates">GPS: {location.coordinates}</small></> : "—"}{record.hasPhoto && <button type="button" className="history-photo-button" onClick={() => viewPhoto(record)}>View photo</button>}</td></tr>;
+        return <tr key={record.id || `${record.date}-${record.checkin}`}><td>{new Date(`${record.date}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" })}</td><td>{new Date(`${record.date}T12:00:00`).toLocaleDateString("en-US", { weekday: "long" })}</td><td>{record.checkin || "—"}</td><td>{record.checkout || "—"}</td><td><span className={`history-badge ${statusClass(record.status)}`}>{record.status || "Other"}</span></td><td className="history-location-cell"><LocationPhotoDetails location={location} hasPhoto={record.hasPhoto} onViewPhoto={() => viewPhoto(record)} /></td></tr>;
       }) : <tr><td colSpan="6" className="history-empty">No attendance records for this month.</td></tr>}</tbody></table></div>
     </article>
     {photoError && <p role="alert" className="history-photo-error">{photoError}</p>}

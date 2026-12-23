@@ -165,8 +165,19 @@
 }
 .attendance-rows .attendance-row-header,.attendance-rows .attendance-record-row { display:grid; grid-template-columns:minmax(105px,1fr) minmax(85px,.8fr) minmax(100px,.9fr) minmax(105px,.9fr) minmax(155px,1.5fr); align-items:center; gap:10px; }
 .attendance-rows .attendance-row-header { border-top:0; color:var(--portal-muted); font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
-.attendance-location-cell small { display:block; margin-top:3px; color:var(--portal-muted); font-size:12px; }
-.attendance-location-cell button { display:block; margin-top:5px; padding:4px 8px; border:1px solid var(--portal-input-border); border-radius:6px; background:var(--portal-card); color:var(--portal-link); font:inherit; cursor:pointer; }
+.attendance-location-cell { min-width:0; }
+.staff-location-photo { display:grid; gap:7px; min-width:0; }
+.staff-location-primary { display:grid; grid-template-columns:16px minmax(0,1fr); align-items:start; gap:7px; min-width:0; color:var(--portal-copy); font-weight:600; line-height:1.4; }
+.staff-location-primary svg { width:16px; height:16px; margin-top:2px; fill:none; stroke:var(--portal-link); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.staff-location-primary span { min-width:0; overflow-wrap:anywhere; }
+.staff-location-coordinates { display:flex; flex-wrap:wrap; align-items:baseline; gap:5px; min-width:0; color:var(--portal-muted); font-size:12px; line-height:1.4; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.staff-location-coordinate-label { color:var(--portal-muted); font-size:10px; font-weight:750; letter-spacing:.05em; }
+.staff-location-photo-action { min-width:0; }
+.staff-photo-action { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:34px; max-width:100%; padding:5px 9px; border:1px solid var(--portal-input-border); border-radius:7px; background:var(--portal-card); color:var(--portal-link); font:inherit; font-size:13px; font-weight:650; cursor:pointer; }
+.staff-photo-action svg { width:15px; height:15px; flex:0 0 15px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.staff-photo-unavailable { display:inline-block; color:var(--portal-muted); font-size:12px; }
+.portal-layout[data-theme="dark"] .staff-location-primary svg { stroke:#a9c2ff; }
+.portal-layout[data-theme="dark"] .staff-photo-action { background:var(--portal-card); color:#b8ccff; }
 
 .attendance-rows b {
   color: #50856a;
@@ -220,6 +231,7 @@
   .attendance-corrections-section { margin-top:12px; }
   .attendance-today-actions { min-height:80px; }
   .attendance-today-actions>a { width:100%; }
+  .attendance-rows .attendance-row-header,.attendance-rows .attendance-record-row { grid-template-columns:minmax(82px,.85fr) minmax(72px,.72fr) minmax(84px,.86fr) minmax(88px,.9fr) minmax(170px,1.5fr); gap:8px; }
 }
 @media (max-width:600px) {
   .attendance-kpis {
