@@ -1,11 +1,20 @@
 .staff-daily-work-report { display: grid; gap: 16px; color: #243247; }
+.daily-report-page-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; min-width:0; }
+.daily-report-page-heading .portal-page-heading { min-width:0; margin:0; }
+.daily-report-period-selectors { display:flex; align-items:end; flex:0 0 auto; gap:10px; padding-bottom:2px; }
+.daily-report-period-selectors label { display:grid; gap:5px; color:var(--portal-muted); font-size:13px; font-weight:650; }
+.daily-report-period-selectors select { min-width:145px; min-height:42px; padding:7px 10px; border:1px solid var(--portal-input-border); border-radius:8px; background:var(--portal-card); color:var(--portal-copy); font:inherit; }
 .daily-update-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; align-items: start; }
 .daily-update-card,.daily-update-history,.daily-update-suggestions { min-width: 0; padding: 20px; }
 .daily-update-card>header,.daily-update-history>header { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
 .daily-update-card h2,.daily-update-history h2 { margin: 5px 0; color: #17243a; font-size: 18px; }
 .daily-update-card header p,.daily-update-history header p { margin: 0; color: #526176; font-size: 14px; }
-.daily-update-status { flex: none; padding: 6px 9px; border-radius: 99px; background: #edf1f6; color: #46566c; font-size: 14px; font-weight: 650; }
-.daily-update-status.is-submitted { background: #e8f7ef; color: #287348; }
+.daily-update-card-status { display:grid; justify-items:end; gap:5px; max-width:240px; }
+.daily-update-card-status small { color:var(--portal-muted); font-size:12px; text-align:right; }
+.daily-report-status { display:inline-flex; align-items:center; width:max-content; max-width:100%; padding:5px 9px; border:1px solid transparent; border-radius:99px; font-size:12px; font-style:normal; font-weight:700; line-height:1.25; }
+.daily-report-status.is-submitted { border-color:#a8d7b8; background:#e8f7ef; color:#287348; }
+.daily-report-status.is-not-submitted { border-color:#cbd9eb; background:#edf3fb; color:#415f85; }
+.daily-report-status.is-closed { border-color:#e8c4a5; background:#fff0e4; color:#9b4f1e; }
 .daily-update-window { margin: -5px 0 14px; color: #865311; font-size: 15px; font-weight: 650; }
 .daily-update-configured-window { margin: 0 0 7px; color: #526176; font-size: 15px; }
 .daily-update-window.is-open { color: #287348; }
@@ -22,7 +31,6 @@
 .daily-update-card button:disabled { opacity: .6; cursor: not-allowed; }
 .daily-update-feedback { margin: 0; padding: 11px 13px; border: 1px solid #b8dec8; border-radius: 8px; background: #eff9f2; color: #245c39; font-size: 14px; }
 .daily-update-feedback.is-error { border-color: #edc2bc; background: #fff4f2; color: #8d3028; }
-.daily-update-history-list { display: grid; gap: 10px; }
 .daily-update-suggestions>header { margin-bottom: 14px; }
 .daily-update-suggestions h2 { margin: 5px 0; color: #17243a; font-size: 18px; }
 .daily-update-suggestions header p { margin: 0; color: #526176; font-size: 14px; }
@@ -33,29 +41,61 @@
 .daily-suggestion-meta span { padding: 3px 8px; border-radius: 99px; background: #e6efff; color: #244f9f; font-size: 14px; font-weight: 700; }
 .daily-update-suggestion-list article>p { margin: 9px 0; color: #34445a; font-size: 15px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
 .daily-update-suggestion-list article>small { color: #526176; font-size: 14px; }
-.daily-update-history-list>article { display: grid; grid-template-columns: minmax(120px,.55fr) repeat(2,minmax(0,1fr)); gap: 14px; padding: 14px; border: 1px solid #dce3ed; border-radius: 9px; background: #fff; }
-.daily-update-history-list h3 { margin: 0; color: #17243a; font-size: 15px; }
-.daily-update-history-list article>div { min-width: 0; }
-.daily-update-history-list b { color: #243247; font-size: 15px; }
-.daily-update-history-list p { margin: 5px 0; color: #34445a; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
-.daily-update-history-list small,.daily-update-empty { color: #526176; font-size: 14px; }
-.daily-update-empty { margin: 0; }
+.daily-update-empty { margin:0; color:#526176; font-size:14px; }
+.daily-report-table-wrap { width:100%; min-width:0; overflow-x:auto; overscroll-behavior-inline:contain; }
+.daily-report-table { width:100%; min-width:940px; border-collapse:collapse; table-layout:fixed; }
+.daily-report-table th,.daily-report-table td { padding:12px 10px; border-bottom:1px solid var(--portal-border); text-align:left; vertical-align:top; color:var(--portal-copy); }
+.daily-report-table th { background:var(--portal-soft); color:var(--portal-muted); font-size:12px; font-weight:700; }
+.daily-report-table th:first-child,.daily-report-table td:first-child { width:145px; }
+.daily-report-table th:nth-child(2),.daily-report-table th:nth-child(3) { width:22%; }
+.daily-report-table th:nth-child(4) { width:170px; }
+.daily-report-table th:nth-child(5) { width:165px; }
+.daily-report-date-cell { font-weight:650; }
+.daily-report-update-text,.daily-report-update-preview,.daily-report-placeholder { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.5; }
+.daily-report-placeholder { color:var(--portal-muted); font-style:italic; }
+.daily-report-long-update { min-width:0; }
+.daily-report-update-preview { display:-webkit-box; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:4; }
+.daily-report-long-update details { margin-top:6px; }
+.daily-report-long-update summary { color:var(--portal-link); font-size:12px; font-weight:700; cursor:pointer; }
+.daily-report-long-update details .daily-report-update-text { margin-top:7px; }
+.daily-report-paired-meta { display:grid; gap:9px; min-width:0; }
+.daily-report-paired-meta>span { display:grid; gap:3px; min-width:0; color:var(--portal-muted); font-size:12px; line-height:1.4; overflow-wrap:anywhere; }
+.daily-report-paired-meta b { color:var(--portal-copy); font-size:11px; }
+.daily-report-status-list { gap:8px; }
+.daily-report-status-list>span { align-items:start; }
 .portal-layout[data-theme="dark"] .staff-daily-work-report { color: #dce5f2; }
-.portal-layout[data-theme="dark"] .daily-update-card h2,.portal-layout[data-theme="dark"] .daily-update-history h2,.portal-layout[data-theme="dark"] .daily-update-suggestions h2,.portal-layout[data-theme="dark"] .daily-update-history-list h3,.portal-layout[data-theme="dark"] .daily-update-history-list b { color: #e4ebf5; }
-.portal-layout[data-theme="dark"] .daily-update-card header p,.portal-layout[data-theme="dark"] .daily-update-history header p,.portal-layout[data-theme="dark"] .daily-update-suggestions header p,.portal-layout[data-theme="dark"] .daily-update-card>label,.portal-layout[data-theme="dark"] .daily-update-card footer small,.portal-layout[data-theme="dark"] .daily-update-history-list p,.portal-layout[data-theme="dark"] .daily-update-history-list small,.portal-layout[data-theme="dark"] .daily-update-empty { color: #b9c7d9; }
+.portal-layout[data-theme="dark"] .daily-update-card h2,.portal-layout[data-theme="dark"] .daily-update-history h2,.portal-layout[data-theme="dark"] .daily-update-suggestions h2 { color: #e4ebf5; }
+.portal-layout[data-theme="dark"] .daily-update-card header p,.portal-layout[data-theme="dark"] .daily-update-history header p,.portal-layout[data-theme="dark"] .daily-update-suggestions header p,.portal-layout[data-theme="dark"] .daily-update-card>label,.portal-layout[data-theme="dark"] .daily-update-card footer small,.portal-layout[data-theme="dark"] .daily-update-empty { color: #b9c7d9; }
 .portal-layout[data-theme="dark"] .daily-update-configured-window { color:#b9c7d9; }
 .portal-layout[data-theme="dark"] .daily-update-card textarea { border-color: #465873; background: #101b2b; color: #e4ebf5; }
 .portal-layout[data-theme="dark"] .daily-update-card textarea::placeholder { color: #a9b8cc; }
-.portal-layout[data-theme="dark"] .daily-update-history-list>article { border-color: #35465f; background: #172337; }
 .portal-layout[data-theme="dark"] .daily-update-suggestion-list article { border-color: #35465f; background: #172337; }
 .portal-layout[data-theme="dark"] .daily-update-suggestion-list article.is-new { border-color: #526f9f; background: #1b2b43; }
 .portal-layout[data-theme="dark"] .daily-suggestion-meta,.portal-layout[data-theme="dark"] .daily-update-suggestion-list article>p { color: #e4ebf5; }
 .portal-layout[data-theme="dark"] .daily-suggestion-meta span { background: #263d62; color: #c5d6ff; }
 .portal-layout[data-theme="dark"] .daily-update-suggestion-list article>small { color: #b9c7d9; }
-.portal-layout[data-theme="dark"] .daily-update-status { background: #26364d; color: #d4deeb; }
-.portal-layout[data-theme="dark"] .daily-update-status.is-submitted { background: #173b2b; color: #b5ebc6; }
+.portal-layout[data-theme="dark"] .daily-report-period-selectors select { border-color:var(--portal-input-border); background:var(--portal-card); color:var(--portal-copy); color-scheme:dark; }
+.portal-layout[data-theme="dark"] .daily-update-card-status small { color:#b9c7d9; }
+.portal-layout[data-theme="dark"] .daily-report-status.is-submitted { border-color:#356347; background:#173b2b; color:#b5ebc6; }
+.portal-layout[data-theme="dark"] .daily-report-status.is-not-submitted { border-color:#405573; background:#24354d; color:#c8d9f2; }
+.portal-layout[data-theme="dark"] .daily-report-status.is-closed { border-color:#704638; background:#422d24; color:#ffc39e; }
+.portal-layout[data-theme="dark"] .daily-report-table th { border-color:var(--portal-border); background:#1c2a40; color:#b9c7d9; }
+.portal-layout[data-theme="dark"] .daily-report-table td { border-color:var(--portal-border); color:var(--portal-copy); }
+.portal-layout[data-theme="dark"] .daily-report-placeholder,.portal-layout[data-theme="dark"] .daily-report-paired-meta>span { color:#b9c7d9; }
+.portal-layout[data-theme="dark"] .daily-report-paired-meta b { color:var(--portal-copy); }
 .portal-layout[data-theme="dark"] .daily-update-feedback.is-success { border-color: #356347; background: #173b2b; color: #b5ebc6; }
 .portal-layout[data-theme="dark"] .daily-update-feedback.is-error { border-color: #78443e; background: #432726; color: #ffd1ca; }
 @media (max-width: 850px) { .daily-update-grid { grid-template-columns: 1fr; } }
-@media (max-width: 600px) { .daily-update-card,.daily-update-history,.daily-update-suggestions { padding: 15px; } .daily-update-card>header,.daily-update-history>header { flex-direction: column; } .daily-update-history-list>article { grid-template-columns: 1fr; gap: 9px; } }
+@media (max-width: 760px) { .daily-report-page-heading { align-items:stretch; flex-direction:column; gap:12px; } .daily-report-period-selectors { align-self:flex-start; } }
+@media (max-width: 700px) {
+  .daily-report-table-wrap { overflow:visible; }
+  .daily-report-table,.daily-report-table tbody { display:block; width:100%; min-width:0; }
+  .daily-report-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+  .daily-report-table tbody { display:grid; gap:10px; }
+  .daily-report-table tr { display:grid; gap:0; overflow:hidden; border:1px solid var(--portal-border); border-radius:9px; background:var(--portal-card); }
+  .daily-report-table td,.daily-report-table th:first-child,.daily-report-table td:first-child { display:grid; grid-template-columns:minmax(100px,.4fr) minmax(0,1fr); gap:10px; width:auto; padding:10px 12px; border-bottom:1px solid var(--portal-border); }
+  .daily-report-table td::before { color:var(--portal-muted); content:attr(data-label); font-size:12px; font-weight:700; }
+  .daily-report-table td:last-child { border-bottom:0; }
+}
+@media (max-width: 600px) { .daily-update-card,.daily-update-history,.daily-update-suggestions { padding: 15px; } .daily-update-card>header,.daily-update-history>header { flex-direction: column; } .daily-update-card-status { justify-items:start; } .daily-update-card-status small { text-align:left; } .daily-report-period-selectors { width:100%; } .daily-report-period-selectors label { flex:1 1 110px; } .daily-report-period-selectors select { min-width:0; width:100%; } }
 @media (prefers-reduced-motion: reduce) { .staff-daily-work-report * { scroll-behavior: auto; } }

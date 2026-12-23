@@ -1,22 +1,36 @@
 ﻿import { useEffect, useState } from "react";
 import "./daily-work-report.css";
-import { getWorkReportWindow } from "../../workReportWindows.js";
+import { getWorkReportSubmissionStatus, getWorkReportWindow } from "../../workReportWindows.js";
 import { staffApi } from "../../api.js";
+import { monthKeyInTimeZone } from "../../dateTime.js";
 
 function formatDate(date) {
   if (!date) return "Date unavailable";
   return new Date(`${date}T12:00:00Z`).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
 
-function formatTimestamp(value, timeZone) {
+function formatTimestamp(value, timeZone = "Asia/Kolkata") {
   if (!value) return "Not submitted yet";
-  return `Submitted ${new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" }).format(new Date(value))} IST`;
+  return new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone }).format(new Date(value));
 }
+
+function formatTime(value, timeZone = "Asia/Kolkata") {
+  return value ? new Intl.DateTimeFormat("en-IN", { year:"numeric", month:"short", day:"numeric", hour:"numeric", minute:"2-digit", timeZone, timeZoneName:"short" }).format(new Date(value)) : "—";
+}
+
+function WorkUpdateText({ value }) {
+  if (!value) return <p className="daily-report-placeholder">Not submitted</p>;
+  if (value.length <= 260) return <p className="daily-report-update-text">{value}</p>;
+  return <div className="daily-report-long-update"><p className="daily-report-update-preview">{value.slice(0, 260)}…</p><details><summary>View full update</summary><p className="daily-report-update-text">{value}</p></details></div>;
+}
+
+const statusClass = status => status === "Submitted" ? "is-submitted" : status === "Window Closed" ? "is-closed" : "is-not-submitted";
 
 export default function DailyWorkReport({ employee, organizationTimeZone = "Asia/Kolkata", workReport: updates, workReportDate, onSubmitMorningUpdate, onSubmitEveningUpdate, onLoadWorkUpdateHistory, onMarkWorkSuggestionRead }) {
   const [morningMessage, setMorningMessage] = useState("");
   const [eveningMessage, setEveningMessage] = useState("");
   const [history, setHistory] = useState([]);
+  const [historyLoading, setHistoryLoading] = useState(true);
   const [historyError, setHistoryError] = useState("");
   const [saving, setSaving] = useState("");
   const [feedback, setFeedback] = useState(null);
@@ -26,6 +40,7 @@ export default function DailyWorkReport({ employee, organizationTimeZone = "Asia
   const [now, setNow] = useState(() => new Date());
   const [submissionSettings, setSubmissionSettings] = useState(null);
   const [settingsError, setSettingsError] = useState("");
+  const [selectedMonth, setSelectedMonth] = useState(() => monthKeyInTimeZone(new Date(), organizationTimeZone));
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 15000);
@@ -57,12 +72,20 @@ export default function DailyWorkReport({ employee, organizationTimeZone = "Asia
 
   useEffect(() => {
     let active = true;
-    onLoadWorkUpdateHistory().then(items => { if (active) setHistory((items || []).filter(item => item.workDate !== workReportDate)); })
-      .catch(error => { if (active) setHistoryError(error.message || "Previous updates could not be loaded."); });
+    setHistoryLoading(true);
+    onLoadWorkUpdateHistory().then(items => { if (active) { setHistory(items || []); setHistoryError(""); } })
+      .catch(error => { if (active) setHistoryError(error.message || "Previous updates could not be loaded."); })
+      .finally(() => { if (active) setHistoryLoading(false); });
     return () => { active = false; };
-  }, [onLoadWorkUpdateHistory, workReportDate]);
+  }, [onLoadWorkUpdateHistory]);
 
-  const suggestions = [...(updates?.suggestions || []), ...history.flatMap(item => item.suggestions || [])].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  const reportRecordsByDate = new Map(history.map(item => [item.workDate, item]));
+  if (updates && workReportDate) reportRecordsByDate.set(workReportDate, { ...reportRecordsByDate.get(workReportDate), ...updates, workDate: updates.workDate || workReportDate });
+  const reportRecords = [...reportRecordsByDate.values()]
+    .filter(item => item.workDate?.startsWith(selectedMonth))
+    .sort((a, b) => b.workDate.localeCompare(a.workDate));
+  const suggestions = reportRecords.flatMap(item => (item.suggestions || []).map(suggestion => ({ ...suggestion, workDate: suggestion.workDate || item.workDate })))
+    .sort((a, b) => b.workDate.localeCompare(a.workDate) || new Date(b.createdAt) - new Date(a.createdAt));
   useEffect(() => {
     let active = true;
     const unread = suggestions.filter(suggestion => !suggestion.readAt && !viewedSuggestionIds.has(suggestion.id));
@@ -97,12 +120,13 @@ export default function DailyWorkReport({ employee, organizationTimeZone = "Asia
     const submitted = submittedAt || ((type === "morning" ? updates?.morningUpdate : updates?.eveningUpdate) ? updates?.updatedAt : null);
     const savedAt = submittedAt || submitted;
     const windowState = getWorkReportWindow(type, workReportDate, submitted, now, submissionSettings);
+    const submissionStatus = workReportDate ? getWorkReportSubmissionStatus(type, workReportDate, submitted, now, submissionSettings) : "Not Submitted";
     const windowPrefix = `${type}Update`;
     const configuredStart = submissionSettings?.[`${windowPrefix}StartTime`];
     const configuredEnd = submissionSettings?.[`${windowPrefix}EndTime`];
     const configuredWindow = submissionSettings?.[`${windowPrefix}Enabled`] && configuredStart && configuredEnd ? `${configuredStart}–${configuredEnd} IST` : "Disabled or not configured";
     return <section className="daily-update-card portal-card" aria-labelledby={`${type}-update-title`}>
-      <header><div><span className="portal-eyebrow">{formatDate(workReportDate)}</span><h2 id={`${type}-update-title`}>{title}</h2><p>{description}</p></div><span className={`daily-update-status ${submitted ? "is-submitted" : ""}`}>{formatTimestamp(savedAt, organizationTimeZone)}</span></header>
+      <header><div><span className="portal-eyebrow">{formatDate(workReportDate)}</span><h2 id={`${type}-update-title`}>{title}</h2><p>{description}</p></div><div className="daily-update-card-status"><span className={`daily-report-status ${statusClass(submissionStatus)}`}>{submissionStatus}</span>{savedAt && <small>Submitted {formatTimestamp(savedAt, organizationTimeZone)} {organizationTimeZone}</small>}</div></header>
       <p className="daily-update-configured-window">Configured submission window: {configuredWindow}</p>
       <p className={`daily-update-window${windowState.canSubmit ? " is-open" : ""}`} role="status">{windowState.message}</p>
       <label htmlFor={`${type}-update-message`}>{label}<textarea id={`${type}-update-message`} maxLength={5000} value={value} readOnly={!windowState.canSubmit} onChange={event => { setValue(event.target.value); if (type === "morning") setMorningEdited(true); else setEveningEdited(true); }} placeholder={type === "morning" ? "What are you planning to work on today?" : "What work have you completed today?"} /></label>
@@ -110,8 +134,14 @@ export default function DailyWorkReport({ employee, organizationTimeZone = "Asia
     </section>;
   }
 
+  const [selectedYear, selectedMonthNumber] = selectedMonth.split("-");
+  const currentYear = Number(monthKeyInTimeZone(now, organizationTimeZone).slice(0, 4));
+  const allReportYears = [...history.map(item => item.workDate?.slice(0, 4)), workReportDate?.slice(0, 4)].filter(Boolean);
+  const years = [...new Set([...Array.from({ length: 21 }, (_, index) => String(currentYear - 10 + index)), ...allReportYears, selectedYear])].sort();
+  const selectedMonthLabel = new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${selectedMonth}-01T12:00:00Z`));
+
   return <main className="staff-daily-work-report">
-    <header className="portal-page-heading"><span className="portal-eyebrow">DAILY UPDATES</span><h1>Daily Work Report</h1><p>Share one short update in the morning and one at the end of your day.</p></header>
+    <div className="daily-report-page-heading"><header className="portal-page-heading"><span className="portal-eyebrow">DAILY UPDATES</span><h1>Daily Work Report</h1><p>Share one short update in the morning and one at the end of your day.</p></header><div className="daily-report-period-selectors" aria-label="Daily work report month and year"><label>Month<select aria-label="Report month" value={selectedMonthNumber} onChange={event => setSelectedMonth(`${selectedYear}-${event.target.value}`)}>{Array.from({ length: 12 }, (_, index) => { const value = String(index + 1).padStart(2, "0"); return <option key={value} value={value}>{new Date(Date.UTC(2000, index, 1)).toLocaleDateString("en-IN", { month: "long", timeZone: "UTC" })}</option>; })}</select></label><label>Year<select aria-label="Report year" value={selectedYear} onChange={event => setSelectedMonth(`${event.target.value}-${selectedMonthNumber}`)}>{years.map(value => <option key={value}>{value}</option>)}</select></label></div></div>
     {feedback && <p className={`daily-update-feedback ${feedback.ok ? "is-success" : "is-error"}`} role={feedback.ok ? "status" : "alert"}>{feedback.text}</p>}
     {settingsError && <p className="daily-update-feedback is-error" role="alert">{settingsError}</p>}
     <div className="daily-update-grid">
@@ -125,13 +155,19 @@ export default function DailyWorkReport({ employee, organizationTimeZone = "Asia
         return <article className={isNew ? "is-new" : ""} key={suggestion.id}>
           <div className="daily-suggestion-meta"><strong>{suggestion.adminName || "Administrator"}</strong>{isNew && <span>New</span>}</div>
           <p>{suggestion.message}</p>
-          <small>For {formatDate(suggestion.workDate || updates?.workDate || history.find(item => item.suggestions?.some(entry => entry.id === suggestion.id))?.workDate)} · {formatTimestamp(suggestion.createdAt, organizationTimeZone)}</small>
+          <small>For {formatDate(suggestion.workDate)} · Sent {formatTimestamp(suggestion.createdAt, organizationTimeZone)} {organizationTimeZone}</small>
         </article>;
-      })}</div> : <p className="daily-update-empty">No work suggestions have been sent to you yet.</p>}
+      })}</div> : <p className="daily-update-empty">No admin work suggestions apply to {selectedMonthLabel}.</p>}
     </section>
-    <section className="daily-update-history portal-card" aria-labelledby="daily-update-history-title"><header><div><span className="portal-eyebrow">YOUR PREVIOUS UPDATES</span><h2 id="daily-update-history-title">Update history</h2><p>{employee?.name || "Your"} daily messages, grouped by work date.</p></div></header>
+    <section className="daily-update-history portal-card" aria-labelledby="daily-update-history-title"><header><div><span className="portal-eyebrow">YOUR DAILY RECORDS</span><h2 id="daily-update-history-title">Update history · {selectedMonthLabel}</h2><p>{employee?.name || "Your"} morning and evening updates for the selected month.</p></div></header>
       {historyError && <p className="daily-update-feedback is-error" role="alert">{historyError}</p>}
-      {history.length ? <div className="daily-update-history-list">{history.map(item => <article key={item.id}><h3>{formatDate(item.workDate)}</h3><div><b>Morning Update</b><p>{item.morningUpdate || "Not submitted"}</p><small>{formatTimestamp(item.morningSubmittedAt, organizationTimeZone)}</small></div><div><b>Evening Update</b><p>{item.eveningUpdate || "Not submitted"}</p><small>{formatTimestamp(item.eveningSubmittedAt, organizationTimeZone)}</small></div></article>)}</div> : !historyError && <p className="daily-update-empty">No previous daily updates have been submitted.</p>}
+      {historyLoading && <p className="daily-update-empty" role="status">Loading daily records…</p>}
+      {!historyLoading && !historyError && reportRecords.length > 0 && <div className="daily-report-table-wrap"><table className="daily-report-table"><thead><tr><th>Date</th><th>Morning Update</th><th>Evening Update</th><th>Submission Time</th><th>Submission Status</th></tr></thead><tbody>{reportRecords.map(item => {
+        const morningStatus = getWorkReportSubmissionStatus("morning", item.workDate, item.morningSubmittedAt, now, submissionSettings);
+        const eveningStatus = getWorkReportSubmissionStatus("evening", item.workDate, item.eveningSubmittedAt, now, submissionSettings);
+        return <tr key={item.id || item.workDate}><td data-label="Date" className="daily-report-date-cell">{formatDate(item.workDate)}</td><td data-label="Morning Update"><WorkUpdateText value={item.morningUpdate} /></td><td data-label="Evening Update"><WorkUpdateText value={item.eveningUpdate} /></td><td data-label="Submission Time"><div className="daily-report-paired-meta"><span><b>Morning</b>{item.morningSubmittedAt ? formatTime(item.morningSubmittedAt, organizationTimeZone) : "—"}</span><span><b>Evening</b>{item.eveningSubmittedAt ? formatTime(item.eveningSubmittedAt, organizationTimeZone) : "—"}</span></div></td><td data-label="Submission Status"><div className="daily-report-paired-meta daily-report-status-list"><span><b>Morning</b><i className={`daily-report-status ${statusClass(morningStatus)}`}>{morningStatus}</i></span><span><b>Evening</b><i className={`daily-report-status ${statusClass(eveningStatus)}`}>{eveningStatus}</i></span></div></td></tr>;
+      })}</tbody></table></div>}
+      {!historyLoading && !historyError && reportRecords.length === 0 && <p className="daily-update-empty">No daily work reports were found for {selectedMonthLabel}.</p>}
     </section>
   </main>;
 }
