@@ -29,7 +29,7 @@ export default function Profile({ employee, onSaveProfilePhoto, onRemoveProfileP
   }
   function cancelCrop() { if (cropUrl) URL.revokeObjectURL(cropUrl); setCropUrl(""); setCropImage(null); if (fileRef.current) fileRef.current.value = ""; }
   function moveCrop(dx, dy) { if (!cropImage) return; const base = Math.max(280 / cropImage.naturalWidth, 280 / cropImage.naturalHeight) * zoom; const maxX = Math.max(0, (cropImage.naturalWidth * base - 280) / 2); const maxY = Math.max(0, (cropImage.naturalHeight * base - 280) / 2); setOffset(p => ({ x: Math.max(-maxX, Math.min(maxX, p.x + dx)), y: Math.max(-maxY, Math.min(maxY, p.y + dy)) })); }
-  async function applyCrop() { if (!cropImage) return; const base = Math.max(280 / cropImage.naturalWidth, 280 / cropImage.naturalHeight) * zoom; const canvas = document.createElement("canvas"); canvas.width = 512; canvas.height = 512; const ctx = canvas.getContext("2d"); ctx.drawImage(cropImage, (-offset.x) / base, (-offset.y) / base, 280 / base, 280 / base, 0, 0, 512, 512); const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", .86)); if (!blob) { setMessage("The cropped image could not be prepared."); notify?.("error", "The cropped image could not be prepared."); return; } setBusy(true); setMessage(""); try { await onSaveProfilePhoto?.(new File([blob], "profile-photo.jpg", { type: "image/jpeg" })); notify?.("success", "Profile photo updated."); cancelCrop(); } catch (error) { const message = error.message || "Profile photo could not be saved."; setMessage(message); notify?.("error", message); } finally { setBusy(false); } }
+  async function applyCrop() { if (!cropImage) return; const base = Math.max(280 / cropImage.naturalWidth, 280 / cropImage.naturalHeight) * zoom; const canvas = document.createElement("canvas"); canvas.width = 512; canvas.height = 512; const ctx = canvas.getContext("2d"); ctx.drawImage(cropImage, (-offset.x) / base, (-offset.y) / base, 280 / base, 280 / base, 0, 0, 512, 512); const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", .86)); if (!blob) { notify?.("error", "The cropped image could not be prepared."); return; } setBusy(true); setMessage(""); try { await onSaveProfilePhoto?.(new File([blob], "profile-photo.jpg", { type: "image/jpeg" })); notify?.("success", "Profile photo updated."); cancelCrop(); } catch (error) { notify?.("error", error.message || "Profile photo could not be saved."); } finally { setBusy(false); } }
   async function openCamera() {
     setMessage("");
     if (!navigator.mediaDevices?.getUserMedia) { setMessage("Camera capture is not supported in this browser."); return; }
@@ -49,13 +49,13 @@ export default function Profile({ employee, onSaveProfilePhoto, onRemoveProfileP
   async function removePhoto() {
     setBusy(true); setMessage("");
     try { await onRemoveProfilePhoto?.(); notify?.("success", "Profile photo removed."); }
-    catch (error) { const message = error.message || "Profile photo could not be removed."; setMessage(message); notify?.("error", message); }
+    catch (error) { notify?.("error", error.message || "Profile photo could not be removed."); }
     finally { setBusy(false); }
   }
   async function downloadCard() {
     setBusy(true); setMessage("");
     try { await downloadEmployeeCard({ employee, photoUrl: employee?.profilePhotoUrl }); notify?.("success", "ID card downloaded."); }
-    catch (error) { const message = error.message || "The employee ID card could not be generated. Please retry."; setMessage(message); notify?.("error", message); }
+    catch (error) { notify?.("error", error.message || "The employee ID card could not be generated. Please retry."); }
     finally { setBusy(false); }
   }
 

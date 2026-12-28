@@ -6,31 +6,29 @@
   --portal-card: #ffffff;
   --portal-page: #f4f7fb;
   min-height: 100vh;
-  display: grid;
-  grid-template-columns: 248px minmax(0,1fr);
-  grid-template-rows: 72px minmax(0,1fr);
+  display: flex;
+  flex-direction: column;
   background: var(--portal-page);
   color: var(--portal-copy);
   font-family: Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 
 .portal-layout__main {
+  flex: 1 1 auto;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  grid-column: 2;
-  grid-row: 2;
   min-height: calc(100vh - 72px);
 }
 
+.portal-shell-body { display: flex; flex: 1 1 auto; min-width: 0; min-height: 0; overflow: hidden; }
+
 .portal-layout > .portal-navbar {
-  grid-column: 1 / -1;
-  grid-row: 1;
+  flex: 0 0 80px;
 }
 
-.portal-layout > .portal-sidebar {
-  grid-column: 1;
-  grid-row: 2;
+.portal-shell-body > .portal-sidebar {
+  flex: 0 0 250px;
   top: 72px;
   height: calc(100vh - 72px);
 }
@@ -167,8 +165,8 @@ body {
 
 @media (max-width:900px) {
   .portal-layout {
-    grid-template-columns: 72px minmax(0,1fr);
-    grid-template-rows: 72px minmax(0,1fr);
+    grid-template-columns: none;
+    grid-template-rows: none;
   }
   .portal-layout__content {
     padding: 24px 20px 34px;
@@ -177,9 +175,11 @@ body {
 
 @media (max-width:600px) {
   .portal-layout {
-    display: block;
-    padding-bottom: 64px;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0;
   }
+  .portal-shell-body { display: flex; }
   .portal-layout > .portal-sidebar {
     top: auto;
     height: 62px;
@@ -347,14 +347,18 @@ body {
 
 /* Common application shell dimensions used by both ProJenius portals. */
 .portal-layout {
+  display: flex;
+  flex-direction: column;
   height: 100vh;
   height: 100dvh;
   min-height: 0;
   overflow: hidden;
-  grid-template-columns: 250px minmax(0, 1fr);
-  grid-template-rows: 80px minmax(0, 1fr);
 }
 .portal-layout__main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
   min-height: 0;
   height: 100%;
   overflow-y: auto;
@@ -369,10 +373,11 @@ body {
   margin: 0 auto;
 }
 .portal-layout > .portal-navbar { height: 80px; }
-.portal-layout > .portal-sidebar {
+.portal-shell-body > .portal-sidebar {
   position: relative;
   top: auto;
   width: 250px;
+  flex: 0 0 250px;
   height: 100%;
   min-height: 0;
   overflow-y: auto;
@@ -387,8 +392,8 @@ body {
 .portal-layout__content .portal-card { padding: 22px; }
 
 @media (max-width: 850px) {
-  .portal-layout { grid-template-columns: 66px minmax(0, 1fr); grid-template-rows: 80px minmax(0, 1fr); }
-  .portal-layout > .portal-sidebar { width: 66px; padding: 17px 8px; align-items: center; }
+  .portal-layout { grid-template-columns: none; grid-template-rows: none; }
+  .portal-shell-body > .portal-sidebar { width: 66px; flex-basis: 66px; padding: 17px 8px; align-items: center; }
   .portal-sidebar label,.portal-sidebar nav a span { display: none; }
   .portal-sidebar nav { width: 100%; }
   .portal-sidebar nav a { justify-content: center; padding: 0; min-height: 46px; }
@@ -398,15 +403,15 @@ body {
   .portal-layout__content { padding: 28px 24px 40px; }
 }
 @media (max-width: 600px) {
-  .portal-layout { grid-template-columns: 58px minmax(0, 1fr); grid-template-rows: 80px minmax(0, 1fr); padding-bottom: 0; }
-  .portal-layout > .portal-sidebar { position: relative; inset: auto; width: 58px; height: 100%; padding: 12px 5px; }
+  .portal-layout { display: flex; flex-direction: column; grid-template-columns: none; grid-template-rows: none; padding-bottom: 0; }
+  .portal-shell-body > .portal-sidebar { position: relative; inset: auto; width: 58px; flex-basis: 58px; height: 100%; padding: 12px 5px; }
   .portal-sidebar nav { display: grid; gap: 4px; height: auto; overflow: visible; }
   .portal-sidebar nav a { width: 100%; flex-basis: auto; min-height: 44px; }
   .portal-layout__main { min-height: 0; }
   .portal-layout__content { padding: 22px 16px 32px; }
 }
 @media (max-width: 390px) {
-  .portal-layout { grid-template-columns: 52px minmax(0, 1fr); }
-  .portal-layout > .portal-sidebar { width: 52px; padding-inline: 4px; }
+  .portal-layout { grid-template-columns: none; }
+  .portal-shell-body > .portal-sidebar { width: 52px; flex-basis: 52px; padding-inline: 4px; }
   .portal-layout__content { padding-inline: 12px; }
 }

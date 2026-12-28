@@ -33,7 +33,6 @@ export default function DailyWorkReport({ employee, organizationTimeZone = "Asia
   const [historyLoading, setHistoryLoading] = useState(true);
   const [historyError, setHistoryError] = useState("");
   const [saving, setSaving] = useState("");
-  const [feedback, setFeedback] = useState(null);
   const [morningEdited, setMorningEdited] = useState(false);
   const [eveningEdited, setEveningEdited] = useState(false);
   const [viewedSuggestionIds, setViewedSuggestionIds] = useState(() => new Set());
@@ -103,16 +102,12 @@ export default function DailyWorkReport({ employee, organizationTimeZone = "Asia
   async function submitUpdate(type) {
     const message = type === "morning" ? morningMessage : eveningMessage;
     setSaving(type);
-    setFeedback(null);
     const result = await (type === "morning" ? onSubmitMorningUpdate : onSubmitEveningUpdate)(message);
     setSaving("");
     if (result?.ok) {
       if (type === "morning") setMorningEdited(false);
       else setEveningEdited(false);
     }
-    setFeedback(result?.ok
-      ? { ok: true, text: `${type === "morning" ? "Morning" : "Evening"} update submitted successfully.` }
-      : { ok: false, text: result?.message || "Your update could not be submitted." });
   }
 
   function section(type, title, description, value, setValue, submittedAt) {
@@ -142,7 +137,6 @@ export default function DailyWorkReport({ employee, organizationTimeZone = "Asia
 
   return <main className="staff-daily-work-report">
     <div className="daily-report-page-heading"><header className="portal-page-heading"><span className="portal-eyebrow">DAILY UPDATES</span><h1>Daily Work Report</h1><p>Share one short update in the morning and one at the end of your day.</p></header><div className="daily-report-period-selectors" aria-label="Daily work report month and year"><label>Month<select aria-label="Report month" value={selectedMonthNumber} onChange={event => setSelectedMonth(`${selectedYear}-${event.target.value}`)}>{Array.from({ length: 12 }, (_, index) => { const value = String(index + 1).padStart(2, "0"); return <option key={value} value={value}>{new Date(Date.UTC(2000, index, 1)).toLocaleDateString("en-IN", { month: "long", timeZone: "UTC" })}</option>; })}</select></label><label>Year<select aria-label="Report year" value={selectedYear} onChange={event => setSelectedMonth(`${event.target.value}-${selectedMonthNumber}`)}>{years.map(value => <option key={value}>{value}</option>)}</select></label></div></div>
-    {feedback && <p className={`daily-update-feedback ${feedback.ok ? "is-success" : "is-error"}`} role={feedback.ok ? "status" : "alert"}>{feedback.text}</p>}
     {settingsError && <p className="daily-update-feedback is-error" role="alert">{settingsError}</p>}
     <div className="daily-update-grid">
       {section("morning", "Morning Update", "What are you planning to work on today?", morningMessage, setMorningMessage, updates?.morningSubmittedAt)}

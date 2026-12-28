@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Layout from "./components/common/layout/layout.jsx";
 import LoginPage from "./page/LoginPage.jsx";
 import DashboardPage from "./page/DashboardPage.jsx";
@@ -61,6 +61,10 @@ function NotFound() {
 }
 export default function App() {
   const [path, setPath] = useState(window.location.pathname);
+  const routePathRef = useRef(path);
+  const routeVersionRef = useRef(0);
+  if (routePathRef.current !== path) { routePathRef.current = path; routeVersionRef.current += 1; }
+  const routeVersion = routeVersionRef.current;
   const [toast, setToast] = useState(null);
   const [employee, setEmployee] = useState(null);
   const [organizationTimeZone, setOrganizationTimeZone] = useState("Asia/Kolkata");
@@ -125,12 +129,20 @@ export default function App() {
   }
   useEffect(() => {
     return subscribeToNavigation(nextPath => {
-      setToast(current => current?.path === nextPath ? current : null);
+      if (routePathRef.current !== nextPath) { routePathRef.current = nextPath; routeVersionRef.current += 1; }
+      setToast(null);
       setPath(nextPath);
     });
   }, []);
   useEffect(() => { setToast(null); }, [path]);
-  const notify = useCallback((type, message, pagePath = path) => setToast({ type, message, path: pagePath }), [path]);
+  const notify = useCallback((type, message, pagePath = path) => {
+    if (routeVersionRef.current !== routeVersion || routePathRef.current !== pagePath) return;
+    setToast(current => {
+      if (routeVersionRef.current !== routeVersion || routePathRef.current !== pagePath) return current;
+      if (current?.path === pagePath && current.type === type && current.message === message) return current;
+      return { type, message, path: pagePath };
+    });
+  }, [path, routeVersion]);
   useEffect(() => {
     if (!staffDataReady || !employee || !["/calendar", "/dashboard", "/daily-work-report", "/notifications"].includes(path)) return undefined;
     let active = true;
@@ -288,7 +300,7 @@ export default function App() {
       try {
         const item = await staffApi.request(`/leaves/${encodeURIComponent(id)}/cancel`, { method: "PATCH", body: { reason } });
         setLeaveRequests(current => current.map(request => request.id === item.id ? { ...request, ...item, start: item.startDate, end: item.endDate, submitted: item.submittedAt } : request));
-        notify("success", "Leave cancellation requested."); return { ok: true };
+        notify("success", String(item.status || "").toLowerCase() === "cancelled" ? "Leave request cancelled." : "Leave cancellation requested."); return { ok: true };
       } catch (error) {
         notify("error", error.message || "This leave request could not be cancelled."); return { ok: false, message: error.message || "This leave request could not be cancelled." };
       }

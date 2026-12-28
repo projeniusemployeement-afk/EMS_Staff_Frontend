@@ -243,9 +243,7 @@
     gap: 6px;
   }
 
-  .portal-navbar-breadcrumb {
-    display: none;
-  }
+  .portal-navbar-breadcrumb,.portal-navbar-account { display: none; }
 
   .portal-topbar-brand {
     gap: 7px;
@@ -285,10 +283,6 @@
     padding: 0 10px;
   }
 
-  .portal-navbar-account {
-    display: none;
-  }
-
   .portal-navbar-controls {
     gap: 4px;
   }
@@ -306,5 +300,8 @@
 .portal-navbar-notifications svg { display:block; width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .portal-layout > .portal-navbar { height: 80px; min-height: 80px; padding-inline: 32px; }
 .portal-topbar-brand img { width: 48px; height: 48px; flex-basis: 48px; }
+.portal-navbar-profile { width: 36px; height: 36px; flex: 0 0 36px; }
+.portal-navbar-account { max-width: 150px; }
+@media (max-width: 900px) { .portal-layout > .portal-navbar { padding-inline: 32px; } }
 @media (max-width: 850px) { .portal-layout > .portal-navbar { padding-inline: 24px; } }
-@media (max-width: 600px) { .portal-layout > .portal-navbar { padding-inline: 14px; } }
+@media (max-width: 600px) { .portal-layout > .portal-navbar { padding-inline: 14px; } .portal-navbar-profile { width: 32px; height: 32px; flex-basis: 32px; } }

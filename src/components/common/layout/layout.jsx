@@ -14,10 +14,12 @@ export default function Layout({
   return (
     <div className="portal-layout" data-theme={theme}>
       <Navbar employee={employee} onLogout={onLogout} theme={theme} onToggleTheme={onToggleTheme} unreadNotificationCount={unreadNotificationCount} />
-      <Sidebar path={path} />
-      <div className="portal-layout__main">
-        <main className="portal-layout__content">{children}</main>
+      <div className="portal-shell-body">
+        <Sidebar path={path} />
+        <main className="portal-layout__main">
+          <div className="portal-layout__content">{children}</div>
         <Footer />
+        </main>
       </div>
     </div>
   );

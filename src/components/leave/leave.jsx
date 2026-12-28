@@ -47,9 +47,11 @@ export default function Leave({ leaveRequests = [], onLeaveRequest }) {
     setSubmitting(true);
     try {
       const saved = await onLeaveRequest?.({ type, start, end, reason: reason.trim(), duration, startTime: type === "Permission" ? normalizedStartTime : "", endTime: type === "Permission" ? normalizedEndTime : "" });
-      if (!saved) { setMessage("The request could not be submitted. Please try again."); return; }
-      setMessage("Request submitted for review."); setStart(""); setEnd(""); setReason(""); setDuration("Full Day"); setStartTime(""); setEndTime(""); setTimeTouched({ start: false, end: false });
-    } catch (error) { setMessage(error.message || "The request could not be submitted. Please try again."); }
+      if (!saved) return;
+      setMessage(""); setStart(""); setEnd(""); setReason(""); setDuration("Full Day"); setStartTime(""); setEndTime(""); setTimeTouched({ start: false, end: false });
+    } catch {
+      // The page-scoped toast reports a failed submission.
+    }
     finally { setSubmitting(false); }
   }
 
@@ -63,7 +65,7 @@ export default function Leave({ leaveRequests = [], onLeaveRequest }) {
         <div className="leave-dates"><label>Start date<input type="date" value={start} onChange={event => { setStart(event.target.value); if (duration !== "Full Day") setEnd(event.target.value); }} required /></label><label>End date<input type="date" min={start || undefined} value={end} onChange={event => setEnd(event.target.value)} required disabled={duration !== "Full Day"} /></label></div>
       </>}
       <label>Reason<textarea rows="4" value={reason} onChange={event => setReason(event.target.value)} placeholder="Add a short note for your request…" required minLength="8" /></label>
-      {message && <p className="leave-message" role="status">{message} {message === "Request submitted for review." && <a href="/leave-history" data-app-link>View leave history →</a>}</p>}
+      {message && <p className="leave-message" role="alert">{message}</p>}
       <button className="portal-button-primary" disabled={submitting}>{submitting ? "Submitting…" : "Submit request →"}</button>
     </form></div>
   </section>;
