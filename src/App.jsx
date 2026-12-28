@@ -14,6 +14,7 @@ import NotificationsPage from "./page/NotificationsPage.jsx";
 import SupportPage from "./page/SupportPage.jsx";
 import DailyWorkReportPage from "./page/DailyWorkReportPage.jsx";
 import AttendanceSummaryPage from "./page/AttendanceSummaryPage.jsx";
+import PageToast from "./components/common/PageToast.jsx";
 import { getAll, getCurrentStaff, getStaffProfilePhoto, logoutStaff, removeStaffProfilePhoto, saveStaffProfilePhoto, staffApi } from "./api.js";
 import { navigateTo, routes as routeNames, subscribeToNavigation } from "./routing.js";
 import { readStoredValue, saveStoredValue } from "./storage.js";
@@ -60,6 +61,7 @@ function NotFound() {
 }
 export default function App() {
   const [path, setPath] = useState(window.location.pathname);
+  const [toast, setToast] = useState(null);
   const [employee, setEmployee] = useState(null);
   const [organizationTimeZone, setOrganizationTimeZone] = useState("Asia/Kolkata");
   const [staffDataReady, setStaffDataReady] = useState(false);
@@ -122,8 +124,13 @@ export default function App() {
     });
   }
   useEffect(() => {
-    return subscribeToNavigation(setPath);
+    return subscribeToNavigation(nextPath => {
+      setToast(current => current?.path === nextPath ? current : null);
+      setPath(nextPath);
+    });
   }, []);
+  useEffect(() => { setToast(null); }, [path]);
+  const notify = useCallback((type, message, pagePath = path) => setToast({ type, message, path: pagePath }), [path]);
   useEffect(() => {
     if (!staffDataReady || !employee || !["/calendar", "/dashboard", "/daily-work-report", "/notifications"].includes(path)) return undefined;
     let active = true;
@@ -200,7 +207,7 @@ export default function App() {
       if (!item) throw Object.assign(new Error("The server did not return the saved attendance record."), { requestSent: true });
       const record = normalizeAttendance(item);
       setRecords(current => [record, ...current.filter(existing => existing.date !== record.date)]);
-      setApiError("");
+      setApiError(""); notify("success", "Checked in successfully.");
       return { ok: true, record };
     } catch (error) {
       setApiError("");
@@ -208,19 +215,20 @@ export default function App() {
       if (outcomeMayHaveCommitted) {
         try {
           const existing = await loadTodayAttendance();
-          if (existing) return { ok: false, existing };
+          if (existing) { notify("warning", "Check-in status was refreshed; review today’s attendance record."); return { ok: false, existing }; }
         } catch {
           // The check-in outcome remains uncertain when both the POST and status refresh fail.
         }
-        if (error.code === "ALREADY_CHECKED_IN") return { ok: false, error };
-        if (error.requestSent === true || error.status >= 500) return { ok: false, unknown: true };
+        if (error.code === "ALREADY_CHECKED_IN") { notify("warning", error.message || "You are already checked in."); return { ok: false, error }; }
+        if (error.requestSent === true || error.status >= 500) { notify("warning", "Check-in status is uncertain. Refresh attendance before retrying."); return { ok: false, unknown: true }; }
       }
+      notify("error", error.message || "Check-in could not be completed.");
       return { ok: false, error };
     }
   }
   async function updateCheckout() {
-    try { const item = await staffApi.request("/attendance/check-out", { method: "POST", body: {} }); setRecords(current => current.map(record => record.date === item.date ? { ...record, ...item, checkin: displayTime(item.checkin || item.checkIn) || record.checkin, checkout: displayTime(item.checkout || item.checkOut) } : record)); setApiError(""); return true; }
-    catch (error) { setApiError(error.message); return false; }
+    try { const item = await staffApi.request("/attendance/check-out", { method: "POST", body: {} }); setRecords(current => current.map(record => record.date === item.date ? { ...record, ...item, checkin: displayTime(item.checkin || item.checkIn) || record.checkin, checkout: displayTime(item.checkout || item.checkOut) } : record)); setApiError(""); notify("success", "Checked out successfully."); return true; }
+    catch (error) { notify("error", error.message || "Check-out could not be completed."); return false; }
   }
   async function workReportMutation(path, method, body) {
     try {
@@ -228,9 +236,11 @@ export default function App() {
       setWorkReport(item);
       setWorkReportDate(item.workDate || "");
       setApiError("");
+      notify("success", "Daily update saved.");
       return { ok: true, item };
     } catch (error) {
       const message = error.status ? error.message : "Could not reach the shared server. Check the connection and try again.";
+      notify("error", message || "The daily update could not be saved.");
       return { ok: false, message: message || "The daily update could not be saved." };
     }
   }
@@ -269,7 +279,7 @@ export default function App() {
     onSaveProfilePhoto: updateProfilePhoto,
     onRemoveProfilePhoto: deleteProfilePhoto,
     onCheckout: updateCheckout,
-    onLeaveRequest: async request => { try { const item = await staffApi.request("/leaves", { method: "POST", body: { type: request.type, startDate: request.start, endDate: request.end, reason: request.reason, duration: request.duration, startTime: request.startTime, endTime: request.endTime } }); setLeaveRequests(current => [{ ...item, start: item.startDate, end: item.endDate }, ...current]); setApiError(""); return true; } catch (error) { setApiError(error.message); return false; } },
+    onLeaveRequest: async request => { try { const item = await staffApi.request("/leaves", { method: "POST", body: { type: request.type, startDate: request.start, endDate: request.end, reason: request.reason, duration: request.duration, startTime: request.startTime, endTime: request.endTime } }); setLeaveRequests(current => [{ ...item, start: item.startDate, end: item.endDate }, ...current]); setApiError(""); notify("success", "Leave request submitted."); return true; } catch (error) { notify("error", error.message || "Leave request could not be submitted."); return false; } },
     onSubmitMorningUpdate: message => workReportMutation("/work-reports/mine/morning", "PUT", { message }),
     onSubmitEveningUpdate: message => workReportMutation("/work-reports/mine/evening", "PUT", { message }),
     onLoadWorkUpdateHistory: loadWorkUpdateHistory,
@@ -278,18 +288,18 @@ export default function App() {
       try {
         const item = await staffApi.request(`/leaves/${encodeURIComponent(id)}/cancel`, { method: "PATCH", body: { reason } });
         setLeaveRequests(current => current.map(request => request.id === item.id ? { ...request, ...item, start: item.startDate, end: item.endDate, submitted: item.submittedAt } : request));
-        return { ok: true };
+        notify("success", "Leave cancellation requested."); return { ok: true };
       } catch (error) {
-        return { ok: false, message: error.message || "This leave request could not be cancelled." };
+        notify("error", error.message || "This leave request could not be cancelled."); return { ok: false, message: error.message || "This leave request could not be cancelled." };
       }
     },
-    notifications, notificationsLoading, notificationsError, onReloadNotifications: reloadNotifications, events,
-    markNotificationRead: async id => { try { await staffApi.request(`/notifications/${id}/read`, { method: "PATCH", body: {} }); setNotifications(current => current.map(item => item.id === id ? { ...item, read: true } : item)); } catch (error) { setApiError(error.message); } },
-    markNotificationUnread: async id => { try { await staffApi.request(`/notifications/${id}/unread`, { method: "PATCH", body: {} }); setNotifications(current => current.map(item => item.id === id ? { ...item, read: false } : item)); } catch (error) { setApiError(error.message); } },
-    markAllNotificationsRead: async () => { try { await staffApi.request("/notifications/read-all", { method: "PATCH", body: {} }); setNotifications(current => current.map(item => ({ ...item, read: true }))); } catch (error) { setApiError(error.message); } },
-    deleteNotification: async id => { const old = notifications; setNotifications(current => current.filter(item => item.id !== id)); try { await staffApi.request(`/notifications/${encodeURIComponent(id)}`, { method: "DELETE" }); setApiError(""); } catch (error) { setNotifications(old); setApiError(error.message || "Notification could not be deleted."); } },
-    deleteSelectedNotifications: async ids => { try { const result = await staffApi.request("/notifications/selected/delete", { method: "POST", body: { ids } }); setNotifications(current => current.filter(item => !ids.includes(item.id))); setApiError(""); return { ok: true, deleted: result?.deleted || 0 }; } catch (error) { setApiError(""); return { ok: false, message: error.message || "Selected notifications could not be deleted." }; } },
-    deleteAllNotifications: async () => { const old = notifications; setNotifications([]); try { const result = await staffApi.request("/notifications", { method: "DELETE" }); const deleted = result?.data?.deleted ?? result?.deleted ?? old.length; setApiError(""); return { ok: true, deleted }; } catch (error) { setNotifications(old); setApiError(""); return { ok: false, message: error.message || "Notifications could not be deleted." }; } }
+    notifications, notificationsLoading, notificationsError, onReloadNotifications: reloadNotifications, events, notify,
+    markNotificationRead: async id => { try { await staffApi.request(`/notifications/${id}/read`, { method: "PATCH", body: {} }); setNotifications(current => current.map(item => item.id === id ? { ...item, read: true } : item)); notify("success", "Notification marked as read."); } catch (error) { notify("error", error.message || "Notification could not be marked as read."); } },
+    markNotificationUnread: async id => { try { await staffApi.request(`/notifications/${id}/unread`, { method: "PATCH", body: {} }); setNotifications(current => current.map(item => item.id === id ? { ...item, read: false } : item)); notify("success", "Notification marked as unread."); } catch (error) { notify("error", error.message || "Notification could not be marked as unread."); } },
+    markAllNotificationsRead: async () => { try { await staffApi.request("/notifications/read-all", { method: "PATCH", body: {} }); setNotifications(current => current.map(item => ({ ...item, read: true }))); notify("success", "All notifications marked as read."); } catch (error) { notify("error", error.message || "Notifications could not be marked as read."); } },
+    deleteNotification: async id => { const old = notifications; setNotifications(current => current.filter(item => item.id !== id)); try { await staffApi.request(`/notifications/${encodeURIComponent(id)}`, { method: "DELETE" }); setApiError(""); notify("success", "Notification deleted."); } catch (error) { setNotifications(old); notify("error", error.message || "Notification could not be deleted."); } },
+    deleteSelectedNotifications: async ids => { try { const result = await staffApi.request("/notifications/selected/delete", { method: "POST", body: { ids } }); setNotifications(current => current.filter(item => !ids.includes(item.id))); setApiError(""); notify("success", "Selected notifications deleted."); return { ok: true, deleted: result?.deleted || 0 }; } catch (error) { setApiError(""); notify("error", error.message || "Selected notifications could not be deleted."); return { ok: false, message: error.message || "Selected notifications could not be deleted." }; } },
+    deleteAllNotifications: async () => { const old = notifications; setNotifications([]); try { const result = await staffApi.request("/notifications", { method: "DELETE" }); const deleted = result?.data?.deleted ?? result?.deleted ?? old.length; setApiError(""); notify("success", "Notifications deleted."); return { ok: true, deleted }; } catch (error) { setNotifications(old); setApiError(""); notify("error", error.message || "Notifications could not be deleted."); return { ok: false, message: error.message || "Notifications could not be deleted." }; } }
   };
   const themeProps = {
     theme,
@@ -304,5 +314,6 @@ export default function App() {
   return <Layout path={path} employee={employee} onLogout={props.onLogout} unreadNotificationCount={notifications.filter(item => !item.read).length} {...themeProps}>
       {(storageWarning || apiError) && <p className="portal-storage-warning" role="alert">{apiError || storageWarning}</p>}
       {Page ? <Page {...props} /> : <NotFound />}
+      <PageToast toast={toast?.path === path ? toast : null} onDismiss={() => setToast(null)} />
     </Layout>;
 }
