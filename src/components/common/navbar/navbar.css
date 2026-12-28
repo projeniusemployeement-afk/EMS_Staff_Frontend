@@ -304,3 +304,7 @@
   }
 }
 .portal-navbar-notifications svg { display:block; width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.portal-layout > .portal-navbar { height: 80px; min-height: 80px; padding-inline: 32px; }
+.portal-topbar-brand img { width: 48px; height: 48px; flex-basis: 48px; }
+@media (max-width: 850px) { .portal-layout > .portal-navbar { padding-inline: 24px; } }
+@media (max-width: 600px) { .portal-layout > .portal-navbar { padding-inline: 14px; } }
