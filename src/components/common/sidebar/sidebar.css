@@ -139,9 +139,9 @@
   color: #fff;
   background: #263a5f;
 }
-.portal-sidebar { background: #111e35; border-right: 1px solid #293956; }
+.portal-sidebar { padding-inline: 8px; background: #111e35; border-right: 1px solid #293956; }
 .portal-sidebar nav { gap: 5px; }
-.portal-sidebar nav a { min-height: 46px; padding-inline: 12px; gap: 12px; border-radius: 8px; }
-.portal-sidebar nav i { width: 20px; flex: 0 0 20px; }
+.portal-sidebar nav a { min-height: 46px; padding-inline: 6px; gap: 9px; border-radius: 8px; }
+.portal-sidebar nav i { width: 18px; flex: 0 0 18px; }
 .portal-sidebar nav i svg { width: 20px; height: 20px; }
 .portal-sidebar nav a i svg { display:block; width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }

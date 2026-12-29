@@ -18,20 +18,9 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - 72px);
 }
 
 .portal-shell-body { display: flex; flex: 1 1 auto; min-width: 0; min-height: 0; overflow: hidden; }
-
-.portal-layout > .portal-navbar {
-  flex: 0 0 80px;
-}
-
-.portal-shell-body > .portal-sidebar {
-  flex: 0 0 270px;
-  top: 72px;
-  height: calc(100vh - 72px);
-}
 
 .portal-layout__content {
   width: min(1500px,100%);
@@ -169,7 +158,7 @@ body {
     grid-template-rows: none;
   }
   .portal-layout__content {
-    padding: 24px 20px 34px;
+    padding: 24px 22px 34px;
   }
 }
 
@@ -361,12 +350,13 @@ body {
   padding: 32px 32px 44px;
   margin: 0 auto;
 }
-.portal-layout > .portal-navbar { height: 80px; }
+.portal-layout > .portal-navbar { flex: 0 0 72px; height: 72px; min-height: 72px; }
+.portal-layout__content .portal-page-heading { margin: 0 0 24px; }
 .portal-shell-body > .portal-sidebar {
   position: relative;
   top: auto;
-  width: 270px;
-  flex: 0 0 270px;
+  width: 230px;
+  flex: 0 0 230px;
   height: 100%;
   min-height: 0;
   overflow-y: auto;
@@ -393,6 +383,7 @@ body {
 }
 @media (max-width: 600px) {
   .portal-layout { display: flex; flex-direction: column; grid-template-columns: none; grid-template-rows: none; padding-bottom: 0; }
+  .portal-layout > .portal-navbar { height: 68px; min-height: 68px; flex-basis: 68px; }
   .portal-shell-body > .portal-sidebar { position: relative; inset: auto; width: 58px; flex-basis: 58px; height: 100%; padding: 12px 5px; }
   .portal-sidebar nav { display: grid; gap: 4px; height: auto; overflow: visible; }
   .portal-sidebar nav a { width: 100%; flex-basis: auto; min-height: 44px; }
