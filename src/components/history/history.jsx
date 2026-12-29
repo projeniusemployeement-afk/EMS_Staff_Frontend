@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import "./history.css";
 import { localMonthKey } from "../../dateTime.js";
 import { getStaffAttendancePhoto } from "../../api.js";
+import Pagination, { STAFF_PAGE_SIZE } from "../common/Pagination.jsx";
 
 function displayLocation(location) {
   if (typeof location === "string") {
@@ -30,9 +31,14 @@ export default function History({ records = [] }) {
   const [monthNumber, setMonthNumber] = useState(currentMonth.slice(5));
   const [photo, setPhoto] = useState(null);
   const [photoError, setPhotoError] = useState("");
+  const [recordsPage, setRecordsPage] = useState(1);
   const month = `${year}-${monthNumber}`;
   useEffect(() => () => { if (photo?.url) URL.revokeObjectURL(photo.url); }, [photo]);
   const data = useMemo(() => records.filter(record => record.date.startsWith(month)).sort((a, b) => b.date.localeCompare(a.date) || (b.checkin || "").localeCompare(a.checkin || "")), [records, month]);
+  const recordsPageCount = Math.max(1, Math.ceil(data.length / STAFF_PAGE_SIZE));
+  const pagedData = data.slice((recordsPage - 1) * STAFF_PAGE_SIZE, recordsPage * STAFF_PAGE_SIZE);
+  useEffect(() => { setRecordsPage(1); }, [month]);
+  useEffect(() => { setRecordsPage(current => Math.min(current, recordsPageCount)); }, [recordsPageCount]);
   const present = data.filter(record => record.status === "Present").length;
   const delayed = data.filter(record => record.status === "Delayed").length;
   const grace = data.filter(record => record.status === "Grace Time").length;
@@ -51,10 +57,11 @@ export default function History({ records = [] }) {
     <div className="history-summary"><article><small>TRACKED DAYS</small><strong>{data.length}</strong></article><article><small>PRESENT</small><strong>{present}</strong></article><article><small>DELAYED</small><strong>{delayed}</strong></article><article><small>GRACE TIME</small><strong>{grace}</strong></article></div>
     <article className="portal-card history-card">
       <div className="history-toolbar"><div><h2>Daily records</h2><p>Attendance records for {monthLabel}</p></div><div className="history-period-selectors"><label>Month<select value={monthNumber} onChange={event => setMonthNumber(event.target.value)}>{Array.from({ length: 12 }, (_, index) => <option key={index + 1} value={String(index + 1).padStart(2, "0")}>{new Date(2000, index, 1).toLocaleDateString("en-US", { month: "long" })}</option>)}</select></label><label>Year<select value={year} onChange={event => setYear(event.target.value)}>{years.map(value => <option key={value}>{value}</option>)}</select></label><button type="button" onClick={() => { setYear(currentMonth.slice(0, 4)); setMonthNumber(currentMonth.slice(5)); }}>Current month</button></div></div>
-      <div className="history-table-wrap"><table><thead><tr><th>DATE</th><th>DAY</th><th>CHECK IN</th><th>CHECK OUT</th><th>STATUS</th><th>LOCATION & PHOTO</th></tr></thead><tbody>{data.length ? data.map(record => {
+      <div className="history-table-wrap"><table><thead><tr><th>DATE</th><th>DAY</th><th>CHECK IN</th><th>CHECK OUT</th><th>STATUS</th><th>LOCATION & PHOTO</th></tr></thead><tbody>{data.length ? pagedData.map(record => {
         const location = displayLocation(record.location);
         return <tr key={record.id || `${record.date}-${record.checkin}`}><td>{new Date(`${record.date}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" })}</td><td>{new Date(`${record.date}T12:00:00`).toLocaleDateString("en-US", { weekday: "long" })}</td><td>{record.checkin || "—"}</td><td>{record.checkout || "—"}</td><td><span className={`history-badge ${statusClass(record.status)}`}>{record.status || "Other"}</span></td><td className="history-location-cell"><LocationPhotoDetails location={location} hasPhoto={record.hasPhoto} onViewPhoto={() => viewPhoto(record)} /></td></tr>;
       }) : <tr><td colSpan="6" className="history-empty">No attendance records for this month.</td></tr>}</tbody></table></div>
+      <Pagination page={recordsPage} pageCount={recordsPageCount} totalItems={data.length} onPageChange={setRecordsPage} label="Daily records" />
     </article>
     {photoError && <p role="alert" className="history-photo-error">{photoError}</p>}
     {photo && <div className="history-photo-overlay" role="presentation" onClick={() => setPhoto(null)}><section role="dialog" aria-modal="true" aria-label="Attendance check-in photo" onClick={event => event.stopPropagation()}><button type="button" onClick={() => setPhoto(null)}>Close</button><h2>Check-in photo · {photo.date}</h2><img src={photo.url} alt={`Attendance check-in for ${photo.date}`} /></section></div>}

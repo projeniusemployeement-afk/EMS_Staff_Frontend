@@ -6,6 +6,31 @@ import { getOrganizationGreeting } from "../../greeting.js";
 const links = [["View attendance", "/attendance", "▦"], ["My Attendance Summary", "/attendance-summary", "◷"], ["Request leave", "/leave", "+"], ["Leave History", "/leave-history", "≡"], ["Daily Work Report", "/daily-work-report", "▤"], ["View Calendar", "/calendar", "▣"]];
 const categoryIcon = { leave: "L", calendar: "C", attendance: "A", employee: "E", work_suggestion: "W", system: "i" };
 
+function formatNotificationTime(item, timeZone) {
+  const value = item.createdAt || item.time;
+  if (!value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.valueOf())) return null;
+  return { value: date.toISOString(), label: new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone }).format(date) };
+}
+
+function formatEventDate(event) {
+  const format = value => {
+    if (!value) return "Date not specified";
+    const date = new Date(`${value}T12:00:00`);
+    return Number.isNaN(date.valueOf()) ? value : new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short" }).format(date);
+  };
+  const start = format(event.startDate);
+  return event.endDate && event.endDate !== event.startDate ? `${start} – ${format(event.endDate)}` : start;
+}
+
+function formatEventTime(event) {
+  if (event.allDay) return "All day";
+  const start = formatClock(event.startTime);
+  const end = formatClock(event.endTime);
+  return start && end ? `${start} – ${end}` : start || end || "Time to be announced";
+}
+
 export default function Dashboard({ employee, records = [], organizationTimeZone = "Asia/Kolkata", events = [], notifications = [], onRefreshTodayAttendance, onLoadCheckInEligibility }) {
   const [now, setNow] = useState(new Date());
   const [eligibility, setEligibility] = useState(null);
@@ -98,8 +123,35 @@ export default function Dashboard({ employee, records = [], organizationTimeZone
 
     <section className="dash-section" aria-labelledby="dash-quick-title"><div className="dash-section-heading"><h2 id="dash-quick-title">Quick actions</h2></div><nav className="dash-quick-grid" aria-label="Quick actions">{links.map(([label, href, icon]) => <a href={href} data-app-link key={href}><i aria-hidden="true">{icon}</i><span>{label}</span><b aria-hidden="true">→</b></a>)}</nav></section>
 
-    <div className="dash-home-sections"><article className="dash-card"><div className="dash-card-title"><span>RECENT NOTIFICATIONS</span><a href="/notifications" data-app-link>View all →</a></div>{recentNotifications.length ? <div className="dash-home-list">{recentNotifications.map(item => <div className="dash-home-row dash-notice-row" key={item.id}><i aria-hidden="true">{categoryIcon[item.kind] || "i"}</i><div><b>{item.title}</b><small>{item.body}</small><time>{item.time ? new Date(item.time).toLocaleString() : ""}</time></div></div>)}</div> : <div className="dash-home-empty dash-empty-state"><span aria-hidden="true">✓</span><b>You’re all caught up</b><small>No recent notifications.</small></div>}</article>
-      <article className="dash-card"><div className="dash-card-title"><span>UPCOMING EVENTS</span><a href="/calendar" data-app-link>Open calendar →</a></div>{upcomingEvents.length ? <div className="dash-home-list">{upcomingEvents.map(event => <div className="dash-home-row" key={event.id}><b>{event.title}</b><small>{event.startDate} · {event.allDay ? "All day" : event.startTime || "Time to be announced"}</small>{event.description && <p>{event.description}</p>}</div>)}</div> : <div className="dash-home-empty dash-empty-state"><span aria-hidden="true">▣</span><b>No upcoming events</b><small>Published calendar events will appear here.</small></div>}</article></div>
+    <div className="dash-home-sections">
+      <article className="dash-card dash-home-panel">
+        <header className="dash-home-panel-heading"><h2>Recent notifications</h2><a href="/notifications" data-app-link>View all <span aria-hidden="true">→</span></a></header>
+        {recentNotifications.length ? <div className="dash-home-list">{recentNotifications.map(item => {
+          const sentAt = formatNotificationTime(item, organizationTimeZone);
+          return <div className="dash-home-row dash-notice-row" key={item.id}>
+            <i className="dash-notice-icon" aria-hidden="true">{categoryIcon[item.kind] || "i"}</i>
+            <div className="dash-home-row-copy">
+              <div className="dash-home-row-heading"><b>{item.title || "Notification"}</b>{sentAt && <time dateTime={sentAt.value}>{sentAt.label}</time>}</div>
+              {item.body && <small>{item.body}</small>}
+            </div>
+          </div>;
+        })}</div> : <div className="dash-home-empty dash-empty-state"><span aria-hidden="true">✓</span><b>You’re all caught up</b><small>No recent notifications.</small></div>}
+      </article>
+      <article className="dash-card dash-home-panel">
+        <header className="dash-home-panel-heading"><h2>Upcoming events</h2><a href="/calendar" data-app-link>Open calendar <span aria-hidden="true">→</span></a></header>
+        {upcomingEvents.length ? <div className="dash-home-list">{upcomingEvents.map(event => {
+          const category = event.category === "Other" ? event.customCategory || "Other" : event.category || "Company";
+          return <div className="dash-home-row dash-event-row" key={event.id}>
+            <i className="dash-event-icon" aria-hidden="true">{categoryIcon[String(event.category || "calendar").toLowerCase()] || "C"}</i>
+            <div className="dash-home-row-copy">
+              <div className="dash-home-row-heading"><b>{event.title || "Calendar event"}</b><span className="dash-event-category">{category}</span></div>
+              <div className="dash-event-meta"><time dateTime={event.startDate || undefined}>{formatEventDate(event)}</time><span>{formatEventTime(event)}</span></div>
+              {event.description && <p>{event.description}</p>}
+            </div>
+          </div>;
+        })}</div> : <div className="dash-home-empty dash-empty-state"><span aria-hidden="true">▣</span><b>No upcoming events</b><small>Published calendar events will appear here.</small></div>}
+      </article>
+    </div>
     <p className="portal-disclaimer">Your attendance and calendar information is loaded from the shared ProJenius services.</p>
   </section>;
 }

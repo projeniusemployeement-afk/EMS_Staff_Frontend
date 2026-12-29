@@ -9,20 +9,20 @@
 }
 
 .staff-modal {
-  width: min(440px,100%);
+  width: min(560px,100%);
   max-height: min(90vh,760px);
   overflow-y: auto;
+  box-sizing: border-box;
   border-radius: 12px;
   background: #fff;
   box-shadow: 0 20px 65px #101d3540;
-  overflow: hidden;
 }
 
 .staff-modal>header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 17px 20px;
+  padding: 20px 24px;
   border-bottom: 1px solid #edf0f4;
 }
 
@@ -41,16 +41,35 @@
 }
 
 .staff-modal__body {
-  padding: 20px;
+  display: grid;
+  gap: 14px;
+  padding: 22px 24px;
   color: #617087;
   font-size: 14px;
   line-height: 1.6;
 }
 
+.staff-modal__body > p { margin: 0; }
+.staff-modal__body .leave-cancel-reason { display: grid; gap: 8px; color: var(--portal-copy); font-size: 15px; font-weight: 650; }
+.staff-modal__body .leave-cancel-reason textarea { box-sizing: border-box; width: 100%; min-height: 132px; resize: vertical; padding: 12px 14px; border: 1px solid var(--portal-input-border); border-radius: 9px; background: var(--portal-card); color: var(--portal-copy); font: inherit; font-size: 16px; line-height: 1.5; }
+.staff-modal__body .leave-cancel-reason textarea::placeholder { color: var(--portal-muted); opacity: .85; }
+.staff-modal__body .leave-cancel-reason textarea:focus-visible { outline: 3px solid #93adff; outline-offset: 2px; }
+
 .staff-modal>footer {
-  padding: 13px 20px;
+  padding: 15px 24px;
   border-top: 1px solid #edf0f4;
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+}
+
+.staff-modal>footer button { min-height: 42px; padding-inline: 16px; }
+
+@media (max-width: 600px) {
+  .staff-modal__backdrop { padding: 12px; }
+  .staff-modal { width: 100%; max-height: calc(100dvh - 24px); }
+  .staff-modal>header { padding: 16px 18px; }
+  .staff-modal__body { padding: 18px; }
+  .staff-modal>footer { flex-wrap: wrap; padding: 13px 18px; }
+  .staff-modal>footer button { flex: 1 1 145px; }
 }
