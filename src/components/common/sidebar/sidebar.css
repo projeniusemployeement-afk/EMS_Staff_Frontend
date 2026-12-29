@@ -62,7 +62,7 @@
   padding: 10px;
 }
 
-.portal-sidebar__foot small { display:block; margin-top:5px; color:#8c9ab0; font-size: 12px; letter-spacing:.02em; }
+.portal-sidebar__foot small { display:block; margin-top:5px; color:#8c9ab0; font-size: var(--font-size-metadata); letter-spacing:.02em; }
 
 .portal-sidebar__foot:after {
   content: "";
@@ -82,7 +82,7 @@
   }
   .portal-sidebar__foot { display:block; padding:8px 0; }
   .portal-sidebar__foot span { display:none; }
-  .portal-sidebar__foot small { font-size: 12px; writing-mode:vertical-rl; transform:rotate(180deg); }
+  .portal-sidebar__foot small { font-size: var(--font-size-metadata); writing-mode:vertical-rl; transform:rotate(180deg); }
   .portal-sidebar nav {
     width: 100%;
   }

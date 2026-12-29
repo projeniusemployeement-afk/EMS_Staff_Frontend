@@ -23,7 +23,7 @@
   gap: 10px;
   color: #fff;
   text-decoration: none;
-  font-size: 15px;
+  font-size: var(--font-size-navigation);
   font-weight: 750;
 }
 
@@ -58,7 +58,7 @@
 .login-brand small {
   display: block;
   color: #a3b4d5;
-  font-size: 8px;
+  font-size: var(--font-size-metadata);
   letter-spacing: .16em;
 }
 
@@ -70,7 +70,7 @@
 }
 
 .login-aside__copy>span,.login-kicker {
-  font-size: 9px;
+  font-size: var(--font-size-eyebrow);
   font-weight: 800;
   letter-spacing: .16em;
   color: #9db4fa;
@@ -85,7 +85,7 @@
 
 .login-aside__copy p {
   color: #c1ccdf;
-  font-size: 12px;
+  font-size: var(--font-size-body);
 }
 
 .login-orbit {
@@ -137,7 +137,7 @@
   bottom: 30px;
   left: 8%;
   color: #8495b4;
-  font-size: 8px;
+  font-size: var(--font-size-metadata);
   letter-spacing: .13em;
 }
 
@@ -160,14 +160,14 @@
 .login-form>p {
   margin: 0 0 28px;
   color: #8793a5;
-  font-size: 11px;
+  font-size: var(--font-size-body);
 }
 
 .login-form label {
   display: block;
   margin: 16px 0 7px;
   color: #45546a;
-  font-size: 10px;
+  font-size: var(--font-size-label);
   font-weight: 700;
 }
 
@@ -181,7 +181,7 @@
   outline: none;
   color: #25344b;
   font: inherit;
-  font-size: 11px;
+  font-size: var(--font-size-input);
 }
 
 .login-form input:focus {
@@ -215,7 +215,7 @@
   border: 0;
   background: none;
   color: #6076bc;
-  font-size: 9px;
+  font-size: var(--font-size-button);
   cursor: pointer;
 }
 
@@ -227,7 +227,7 @@
   border-radius: 7px;
   background: #4569d5;
   color: #fff;
-  font-size: 11px;
+  font-size: var(--font-size-button);
   font-weight: 750;
   cursor: pointer;
 }
@@ -254,13 +254,13 @@
 }
 
 .login-help b {
-  font-size: 10px;
+  font-size: var(--font-size-body);
 }
 
 .login-help span {
   margin-top: 5px;
   color: #8793a5;
-  font-size: 9px;
+  font-size: var(--font-size-helper);
   line-height: 1.5;
 }
 
@@ -268,7 +268,7 @@
   margin-top: 18px;
   text-align: center;
   color: #a4adba;
-  font-size: 8px;
+  font-size: var(--font-size-metadata);
 }
 
 .login-error {
@@ -276,7 +276,7 @@
   border-radius: 6px;
   background: #fff0ee;
   color: #b74f45;
-  font-size: 10px;
+  font-size: var(--font-size-helper);
 }
 
 .login-mobile-brand {
@@ -302,7 +302,7 @@
     top: 25px;
     left: 22px;
     color: #354a75;
-    font-size: 11px;
+    font-size: var(--font-size-navigation);
     font-weight: 800;
     letter-spacing: .1em;
   }
@@ -311,7 +311,7 @@
     display: block;
     margin-top: 4px;
     color: #929eb0;
-    font-size: 8px;
+    font-size: var(--font-size-metadata);
   }
   .login-form {
     margin-top: 25px;

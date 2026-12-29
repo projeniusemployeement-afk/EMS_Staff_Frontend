@@ -9,8 +9,8 @@
 .staff-monthly-selectors button { cursor:pointer; }
 .staff-monthly-kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
 .staff-monthly-kpis article { display:grid; gap:8px; padding:16px; border:1px solid var(--portal-border); border-radius:11px; background:var(--portal-card); }
-.staff-monthly-kpis small { color:var(--portal-muted); font-size: 14px; }
-.staff-monthly-kpis b { color:var(--portal-copy); font-size:23px; }
+.portal-layout .portal-layout__content .staff-monthly-kpis small { color:var(--portal-muted); font-size:var(--font-size-badge); font-weight:650; line-height:var(--line-height-small); letter-spacing:0; }
+.portal-layout .portal-layout__content .staff-monthly-kpis b { color:var(--portal-copy); font-size:28px; font-weight:750; line-height:1.15; }
 .staff-monthly-calendar-card,.staff-monthly-delays { padding:18px; }
 .staff-monthly-calendar-card h2,.staff-monthly-delays h2 { margin:0 0 7px; color:var(--portal-copy); font-size:18px; }
 .staff-monthly-calendar-card>p,.staff-monthly-delays>p { margin:0 0 14px; color:var(--portal-muted); font-size: 14px; }

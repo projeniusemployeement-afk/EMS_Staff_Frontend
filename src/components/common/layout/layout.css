@@ -314,24 +314,13 @@ body {
   .portal-layout *, .staff-login * { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-/* Shared readable type and contrast floor for page content. */
-.portal-layout .portal-layout__content :is(p,small,label,th,td,dt,dd,summary) {
-  font-size: 14px;
-  line-height: 1.5;
-}
-.portal-layout .portal-layout__content :is(small,th) { font-size: 15px; }
-.portal-layout .portal-layout__content :is(time,[class*="status"],[class*="badge"],[class*="count"],[class*="tag"]) { font-size: max(12px, 1em); }
+/* Keep theme-specific copy colors here; typography is owned by the design system. */
 .portal-layout .portal-layout__content :is(p:not(.checkin-error):not(.portal-storage-warning),small,label,dt,dd) { color: var(--portal-muted); }
 .portal-layout .portal-layout__content :is(table th,table td) { color: var(--portal-copy); }
-.portal-layout .portal-layout__content :is(h1,h2,h3,h4,strong,b) { line-height: 1.35; }
 .portal-layout :is(button,a,input,select,textarea) { transition: color .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
-.portal-layout .portal-layout__content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),select,textarea) { min-height: 42px; font-size: 15px; }
+.portal-layout .portal-layout__content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),select,textarea) { min-height: 42px; }
 .portal-layout .portal-layout__content textarea { min-height: 108px; }
-.portal-layout .portal-footer { color: #5c6c82; font-size: 15px; }
-.portal-layout .portal-sidebar nav a { font-size: 14px; }
-.portal-layout .portal-navbar { font-size: 14px; }
-.portal-layout .portal-navbar p strong { font-size: 14px; }
-.portal-layout .portal-navbar p small { font-size: 14px; }
+.portal-layout .portal-footer { color: #5c6c82; }
 .portal-layout[data-theme="dark"] .portal-layout__content :is(p:not(.checkin-error):not(.portal-storage-warning),small,label,dt,dd,table th,table td) { color: var(--portal-muted); }
 .portal-layout[data-theme="dark"] .portal-layout__content :is(.checkin-error,.portal-form-error) { color: #ffaaa0; }
 .portal-layout[data-theme="dark"] .portal-layout__content :is(.portal-form-success,.checkin-success) { color: #9de0b7; }
