@@ -191,14 +191,8 @@
 .portal-layout .portal-navbar-logout:hover { border-color: var(--portal-border); background: var(--portal-page); color: var(--portal-accent); }
 .portal-layout .portal-navbar :is(.portal-navbar-account strong,.portal-topbar-brand,.portal-navbar-breadcrumb strong) { color: var(--portal-copy); }
 .portal-layout .portal-navbar :is(.portal-navbar-account small,.portal-topbar-brand small,.portal-navbar-breadcrumb) { color: var(--portal-muted); }
-.portal-layout .portal-navbar .portal-navbar-account strong { font-size: var(--font-size-metadata); }
-.portal-layout .portal-navbar .portal-navbar-account small { font-size: var(--font-size-metadata); }
-.portal-layout .portal-navbar .portal-topbar-brand small { font-size: 13px; letter-spacing: .12em; }
-.portal-layout .portal-navbar .portal-navbar-breadcrumb { font-size: var(--font-size-metadata); }
-.portal-layout .portal-sidebar label { font-size: var(--font-size-navigation); }
 .portal-layout .portal-sidebar { border-color: #263855; background: #101d33; }
-.portal-layout .portal-sidebar nav a { font-size: var(--font-size-navigation); }
-.portal-layout .portal-sidebar nav a.active { background: #263c62; box-shadow: inset 3px 0 #8aa7ff; }
+.portal-layout .portal-sidebar nav a.active { background: #263c62; box-shadow: inset 3px 0 #8aa7ff; font-weight: 700; }
 .portal-layout .portal-footer { border-color: var(--portal-border); background: var(--portal-card); color: var(--portal-muted); font-size: var(--font-size-body); }
 
 @media (max-width: 600px) {
@@ -349,23 +343,26 @@
 .portal-layout .portal-layout__content .dash-complete-pill { font-size: var(--font-size-badge); font-weight: var(--font-weight-heading); line-height: var(--line-height-small); letter-spacing: 0; }
 
 .portal-layout .portal-topbar-brand { font-size: 16px; font-weight: 750; line-height: 1.5; letter-spacing: -.03em; }
-.portal-layout .portal-topbar-brand small { font-size: 13px; font-weight: 700; line-height: 1.4; letter-spacing: .12em; }
-.portal-layout .portal-navbar-breadcrumb { font-size: var(--font-size-metadata); font-weight: 400; line-height: 1.4; letter-spacing: 0; }
-.portal-layout .portal-navbar-account strong { font-size: var(--font-size-metadata); font-weight: 500; line-height: 1.4; letter-spacing: 0; }
-.portal-layout .portal-navbar-account small { font-size: var(--font-size-metadata); font-weight: 400; line-height: 1.4; letter-spacing: 0; }
-.portal-layout .portal-navbar-notification-count { font-size: var(--font-size-badge); font-weight: 750; line-height: 1; letter-spacing: 0; }
-.portal-layout .portal-navbar-avatar { font-size: var(--font-size-metadata); font-weight: 700; line-height: 1.4; letter-spacing: 0; }
-.portal-layout .portal-sidebar label { font-size: var(--font-size-navigation); font-weight: var(--font-weight-navigation); line-height: 1.4; letter-spacing: .08em; }
-.portal-layout .portal-sidebar nav a { font-size: var(--font-size-navigation); font-weight: var(--font-weight-navigation); line-height: var(--line-height-control); letter-spacing: 0; white-space: nowrap; }
-.portal-layout .portal-sidebar__foot { font-size: var(--font-size-metadata); font-weight: 400; line-height: 1.4; letter-spacing: 0; }
-.portal-layout .portal-sidebar__foot small { font-size: var(--font-size-metadata); font-weight: 400; line-height: 1.4; letter-spacing: 0; }
+.portal-layout .portal-topbar-brand small { font-size: 10px; font-weight: 700; line-height: 1.5; letter-spacing: .17em; }
+.portal-layout .portal-navbar-breadcrumb { font-size: 14px; font-weight: 400; line-height: 1.5; letter-spacing: normal; }
+.portal-layout .portal-navbar-account strong { font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing: normal; }
+.portal-layout .portal-navbar-account small { font-size: 14px; font-weight: 400; line-height: 1.5; letter-spacing: normal; }
+.portal-layout .portal-navbar-notification-count { font-size: 8px; font-weight: 750; line-height: 1.5; letter-spacing: normal; }
+.portal-layout .portal-navbar-avatar { font-size: 12px; font-weight: 700; line-height: 1.5; letter-spacing: normal; }
+.portal-layout .portal-sidebar label { font-size: 9px; font-weight: 800; line-height: 1.5; letter-spacing: .15em; }
+.portal-layout .portal-sidebar nav a { font-size: 13px; font-weight: 560; line-height: 1.5; letter-spacing: normal; white-space: nowrap; }
+.portal-layout .portal-sidebar__foot { font-size: 11px; font-weight: 700; line-height: 1.5; letter-spacing: normal; }
+.portal-layout .portal-sidebar__foot small { font-size: 10px; font-weight: 400; line-height: 1.5; letter-spacing: .02em; }
 .portal-layout .portal-footer { font-size: var(--font-size-body); font-weight: 400; line-height: var(--line-height-body); letter-spacing: 0; }
 .portal-layout .staff-page-toast { font-size: var(--font-size-body); font-weight: 500; line-height: var(--line-height-body); letter-spacing: 0; }
 .staff-login .login-form label { font-size: var(--font-size-label); font-weight: var(--font-weight-label); line-height: var(--line-height-control); letter-spacing: 0; }
 .staff-login .login-form input { font-size: var(--font-size-input); font-weight: var(--font-weight-body); line-height: var(--line-height-control); letter-spacing: 0; }
 .staff-login .login-form button { font-size: var(--font-size-button); font-weight: var(--font-weight-button); line-height: var(--line-height-control); letter-spacing: 0; }
 
-@media (max-width: 850px) {
-  .portal-layout .portal-sidebar__foot,
-  .portal-layout .portal-sidebar__foot small { font-size: var(--font-size-metadata); }
+@media (max-width: 900px) {
+  .portal-layout .portal-sidebar__foot small { font-size: 8px; }
+}
+
+@media (max-width: 600px) {
+  .portal-layout .portal-topbar-brand { font-size: 15px; }
 }

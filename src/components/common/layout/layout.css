@@ -272,9 +272,12 @@ body {
 .portal-layout:not([data-theme="dark"]) .portal-layout__content :is(.dash-stat-icon,.calendar-day,.history-badge,.attendance-status--present,.attendance-status--grace,.attendance-status--delayed) { border-color: #dce3ed; }
 .portal-layout:not([data-theme="dark"]) .portal-sidebar { color: #526176; border-right: 1px solid #dce3ed; background: #fff; box-shadow: 2px 0 8px rgb(23 36 58 / 3%); }
 .portal-layout:not([data-theme="dark"]) .portal-sidebar label,.portal-layout:not([data-theme="dark"]) .portal-sidebar__foot { color: #526176; }
-.portal-layout:not([data-theme="dark"]) .portal-sidebar nav a { color: #34445a; }
+.portal-layout:not([data-theme="dark"]) .portal-sidebar nav a { color: #526176; }
 .portal-layout:not([data-theme="dark"]) .portal-sidebar nav a:hover { color: #243b62; background: #edf2f9; }
 .portal-layout:not([data-theme="dark"]) .portal-sidebar nav a.active { color: #285fc4; background: #e8efff; box-shadow: inset 3px 0 #3568d4; }
+.portal-layout[data-theme="dark"] .portal-sidebar nav a { color: #c0ccdc; }
+.portal-layout[data-theme="dark"] .portal-sidebar nav a:hover { color: #e7edf7; }
+.portal-layout[data-theme="dark"] .portal-sidebar nav a.active { color: #b9ceff; }
 .portal-layout:not([data-theme="dark"]) .portal-sidebar nav i { color: #3568d4; }
 .portal-layout:not([data-theme="dark"]) .portal-sidebar__foot:after { background: #dce3ed; }
 .portal-layout:not([data-theme="dark"]) .portal-navbar { color: #526176; border-color: #dce3ed; box-shadow: 0 1px 4px rgb(23 36 58 / 3%); }
