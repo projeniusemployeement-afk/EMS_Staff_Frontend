@@ -197,10 +197,8 @@
 .portal-layout .portal-navbar .portal-navbar-breadcrumb { font-size: var(--font-size-metadata); }
 .portal-layout .portal-sidebar label { font-size: var(--font-size-navigation); }
 .portal-layout .portal-sidebar { border-color: #263855; background: #101d33; }
-.portal-layout .portal-sidebar nav { gap: 5px; }
-.portal-layout .portal-sidebar nav a { min-height: 44px; border-radius: 10px; font-size: var(--font-size-navigation); }
+.portal-layout .portal-sidebar nav a { font-size: var(--font-size-navigation); }
 .portal-layout .portal-sidebar nav a.active { background: #263c62; box-shadow: inset 3px 0 #8aa7ff; }
-.portal-layout .portal-sidebar nav a i svg { width: 19px; height: 19px; }
 .portal-layout .portal-footer { border-color: var(--portal-border); background: var(--portal-card); color: var(--portal-muted); font-size: var(--font-size-body); }
 
 @media (max-width: 600px) {
