@@ -67,13 +67,12 @@
   padding: 10px 4px;
   border-right: 1px solid var(--portal-border);
   border-bottom: 1px solid var(--portal-border);
-  background: color-mix(in srgb, var(--portal-page) 72%, var(--portal-card));
-  color: var(--portal-copy);
+  background: var(--portal-soft);
+  color: var(--portal-muted);
   font-size: 14px;
-  font-weight: 750;
+  font-weight: 700;
   text-align: center;
 }
-.portal-layout[data-theme="dark"] .calendar-grid > b { background: color-mix(in srgb, var(--portal-card) 88%, #fff); color: var(--portal-copy); }
 .calendar-day {
   display: flex;
   flex-direction: column;

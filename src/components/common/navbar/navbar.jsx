@@ -14,7 +14,7 @@ export default function Navbar({ employee, onLogout, theme = "light", onToggleTh
     </a>
     <div className="portal-navbar-breadcrumb"><span>Workspace / </span><strong>Staff portal</strong></div>
     <section className="portal-navbar-controls" aria-label="Staff account controls">
-      <p className="portal-navbar-account"><strong className="portal-navbar-account-id">{employee?.id}</strong><small className="portal-navbar-account-name">{employee?.name}</small></p>
+      <p className="portal-navbar-account"><strong>{employee?.name}</strong><small>{employee?.id}</small></p>
       <a className="portal-navbar-notifications" href="/notifications" data-app-link aria-label={unreadNotificationCount ? `Notifications, ${unreadNotificationCount} unread` : "Notifications"}>
         <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
         {unreadNotificationCount > 0 && <b className="portal-navbar-notification-count">{unreadNotificationCount > 99 ? "99+" : unreadNotificationCount}</b>}
