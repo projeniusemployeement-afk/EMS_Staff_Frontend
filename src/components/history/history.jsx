@@ -2,7 +2,14 @@ import { useEffect, useMemo, useState } from "react";
 import "./history.css";
 import { localMonthKey } from "../../dateTime.js";
 import { getStaffAttendancePhoto } from "../../api.js";
-import Pagination, { STAFF_PAGE_SIZE } from "../common/Pagination.jsx";
+const STAFF_PAGE_SIZE = 10;
+
+function DailyHistoryPagination({ page, pageCount, totalItems, onPageChange }) {
+  if (totalItems <= STAFF_PAGE_SIZE) return null;
+  const count = Math.max(1, Number(pageCount) || 1), current = Math.min(count, Math.max(1, Number(page) || 1));
+  const nums = count <= 6 ? Array.from({ length: count }, (_, i) => i + 1) : current <= 4 ? [1, 2, 3, 4, "end", count] : current >= count - 3 ? [1, "start", count - 3, count - 2, count - 1, count] : [1, "start", current - 1, current, current + 1, "end", count];
+  return <nav className="history-pagination" aria-label="Daily records pagination"><span>Page {current} of {count}</span><div><button type="button" disabled={current <= 1} onClick={() => onPageChange(current - 1)}>Previous</button>{nums.map((n, i) => typeof n === "string" ? <span className="history-pagination-ellipsis" key={n}>{"…"}</span> : <button type="button" key={`${n}-${i}`} onClick={() => onPageChange(n)} aria-current={n === current ? "page" : undefined} className={n === current ? "is-current" : ""} aria-label={`Page ${n}`}>{n}</button>)}<button type="button" disabled={current >= count} onClick={() => onPageChange(current + 1)}>Next</button></div></nav>;
+}
 
 function displayLocation(location) {
   if (typeof location === "string") {
@@ -61,7 +68,7 @@ export default function History({ records = [] }) {
         const location = displayLocation(record.location);
         return <tr key={record.id || `${record.date}-${record.checkin}`}><td>{new Date(`${record.date}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" })}</td><td>{new Date(`${record.date}T12:00:00`).toLocaleDateString("en-US", { weekday: "long" })}</td><td>{record.checkin || "—"}</td><td>{record.checkout || "—"}</td><td><span className={`history-badge ${statusClass(record.status)}`}>{record.status || "Other"}</span></td><td className="history-location-cell"><LocationPhotoDetails location={location} hasPhoto={record.hasPhoto} onViewPhoto={() => viewPhoto(record)} /></td></tr>;
       }) : <tr><td colSpan="6" className="history-empty">No attendance records for this month.</td></tr>}</tbody></table></div>
-      <Pagination page={recordsPage} pageCount={recordsPageCount} totalItems={data.length} onPageChange={setRecordsPage} label="Daily records" />
+      <DailyHistoryPagination page={recordsPage} pageCount={recordsPageCount} totalItems={data.length} onPageChange={setRecordsPage} />
     </article>
     {photoError && <p role="alert" className="history-photo-error">{photoError}</p>}
     {photo && <div className="history-photo-overlay" role="presentation" onClick={() => setPhoto(null)}><section role="dialog" aria-modal="true" aria-label="Attendance check-in photo" onClick={event => event.stopPropagation()}><button type="button" onClick={() => setPhoto(null)}>Close</button><h2>Check-in photo · {photo.date}</h2><img src={photo.url} alt={`Attendance check-in for ${photo.date}`} /></section></div>}
