@@ -18,6 +18,17 @@ function formatTime(value, timeZone = "Asia/Kolkata") {
   return value ? new Intl.DateTimeFormat("en-IN", { year:"numeric", month:"short", day:"numeric", hour:"numeric", minute:"2-digit", timeZone, timeZoneName:"short" }).format(new Date(value)) : "—";
 }
 
+function formatClock(value) {
+  if (typeof value !== "string") return "Time unavailable";
+  const match = value.match(/^(\d{2}):(\d{2})(?::(\d{2}))?$/);
+  if (!match) return "Time unavailable";
+  const hour = Number(match[1]);
+  const minute = Number(match[2]);
+  const second = Number(match[3] || 0);
+  if (hour > 23 || minute > 59 || second > 59) return "Time unavailable";
+  return `${hour % 12 || 12}:${String(minute).padStart(2, "0")} ${hour >= 12 ? "PM" : "AM"}`;
+}
+
 function ReportIcon({ name }) {
   const paths = {
     report: <><rect x="5" y="3.5" width="14" height="17" rx="2" /><path d="M8 8h8M8 12h8M8 16h5" /></>,
