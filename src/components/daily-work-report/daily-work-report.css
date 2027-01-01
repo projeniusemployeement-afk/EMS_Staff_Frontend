@@ -253,6 +253,41 @@
 .daily-update-card-status small { font-size: 13px; }
 .daily-update-card .daily-report-status { font-size: 12px; font-weight: 600; }
 .daily-update-card button { font-size: 15px; font-weight: 600; }
+
+/* Keep the paired update-card content on matching grid tracks. */
+.daily-update-card > header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  grid-template-rows: minmax(26px, auto) auto auto;
+  align-content: start;
+  align-items: start;
+  column-gap: 12px;
+  row-gap: 6px;
+  min-height: 106px;
+}
+.daily-update-card-heading,
+.daily-update-card-heading > div,
+.daily-update-card-status { display: contents; }
+.daily-update-card-heading .portal-eyebrow { grid-column: 1; grid-row: 1; align-self: center; }
+.daily-update-card h2 { grid-column: 1; grid-row: 2; margin: 0; }
+.daily-update-card-heading > div > p { grid-column: 1; grid-row: 3; }
+.daily-update-card-status > .daily-report-status { grid-column: 2; grid-row: 1; align-self: center; justify-self: end; }
+.daily-update-card-status > small { grid-column: 2; grid-row: 2; justify-self: end; max-width: 135px; overflow-wrap: anywhere; }
+.daily-update-configured-window span { grid-template-columns: max-content max-content; align-items: baseline; }
+.daily-update-configured-window strong { overflow-wrap: normal; white-space: nowrap; }
+.daily-update-window { margin: 0; }
+.daily-update-card > label { align-content: start; }
+
+@media (max-width: 600px) {
+  .daily-update-card > header { grid-template-columns: minmax(0, 1fr) max-content; grid-template-rows: minmax(26px, auto) auto auto; min-height: 0; }
+  .daily-update-card-status > small { max-width: 120px; text-align: right; }
+}
+
+@media (max-width: 420px) {
+  .daily-update-configured-window span { grid-template-columns: max-content minmax(0, 1fr); gap: 4px 8px; }
+  .daily-update-configured-window strong { white-space: normal; overflow-wrap: anywhere; }
+}
+
 @media (max-width: 600px) {
   .daily-report-period-selectors label:last-child { flex: 0 0 112px; }
   .daily-report-year-dropdown, .daily-report-year-trigger, .daily-report-year-options { width: 112px; }
