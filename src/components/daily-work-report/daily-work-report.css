@@ -205,3 +205,33 @@
   .daily-update-card > footer { align-items: flex-start; flex-direction: column; }
   .daily-update-card button { align-self: stretch; }
 }
+
+/* Align paired update forms and use the full guidance panel width. */
+.daily-update-grid { align-items: stretch; }
+.daily-update-card { min-height: 100%; }
+.daily-update-card > header { min-height: 106px; }
+.daily-update-card-heading { align-items: flex-start; }
+.daily-update-card-status { flex: 0 0 auto; }
+.daily-update-configured-window { min-height: 25px; }
+.daily-update-configured-window span { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: baseline; gap: 4px 9px; }
+.daily-update-configured-window strong { min-width: 0; color: var(--portal-copy); font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.daily-update-window { min-height: 34px; margin-bottom: 0; }
+.daily-update-card > label { min-height: 0; }
+.daily-update-card textarea { height: 148px; min-height: 148px; }
+.daily-update-card > footer { flex: 0 0 auto; }
+
+.daily-update-suggestions { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 14px; }
+.daily-update-guidance-heading { align-items: center; }
+.daily-update-guidance-content { min-width: 0; padding: 0; border: 0; }
+.daily-update-suggestion-list { grid-template-columns: minmax(0, 1fr); width: 100%; }
+.daily-update-suggestion-list article { min-width: 0; overflow-wrap: anywhere; }
+.daily-update-suggestion-list article > small { display: block; line-height: 1.45; }
+
+@media (max-width: 600px) {
+  .daily-update-card > header { min-height: 0; }
+  .daily-update-card textarea { height: 132px; min-height: 132px; }
+}
+
+@media (max-width: 420px) {
+  .daily-update-configured-window span { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}

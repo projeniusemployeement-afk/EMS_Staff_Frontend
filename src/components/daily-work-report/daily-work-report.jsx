@@ -108,7 +108,7 @@ export default function DailyWorkReport({ employee, organizationTimeZone = "Asia
     .filter(item => item.workDate?.startsWith(selectedMonth))
     .sort((a, b) => b.workDate.localeCompare(a.workDate));
   const suggestions = reportRecords.flatMap(item => (item.suggestions || []).map(suggestion => ({ ...suggestion, workDate: suggestion.workDate || item.workDate })))
-    .sort((a, b) => b.workDate.localeCompare(a.workDate) || new Date(b.createdAt) - new Date(a.createdAt));
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt) || b.workDate.localeCompare(a.workDate));
   useEffect(() => {
     let active = true;
     const unread = suggestions.filter(suggestion => !suggestion.readAt && !viewedSuggestionIds.has(suggestion.id));
@@ -146,7 +146,7 @@ export default function DailyWorkReport({ employee, organizationTimeZone = "Asia
     const configuredWindow = submissionSettings?.[`${windowPrefix}Enabled`] && configuredStart && configuredEnd ? `${formatClock(configuredStart)} - ${formatClock(configuredEnd)} IST` : "Disabled or not configured";
     return <section className="daily-update-card portal-card" aria-labelledby={`${type}-update-title`}>
       <header><div className="daily-update-card-heading"><span className={`daily-update-icon is-${type}`}><ReportIcon name={type === "morning" ? "sunrise" : "moon"} /></span><div><span className="portal-eyebrow">{formatDate(workReportDate)}</span><h2 id={`${type}-update-title`}>{title}</h2><p>{description}</p></div></div><div className="daily-update-card-status"><span className={`daily-report-status ${statusClass(submissionStatus)}`}>{submissionStatus}</span>{savedAt && <small>Submitted {formatTimestamp(savedAt, organizationTimeZone)} {organizationTimeZone}</small>}</div></header>
-      <div className="daily-update-configured-window"><ReportIcon name="clock" /><span><b>Submission window</b>{configuredWindow}</span></div>
+      <div className="daily-update-configured-window"><ReportIcon name="clock" /><span><b>Submission window</b><strong>{configuredWindow}</strong></span></div>
       <p className={`daily-update-window${windowState.canSubmit ? " is-open" : ""}`} role="status">{windowState.message}</p>
       <label htmlFor={`${type}-update-message`}><span className="daily-update-question"><ReportIcon name="question" />{label}</span><textarea id={`${type}-update-message`} maxLength={5000} value={value} readOnly={!windowState.canSubmit} onChange={event => { setValue(event.target.value); if (type === "morning") setMorningEdited(true); else setEveningEdited(true); }} placeholder={type === "morning" ? "What are you planning to work on today?" : "What work have you completed today?"} /></label>
       <footer><small>{value.length}/5,000 characters</small><button className="portal-button-primary" type="button" disabled={!windowState.canSubmit || !value.trim() || Boolean(saving)} onClick={() => submitUpdate(type)}>{saving === type ? "Submitting…" : submitted ? "Submitted" : "Submit Update"}</button></footer>
