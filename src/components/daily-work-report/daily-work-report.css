@@ -226,8 +226,34 @@
 }
 
 .daily-report-period-selectors label:last-child { flex: 0 0 112px; }
-.daily-report-period-selectors label:last-child select { box-sizing: border-box; width: 112px; min-width: 112px; }
+.daily-report-year-field { position: relative; }
+.daily-report-year-dropdown { position: relative; width: 112px; }
+.daily-report-year-trigger { display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; width: 112px; min-height: 42px; padding: 7px 10px; border: 1px solid var(--portal-input-border); border-radius: 8px; background: var(--portal-card); color: var(--portal-copy); font: inherit; text-align: left; cursor: pointer; }
+.daily-report-year-trigger:focus-visible { outline: 3px solid #93adff; outline-offset: 2px; }
+.daily-report-year-trigger > span { width: 7px; height: 7px; flex: 0 0 7px; margin: -4px 2px 0 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
+.daily-report-year-options { position: absolute; z-index: 30; top: calc(100% + 5px); right: 0; box-sizing: border-box; width: 112px; max-height: 220px; overflow-y: auto; overscroll-behavior: contain; padding: 4px; border: 1px solid var(--portal-border); border-radius: 9px; background: var(--portal-card); color: var(--portal-copy); box-shadow: 0 10px 24px rgb(18 32 54 / 18%); scrollbar-width: thin; }
+.daily-report-year-options:focus { outline: 2px solid #93adff; outline-offset: 2px; }
+.daily-report-year-option { padding: 8px 10px; border-radius: 6px; color: var(--portal-copy); font-size: 14px; line-height: 1.35; cursor: pointer; }
+.daily-report-year-option:hover, .daily-report-year-option.is-highlighted { background: #edf2ff; color: #244f9f; }
+.daily-report-year-option[aria-selected="true"] { background: #dce8ff; color: #244f9f; font-weight: 700; }
+.portal-layout[data-theme="dark"] .daily-report-year-trigger { border-color: var(--portal-input-border); background: var(--portal-card); color: var(--portal-copy); color-scheme: dark; }
+.portal-layout[data-theme="dark"] .daily-report-year-options { border-color: #40516c; background: #172337; color: #e4ebf5; }
+.portal-layout[data-theme="dark"] .daily-report-year-option { color: #e4ebf5; }
+.portal-layout[data-theme="dark"] .daily-report-year-option:hover, .portal-layout[data-theme="dark"] .daily-report-year-option.is-highlighted { background: #26395c; color: #e4ebf5; }
+.portal-layout[data-theme="dark"] .daily-report-year-option[aria-selected="true"] { background: #304a75; color: #fff; }
+
+.daily-update-card h2 { font-size: 18px; font-weight: 600; }
+.daily-update-configured-window { font-size: 15px; font-weight: 500; }
+.daily-update-configured-window strong { font-size: 15px; font-weight: 600; }
+.daily-update-window { font-size: 13px; }
+.daily-update-card > label { font-size: 15px; font-weight: 500; }
+.daily-update-card textarea { font-size: 15px; line-height: 1.5; }
+.daily-update-card textarea::placeholder { font-size: 15px; }
+.daily-update-card footer small { font-size: 13px; }
+.daily-update-card-status small { font-size: 13px; }
+.daily-update-card .daily-report-status { font-size: 12px; font-weight: 600; }
+.daily-update-card button { font-size: 15px; font-weight: 600; }
 @media (max-width: 600px) {
   .daily-report-period-selectors label:last-child { flex: 0 0 112px; }
-  .daily-report-period-selectors label:last-child select { width: 100%; min-width: 0; }
+  .daily-report-year-dropdown, .daily-report-year-trigger, .daily-report-year-options { width: 112px; }
 }

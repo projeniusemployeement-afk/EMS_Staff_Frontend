@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import "./daily-work-report.css";
 import { getWorkReportSubmissionStatus, getWorkReportWindow } from "../../workReportWindows.js";
 import { staffApi } from "../../api.js";
@@ -51,6 +51,11 @@ export default function DailyWorkReport({ employee, organizationTimeZone = "Asia
   const [submissionSettings, setSubmissionSettings] = useState(null);
   const [settingsError, setSettingsError] = useState("");
   const [selectedMonth, setSelectedMonth] = useState(() => monthKeyInTimeZone(new Date(), organizationTimeZone));
+  const [yearMenuOpen, setYearMenuOpen] = useState(false);
+  const [highlightedYear, setHighlightedYear] = useState("");
+  const yearDropdownRef = useRef(null);
+  const yearTriggerRef = useRef(null);
+  const yearListRef = useRef(null);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 15000);
@@ -145,9 +150,50 @@ export default function DailyWorkReport({ employee, organizationTimeZone = "Asia
   const allReportYears = [...history.map(item => item.workDate?.slice(0, 4)), workReportDate?.slice(0, 4)].filter(Boolean);
   const years = [...new Set([...Array.from({ length: 21 }, (_, index) => String(currentYear - 10 + index)), ...allReportYears, selectedYear])].sort();
   const selectedMonthLabel = new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${selectedMonth}-01T12:00:00Z`));
+  useEffect(() => {
+    if (!yearMenuOpen) return undefined;
+    const closeOutside = event => {
+      if (!yearDropdownRef.current?.contains(event.target)) setYearMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    yearListRef.current?.focus();
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, [yearMenuOpen]);
+
+  useEffect(() => {
+    if (!yearMenuOpen || !highlightedYear) return;
+    document.getElementById(`daily-report-year-${highlightedYear}`)?.scrollIntoView({ block: "nearest" });
+  }, [highlightedYear, yearMenuOpen]);
+
+  function selectYear(year) {
+    setSelectedMonth(`${year}-${selectedMonthNumber}`);
+    setYearMenuOpen(false);
+    yearTriggerRef.current?.focus();
+  }
+
+  function handleYearListKeyDown(event) {
+    const currentIndex = Math.max(0, years.indexOf(highlightedYear || selectedYear));
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const direction = event.key === "ArrowDown" ? 1 : -1;
+      setHighlightedYear(years[Math.min(years.length - 1, Math.max(0, currentIndex + direction))]);
+    } else if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      setHighlightedYear(event.key === "Home" ? years[0] : years[years.length - 1]);
+    } else if (event.key === "Enter" && highlightedYear) {
+      event.preventDefault();
+      selectYear(highlightedYear);
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      setYearMenuOpen(false);
+      yearTriggerRef.current?.focus();
+    } else if (event.key === "Tab") {
+      setYearMenuOpen(false);
+    }
+  }
 
   return <main className="staff-daily-work-report">
-    <div className="daily-report-page-heading"><header className="portal-page-heading"><div><span className="portal-eyebrow">DAILY UPDATES</span><h1>Daily Work Report</h1><p>Share one short update in the morning and one at the end of your day.</p></div></header><div className="daily-report-period-selectors" aria-label="Daily work report month and year"><label>Month<select aria-label="Report month" value={selectedMonthNumber} onChange={event => setSelectedMonth(`${selectedYear}-${event.target.value}`)}>{Array.from({ length: 12 }, (_, index) => { const value = String(index + 1).padStart(2, "0"); return <option key={value} value={value}>{new Date(Date.UTC(2000, index, 1)).toLocaleDateString("en-IN", { month: "long", timeZone: "UTC" })}</option>; })}</select></label><label>Year<select aria-label="Report year" value={selectedYear} onChange={event => setSelectedMonth(`${event.target.value}-${selectedMonthNumber}`)}>{years.map(value => <option key={value}>{value}</option>)}</select></label></div></div>
+    <div className="daily-report-page-heading"><header className="portal-page-heading"><div><span className="portal-eyebrow">DAILY UPDATES</span><h1>Daily Work Report</h1><p>Share one short update in the morning and one at the end of your day.</p></div></header><div className="daily-report-period-selectors" aria-label="Daily work report month and year"><label>Month<select aria-label="Report month" value={selectedMonthNumber} onChange={event => setSelectedMonth(`${selectedYear}-${event.target.value}`)}>{Array.from({ length: 12 }, (_, index) => { const value = String(index + 1).padStart(2, "0"); return <option key={value} value={value}>{new Date(Date.UTC(2000, index, 1)).toLocaleDateString("en-IN", { month: "long", timeZone: "UTC" })}</option>; })}</select></label><label className="daily-report-year-field">Year<div className="daily-report-year-dropdown" ref={yearDropdownRef}><button ref={yearTriggerRef} className="daily-report-year-trigger" type="button" aria-label="Report year" aria-haspopup="listbox" aria-expanded={yearMenuOpen} aria-controls="daily-report-year-options" onClick={() => { if (!yearMenuOpen) setHighlightedYear(selectedYear); setYearMenuOpen(open => !open); }} onKeyDown={event => { if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); setHighlightedYear(selectedYear); setYearMenuOpen(true); } }}>{selectedYear}<span aria-hidden="true" /></button>{yearMenuOpen && <div ref={yearListRef} className="daily-report-year-options" id="daily-report-year-options" role="listbox" aria-label="Report year options" aria-activedescendant={`daily-report-year-${highlightedYear || selectedYear}`} tabIndex={-1} onKeyDown={handleYearListKeyDown}>{years.map(value => <div id={`daily-report-year-${value}`} className={`daily-report-year-option${value === highlightedYear ? " is-highlighted" : ""}`} key={value} role="option" aria-selected={value === selectedYear} onMouseEnter={() => setHighlightedYear(value)} onClick={() => selectYear(value)}>{value}</div>)}</div>}</div></label></div></div>
     {settingsError && <p className="daily-update-feedback is-error" role="alert">{settingsError}</p>}
     <div className="daily-update-grid">
       {section("morning", "Morning Update", "What are you planning to work on today?", morningMessage, setMorningMessage, updates?.morningSubmittedAt)}
