@@ -117,45 +117,41 @@ export default function Dashboard({ employee, records = [], organizationTimeZone
                   : "Checking your attendance and today’s check-in availability.";
   const statusTone = absent ? "is-absent" : approvedLeave ? "is-leave" : holiday || nonWorkingDay ? "is-nonworking" : checkedIn ? "is-checked-in" : "";
   return <section className="staff-dashboard">
-    <section className="dash-section" aria-label="Quick actions">
-      <nav className="dash-quick-grid" aria-label="Quick actions">
-        {links.slice(3).map(([label, href, icon]) => <a href={href} data-app-link key={href}>
-          <i aria-hidden="true">{icon}</i><span>{label}</span><b aria-hidden="true">&rarr;</b>
-        </a>)}
-      </nav>
-    </section>
+    <header className="dash-welcome"><div className="dash-welcome-copy"><span className="portal-eyebrow">{now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: organizationTimeZone }).toUpperCase()}</span><h1>{greeting}, {firstName}!</h1><p>Welcome back! Here’s your workday at a glance.</p></div>{employee?.profilePhotoUrl ? <img className="dash-welcome-photo" src={employee.profilePhotoUrl} alt={`${employeeName || "Employee"} profile`} /> : <span className="dash-welcome-avatar" aria-hidden="true">{firstName.slice(0, 1).toUpperCase()}</span>}</header>
+
+    <article className={`dash-card dash-attendance-action ${statusTone}`}><div className="dash-action-copy"><span className="portal-eyebrow">TODAY’S ATTENDANCE</span><div className="dash-attendance-state"><span className="dash-attendance-state-icon" aria-hidden="true">{absent ? "!" : approvedLeave || checkedIn ? "✓" : holiday || nonWorkingDay ? "–" : "•"}</span><h2>{stateTitle}</h2></div><p>{stateMessage}</p>{(todayError || eligibilityError) && <p className="dash-inline-error" role="alert">{todayError || eligibilityError}</p>}<button type="button" className="dash-refresh-button" onClick={refreshToday} disabled={attendanceLoading}>{attendanceLoading ? "Refreshing…" : "Refresh status"}</button></div><div className="dash-action-buttons">{checkInOpen && !checkedIn && <a className="dash-primary" href="/checkin" data-app-link title="Continue to secure check-in">Check In</a>}{checkedIn && !checkoutTime && <a className="dash-primary" href="/checkout" data-app-link>Check Out</a>}{workdayComplete && <span className="dash-complete-pill">Completed</span>}{!policy && !checkedIn && !absent && !approvedLeave && <button type="button" className="dash-primary is-disabled" disabled>{eligibilityError ? "Check-in unavailable" : "Checking…"}</button>}{(checkInOpen || checkedIn) && <small>Attendance requires the existing photo and location verification.</small>}</div></article>
+
+    <section className="dash-section" aria-labelledby="dash-quick-title"><div className="dash-section-heading"><h2 id="dash-quick-title">Quick actions</h2></div><nav className="dash-quick-grid" aria-label="Quick actions">{links.map(([label, href, icon]) => <a href={href} data-app-link key={href}><i aria-hidden="true">{icon}</i><span>{label}</span><b aria-hidden="true">→</b></a>)}</nav></section>
 
     <div className="dash-home-sections">
       <article className="dash-card dash-home-panel">
-        <header className="dash-home-panel-heading"><h2>Upcoming events</h2><a href="/calendar" data-app-link>Open calendar <span aria-hidden="true">&rarr;</span></a></header>
-        {upcomingEvents.length ? <div className="dash-home-list">{upcomingEvents.map(event => {
-          const category = event.category === "Other" ? event.customCategory || "Other" : event.category || "Company";
-          return <div className="dash-home-row dash-event-row" key={event.id}>
-            <i className="dash-event-icon" aria-hidden="true">{categoryIcon[String(event.category || "calendar").toLowerCase()] || "C"}</i>
-            <div className="dash-event-main">
-              <div className="dash-event-titleline"><b>{event.title || "Calendar event"}</b><span className="dash-event-category">{category}</span></div>
-              {event.description && <p>{event.description}</p>}
-            </div>
-            <div className="dash-event-meta"><time dateTime={event.startDate || undefined}>{formatEventDate(event)}</time><span>{formatEventTime(event)}</span></div>
-          </div>;
-        })}</div> : <div className="dash-home-empty dash-empty-state"><span aria-hidden="true">&#9633;</span><b>No upcoming events</b><small>Published calendar events will appear here.</small></div>}
-      </article>
-
-      <article className="dash-card dash-home-panel">
-        <header className="dash-home-panel-heading"><h2>Recent notifications</h2><a href="/notifications" data-app-link>View all <span aria-hidden="true">&rarr;</span></a></header>
+        <header className="dash-home-panel-heading"><h2>Recent notifications</h2><a href="/notifications" data-app-link>View all <span aria-hidden="true">→</span></a></header>
         {recentNotifications.length ? <div className="dash-home-list">{recentNotifications.map(item => {
           const sentAt = formatNotificationTime(item, organizationTimeZone);
           return <div className="dash-home-row dash-notice-row" key={item.id}>
             <i className="dash-notice-icon" aria-hidden="true">{categoryIcon[item.kind] || "i"}</i>
-            <div className="dash-notice-copy"><b>{item.title || "Notification"}</b>{item.body && <small>{item.body}</small>}</div>
-            {sentAt && <time className="dash-notice-time" dateTime={sentAt.value}>{sentAt.label}</time>}
+            <div className="dash-home-row-copy">
+              <div className="dash-home-row-heading"><b>{item.title || "Notification"}</b>{sentAt && <time dateTime={sentAt.value}>{sentAt.label}</time>}</div>
+              {item.body && <small>{item.body}</small>}
+            </div>
           </div>;
-        })}</div> : <div className="dash-home-empty dash-empty-state"><span aria-hidden="true">&#10003;</span><b>You are all caught up</b><small>No recent notifications.</small></div>}
+        })}</div> : <div className="dash-home-empty dash-empty-state"><span aria-hidden="true">✓</span><b>You’re all caught up</b><small>No recent notifications.</small></div>}
+      </article>
+      <article className="dash-card dash-home-panel">
+        <header className="dash-home-panel-heading"><h2>Upcoming events</h2><a href="/calendar" data-app-link>Open calendar <span aria-hidden="true">→</span></a></header>
+        {upcomingEvents.length ? <div className="dash-home-list">{upcomingEvents.map(event => {
+          const category = event.category === "Other" ? event.customCategory || "Other" : event.category || "Company";
+          return <div className="dash-home-row dash-event-row" key={event.id}>
+            <i className="dash-event-icon" aria-hidden="true">{categoryIcon[String(event.category || "calendar").toLowerCase()] || "C"}</i>
+            <div className="dash-home-row-copy">
+              <div className="dash-home-row-heading"><b>{event.title || "Calendar event"}</b><span className="dash-event-category">{category}</span></div>
+              <div className="dash-event-meta"><time dateTime={event.startDate || undefined}>{formatEventDate(event)}</time><span>{formatEventTime(event)}</span></div>
+              {event.description && <p>{event.description}</p>}
+            </div>
+          </div>;
+        })}</div> : <div className="dash-home-empty dash-empty-state"><span aria-hidden="true">▣</span><b>No upcoming events</b><small>Published calendar events will appear here.</small></div>}
       </article>
     </div>
-
-    <header className="dash-welcome"><div className="dash-welcome-copy"><span className="portal-eyebrow">{now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: organizationTimeZone }).toUpperCase()}</span><h1>{greeting}, {firstName}!</h1><p>Welcome back! Here is your workday at a glance.</p></div>{employee?.profilePhotoUrl ? <img className="dash-welcome-photo" src={employee.profilePhotoUrl} alt={`${employeeName || "Employee"} profile`} /> : <span className="dash-welcome-avatar" aria-hidden="true">{firstName.slice(0, 1).toUpperCase()}</span>}</header>
-    <article className={`dash-card dash-attendance-action ${statusTone}`}><div className="dash-action-copy"><span className="portal-eyebrow">TODAY'S ATTENDANCE</span><div className="dash-attendance-state"><span className="dash-attendance-state-icon" aria-hidden="true">{absent ? "!" : approvedLeave || checkedIn ? "✓" : holiday || nonWorkingDay ? "-" : "•"}</span><h2>{stateTitle}</h2></div><p>{stateMessage}</p>{(todayError || eligibilityError) && <p className="dash-inline-error" role="alert">{todayError || eligibilityError}</p>}<button type="button" className="dash-refresh-button" onClick={refreshToday} disabled={attendanceLoading}>{attendanceLoading ? "Refreshing..." : "Refresh status"}</button></div><div className="dash-action-buttons">{checkInOpen && !checkedIn && <a className="dash-primary" href="/checkin" data-app-link title="Continue to secure check-in">Check In</a>}{checkedIn && !checkoutTime && <a className="dash-primary" href="/checkout" data-app-link>Check Out</a>}{workdayComplete && <span className="dash-complete-pill">Completed</span>}{!policy && !checkedIn && !absent && !approvedLeave && <button type="button" className="dash-primary is-disabled" disabled>{eligibilityError ? "Check-in unavailable" : "Checking..."}</button>}{(checkInOpen || checkedIn) && <small>Attendance requires the existing photo and location verification.</small>}</div></article>
     <p className="portal-disclaimer">Your attendance and calendar information is loaded from the shared ProJenius services.</p>
   </section>;
 }
