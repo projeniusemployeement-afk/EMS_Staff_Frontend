@@ -29,19 +29,6 @@ function formatClock(value) {
   return `${hour % 12 || 12}:${String(minute).padStart(2, "0")} ${hour >= 12 ? "PM" : "AM"}`;
 }
 
-function ReportIcon({ name }) {
-  const paths = {
-    report: <><rect x="5" y="3.5" width="14" height="17" rx="2" /><path d="M8 8h8M8 12h8M8 16h5" /></>,
-    sunrise: <><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 3v3M4.9 7.9 7 10M19.1 7.9 17 10M2 12h3M19 12h3" /></>,
-    moon: <path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z" />,
-    clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></>,
-    question: <><path d="M8.5 9a3.5 3.5 0 1 1 5.8 2.6c-1.4 1.2-2.3 1.7-2.3 3.4" /><path d="M12 18h.01" /><circle cx="12" cy="12" r="9" /></>,
-    guidance: <><path d="M12 21s7-3.5 7-9V5l-7-3-7 3v7c0 5.5 7 9 7 9Z" /><path d="m9 12 2 2 4-4" /></>,
-    records: <><path d="M4 19V5M4 19h17" /><path d="m7 15 4-4 3 2 5-6" /></>
-  };
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
-}
-
 function WorkUpdateText({ value }) {
   if (!value) return <p className="daily-report-placeholder">Not submitted</p>;
   if (value.length <= 260) return <p className="daily-report-update-text">{value}</p>;
@@ -145,10 +132,10 @@ export default function DailyWorkReport({ employee, organizationTimeZone = "Asia
     const configuredEnd = submissionSettings?.[`${windowPrefix}EndTime`];
     const configuredWindow = submissionSettings?.[`${windowPrefix}Enabled`] && configuredStart && configuredEnd ? `${formatClock(configuredStart)} - ${formatClock(configuredEnd)} IST` : "Disabled or not configured";
     return <section className="daily-update-card portal-card" aria-labelledby={`${type}-update-title`}>
-      <header><div className="daily-update-card-heading"><span className={`daily-update-icon is-${type}`}><ReportIcon name={type === "morning" ? "sunrise" : "moon"} /></span><div><span className="portal-eyebrow">{formatDate(workReportDate)}</span><h2 id={`${type}-update-title`}>{title}</h2><p>{description}</p></div></div><div className="daily-update-card-status"><span className={`daily-report-status ${statusClass(submissionStatus)}`}>{submissionStatus}</span>{savedAt && <small>Submitted {formatTimestamp(savedAt, organizationTimeZone)} {organizationTimeZone}</small>}</div></header>
-      <div className="daily-update-configured-window"><ReportIcon name="clock" /><span><b>Submission window</b><strong>{configuredWindow}</strong></span></div>
+      <header><div className="daily-update-card-heading"><div><span className="portal-eyebrow">{formatDate(workReportDate)}</span><h2 id={`${type}-update-title`}>{title}</h2><p>{description}</p></div></div><div className="daily-update-card-status"><span className={`daily-report-status ${statusClass(submissionStatus)}`}>{submissionStatus}</span>{savedAt && <small>Submitted {formatTimestamp(savedAt, organizationTimeZone)} {organizationTimeZone}</small>}</div></header>
+      <div className="daily-update-configured-window"><span><b>Submission window</b><strong>{configuredWindow}</strong></span></div>
       <p className={`daily-update-window${windowState.canSubmit ? " is-open" : ""}`} role="status">{windowState.message}</p>
-      <label htmlFor={`${type}-update-message`}><span className="daily-update-question"><ReportIcon name="question" />{label}</span><textarea id={`${type}-update-message`} maxLength={5000} value={value} readOnly={!windowState.canSubmit} onChange={event => { setValue(event.target.value); if (type === "morning") setMorningEdited(true); else setEveningEdited(true); }} placeholder={type === "morning" ? "What are you planning to work on today?" : "What work have you completed today?"} /></label>
+      <label htmlFor={`${type}-update-message`}>{label}<textarea id={`${type}-update-message`} maxLength={5000} value={value} readOnly={!windowState.canSubmit} onChange={event => { setValue(event.target.value); if (type === "morning") setMorningEdited(true); else setEveningEdited(true); }} placeholder={type === "morning" ? "What are you planning to work on today?" : "What work have you completed today?"} /></label>
       <footer><small>{value.length}/5,000 characters</small><button className="portal-button-primary" type="button" disabled={!windowState.canSubmit || !value.trim() || Boolean(saving)} onClick={() => submitUpdate(type)}>{saving === type ? "Submitting…" : submitted ? "Submitted" : "Submit Update"}</button></footer>
     </section>;
   }
@@ -160,14 +147,14 @@ export default function DailyWorkReport({ employee, organizationTimeZone = "Asia
   const selectedMonthLabel = new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${selectedMonth}-01T12:00:00Z`));
 
   return <main className="staff-daily-work-report">
-    <div className="daily-report-page-heading"><header className="portal-page-heading"><span className="daily-report-page-icon"><ReportIcon name="report" /></span><div><span className="portal-eyebrow">DAILY UPDATES</span><h1>Daily Work Report</h1><p>Share one short update in the morning and one at the end of your day.</p></div></header><div className="daily-report-period-selectors" aria-label="Daily work report month and year"><label>Month<select aria-label="Report month" value={selectedMonthNumber} onChange={event => setSelectedMonth(`${selectedYear}-${event.target.value}`)}>{Array.from({ length: 12 }, (_, index) => { const value = String(index + 1).padStart(2, "0"); return <option key={value} value={value}>{new Date(Date.UTC(2000, index, 1)).toLocaleDateString("en-IN", { month: "long", timeZone: "UTC" })}</option>; })}</select></label><label>Year<select aria-label="Report year" value={selectedYear} onChange={event => setSelectedMonth(`${event.target.value}-${selectedMonthNumber}`)}>{years.map(value => <option key={value}>{value}</option>)}</select></label></div></div>
+    <div className="daily-report-page-heading"><header className="portal-page-heading"><div><span className="portal-eyebrow">DAILY UPDATES</span><h1>Daily Work Report</h1><p>Share one short update in the morning and one at the end of your day.</p></div></header><div className="daily-report-period-selectors" aria-label="Daily work report month and year"><label>Month<select aria-label="Report month" value={selectedMonthNumber} onChange={event => setSelectedMonth(`${selectedYear}-${event.target.value}`)}>{Array.from({ length: 12 }, (_, index) => { const value = String(index + 1).padStart(2, "0"); return <option key={value} value={value}>{new Date(Date.UTC(2000, index, 1)).toLocaleDateString("en-IN", { month: "long", timeZone: "UTC" })}</option>; })}</select></label><label>Year<select aria-label="Report year" value={selectedYear} onChange={event => setSelectedMonth(`${event.target.value}-${selectedMonthNumber}`)}>{years.map(value => <option key={value}>{value}</option>)}</select></label></div></div>
     {settingsError && <p className="daily-update-feedback is-error" role="alert">{settingsError}</p>}
     <div className="daily-update-grid">
       {section("morning", "Morning Update", "What are you planning to work on today?", morningMessage, setMorningMessage, updates?.morningSubmittedAt)}
       {section("evening", "Evening Update", "What work have you completed today?", eveningMessage, setEveningMessage, updates?.eveningSubmittedAt)}
     </div>
     <section className="daily-update-suggestions portal-card" aria-labelledby="daily-update-suggestions-title">
-      <div className="daily-update-guidance-heading"><span className="daily-update-icon is-guidance"><ReportIcon name="guidance" /></span><div><span className="portal-eyebrow">ADMIN GUIDANCE</span><h2 id="daily-update-suggestions-title">Admin Work Suggestions</h2><p>Work guidance shared with you by your administrators.</p></div></div>
+      <div className="daily-update-guidance-heading"><div><span className="portal-eyebrow">ADMIN GUIDANCE</span><h2 id="daily-update-suggestions-title">Admin Work Suggestions</h2><p>Work guidance shared with you by your administrators.</p></div></div>
       <div className="daily-update-guidance-content">{suggestions.length ? <div className="daily-update-suggestion-list">{suggestions.map(suggestion => {
         const isNew = !suggestion.readAt && !viewedSuggestionIds.has(suggestion.id);
         return <article className={isNew ? "is-new" : ""} key={suggestion.id}>
@@ -177,7 +164,7 @@ export default function DailyWorkReport({ employee, organizationTimeZone = "Asia
         </article>;
       })}</div> : <p className="daily-update-empty">No admin work suggestions apply to {selectedMonthLabel}.</p>}</div>
     </section>
-    <section className="daily-update-history portal-card" id="daily-update-history" aria-labelledby="daily-update-history-title"><header><div className="daily-update-records-heading"><span className="daily-update-icon is-records"><ReportIcon name="records" /></span><div><span className="portal-eyebrow">YOUR DAILY RECORDS</span><h2 id="daily-update-history-title">Update history · {selectedMonthLabel}</h2><p>{employee?.name || "Your"} morning and evening updates for the selected month.</p></div></div><a className="daily-update-view-records" href="#daily-update-history-content">View Records <span aria-hidden="true">→</span></a></header>
+    <section className="daily-update-history portal-card" id="daily-update-history" aria-labelledby="daily-update-history-title"><header><div className="daily-update-records-heading"><div><span className="portal-eyebrow">YOUR DAILY RECORDS</span><h2 id="daily-update-history-title">Update history · {selectedMonthLabel}</h2><p>{employee?.name || "Your"} morning and evening updates for the selected month.</p></div></div><a className="daily-update-view-records" href="#daily-update-history-content">View Records <span aria-hidden="true">→</span></a></header>
       <div id="daily-update-history-content">
       {historyError && <p className="daily-update-feedback is-error" role="alert">{historyError}</p>}
       {historyLoading && <p className="daily-update-empty" role="status">Loading daily records…</p>}

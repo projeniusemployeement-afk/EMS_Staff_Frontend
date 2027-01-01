@@ -3,7 +3,7 @@
 .daily-report-page-heading .portal-page-heading { min-width:0; margin:0; }
 .daily-report-period-selectors { display:flex; align-items:end; flex:0 0 auto; gap:10px; padding-bottom:2px; }
 .daily-report-period-selectors label { display:grid; gap:5px; color:var(--portal-muted); font-size:14px; font-weight:650; }
-.daily-report-period-selectors select { min-width:145px; min-height:42px; padding:7px 10px; border:1px solid var(--portal-input-border); border-radius:8px; background:var(--portal-card); color:var(--portal-copy); font:inherit; }
+.daily-report-period-selectors select { box-sizing:border-box; min-width:145px; min-height:42px; padding:7px 10px; border:1px solid var(--portal-input-border); border-radius:8px; background:var(--portal-card); color:var(--portal-copy); font:inherit; }
 .daily-update-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; align-items: start; }
 .daily-update-card,.daily-update-history,.daily-update-suggestions { min-width: 0; padding: 20px; }
 .daily-update-card>header,.daily-update-history>header { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
@@ -105,9 +105,6 @@
 /* Daily report page refinements */
 .daily-report-page-heading { align-items: center; }
 .daily-report-page-heading .portal-page-heading { display: flex; align-items: flex-start; gap: 14px; }
-.daily-report-page-icon, .daily-update-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; background: #e6efff; color: #3568d4; }
-.daily-report-page-icon { margin-top: 2px; }
-.daily-report-page-icon svg, .daily-update-icon svg, .daily-update-configured-window svg, .daily-update-question svg { width: 21px; height: 21px; }
 .daily-report-page-heading .portal-eyebrow, .daily-update-guidance-heading .portal-eyebrow, .daily-update-records-heading .portal-eyebrow { display: block; }
 
 .daily-update-grid { align-items: stretch; gap: 16px; }
@@ -116,22 +113,17 @@
 .daily-update-card > header { align-items: flex-start; margin: 0; padding-bottom: 15px; border-bottom: 1px solid var(--portal-border); }
 .daily-update-card-heading { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
 .daily-update-card-heading > div { min-width: 0; }
-.daily-update-icon.is-morning { background: #fff1d7; color: #bd7613; }
-.daily-update-icon.is-evening { background: #e9eaff; color: #5967bb; }
 .daily-update-card h2, .daily-update-history h2, .daily-update-suggestions h2 { margin: 4px 0 5px; color: var(--portal-copy); font-size: 19px; line-height: 1.3; }
 .daily-update-card header p, .daily-update-history header p, .daily-update-suggestions p { margin: 0; color: var(--portal-muted); font-size: 13px; line-height: 1.5; }
 .daily-update-card-status { justify-items: end; gap: 6px; max-width: 190px; }
 .daily-update-card-status small { color: var(--portal-muted); font-size: 12px; line-height: 1.4; }
 .daily-report-status { font-size: 12px; }
 .daily-update-configured-window { display: flex; align-items: center; gap: 9px; margin: 0; color: var(--portal-copy); font-size: 13px; line-height: 1.4; }
-.daily-update-configured-window svg { width: 18px; height: 18px; flex: 0 0 18px; color: var(--portal-link); }
 .daily-update-configured-window span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; min-width: 0; }
 .daily-update-configured-window b { color: var(--portal-muted); font-weight: 650; }
 .daily-update-window { margin: -5px 0 0; color: #9b5d16; font-size: 12px; font-weight: 650; line-height: 1.4; }
 .daily-update-window.is-open { color: #287348; }
 .daily-update-card > label { display: grid; flex: 1 1 auto; align-content: start; gap: 8px; color: var(--portal-copy); }
-.daily-update-question { display: inline-flex; align-items: center; gap: 7px; }
-.daily-update-question svg { width: 17px; height: 17px; color: var(--portal-link); }
 .daily-update-card textarea { min-height: 138px; border-color: var(--portal-border); border-radius: 9px; background: var(--portal-card); color: var(--portal-copy); }
 .daily-update-card textarea[readonly] { background: var(--portal-page); color: var(--portal-muted); }
 .daily-update-card textarea::placeholder { color: var(--portal-muted); }
@@ -142,7 +134,6 @@
 .daily-update-suggestions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: center; gap: 20px; padding: 18px 20px; }
 .daily-update-guidance-heading, .daily-update-records-heading { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
 .daily-update-guidance-heading > div, .daily-update-records-heading > div { min-width: 0; }
-.daily-update-icon.is-guidance { background: #e6f5eb; color: #328252; }
 .daily-update-guidance-heading h2, .daily-update-records-heading h2 { margin-top: 3px; }
 .daily-update-guidance-content { min-width: 0; padding-left: 20px; border-left: 1px solid var(--portal-border); }
 .daily-update-suggestion-list { gap: 8px; }
@@ -156,7 +147,6 @@
 .daily-update-history { padding: 18px 20px; }
 .daily-update-history > header { align-items: center; margin-bottom: 15px; }
 .daily-update-records-heading { align-items: center; }
-.daily-update-icon.is-records { background: #e6efff; color: #3568d4; }
 .daily-update-view-records { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; color: var(--portal-link); font-size: 13px; font-weight: 700; text-decoration: none; }
 .daily-update-view-records:hover { text-decoration: underline; }
 #daily-update-history-content { min-width: 0; }
@@ -186,7 +176,6 @@
 }
 @media (max-width: 600px) {
   .daily-report-page-heading .portal-page-heading { gap: 10px; }
-  .daily-report-page-icon, .daily-update-icon { width: 38px; height: 38px; flex-basis: 38px; }
   .daily-update-card { gap: 11px; padding: 15px; }
   .daily-update-card > header { flex-direction: row; align-items: flex-start; gap: 9px; }
   .daily-update-card-heading { gap: 9px; }
@@ -212,7 +201,7 @@
 .daily-update-card > header { min-height: 106px; }
 .daily-update-card-heading { align-items: flex-start; }
 .daily-update-card-status { flex: 0 0 auto; }
-.daily-update-configured-window { min-height: 25px; }
+.daily-update-configured-window { min-height: 25px; gap: 0; }
 .daily-update-configured-window span { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: baseline; gap: 4px 9px; }
 .daily-update-configured-window strong { min-width: 0; color: var(--portal-copy); font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
 .daily-update-window { min-height: 34px; margin-bottom: 0; }
@@ -234,4 +223,11 @@
 
 @media (max-width: 420px) {
   .daily-update-configured-window span { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+
+.daily-report-period-selectors label:last-child { flex: 0 0 112px; }
+.daily-report-period-selectors label:last-child select { box-sizing: border-box; width: 112px; min-width: 112px; }
+@media (max-width: 600px) {
+  .daily-report-period-selectors label:last-child { flex: 0 0 112px; }
+  .daily-report-period-selectors label:last-child select { width: 100%; min-width: 0; }
 }
