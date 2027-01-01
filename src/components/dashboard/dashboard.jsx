@@ -125,19 +125,6 @@ export default function Dashboard({ employee, records = [], organizationTimeZone
 
     <div className="dash-home-sections">
       <article className="dash-card dash-home-panel">
-        <header className="dash-home-panel-heading"><h2>Recent notifications</h2><a href="/notifications" data-app-link>View all <span aria-hidden="true">→</span></a></header>
-        {recentNotifications.length ? <div className="dash-home-list">{recentNotifications.map(item => {
-          const sentAt = formatNotificationTime(item, organizationTimeZone);
-          return <div className="dash-home-row dash-notice-row" key={item.id}>
-            <i className="dash-notice-icon" aria-hidden="true">{categoryIcon[item.kind] || "i"}</i>
-            <div className="dash-home-row-copy">
-              <div className="dash-home-row-heading"><b>{item.title || "Notification"}</b>{sentAt && <time dateTime={sentAt.value}>{sentAt.label}</time>}</div>
-              {item.body && <small>{item.body}</small>}
-            </div>
-          </div>;
-        })}</div> : <div className="dash-home-empty dash-empty-state"><span aria-hidden="true">✓</span><b>You’re all caught up</b><small>No recent notifications.</small></div>}
-      </article>
-      <article className="dash-card dash-home-panel">
         <header className="dash-home-panel-heading"><h2>Upcoming events</h2><a href="/calendar" data-app-link>Open calendar <span aria-hidden="true">→</span></a></header>
         {upcomingEvents.length ? <div className="dash-home-list">{upcomingEvents.map(event => {
           const category = event.category === "Other" ? event.customCategory || "Other" : event.category || "Company";
@@ -150,6 +137,19 @@ export default function Dashboard({ employee, records = [], organizationTimeZone
             </div>
           </div>;
         })}</div> : <div className="dash-home-empty dash-empty-state"><span aria-hidden="true">▣</span><b>No upcoming events</b><small>Published calendar events will appear here.</small></div>}
+      </article>
+      <article className="dash-card dash-home-panel">
+        <header className="dash-home-panel-heading"><h2>Recent notifications</h2><a href="/notifications" data-app-link>View all <span aria-hidden="true">→</span></a></header>
+        {recentNotifications.length ? <div className="dash-home-list">{recentNotifications.map(item => {
+          const sentAt = formatNotificationTime(item, organizationTimeZone);
+          return <div className="dash-home-row dash-notice-row" key={item.id}>
+            <i className="dash-notice-icon" aria-hidden="true">{categoryIcon[item.kind] || "i"}</i>
+            <div className="dash-home-row-copy">
+              <div className="dash-home-row-heading"><b>{item.title || "Notification"}</b>{sentAt && <time dateTime={sentAt.value}>{sentAt.label}</time>}</div>
+              {item.body && <small>{item.body}</small>}
+            </div>
+          </div>;
+        })}</div> : <div className="dash-home-empty dash-empty-state"><span aria-hidden="true">✓</span><b>You’re all caught up</b><small>No recent notifications.</small></div>}
       </article>
     </div>
     <p className="portal-disclaimer">Your attendance and calendar information is loaded from the shared ProJenius services.</p>
