@@ -86,6 +86,16 @@ function formatRequestSubmittedAt(value) {
   return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
 }
 
+function validateCorrectionRequest(date, field, time, reason) {
+  const errors = {};
+  const parsedDate = /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(`${date}T00:00:00Z`) : null;
+  if (!parsedDate || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) errors.date = "Choose a valid date.";
+  if (!["checkIn", "checkOut"].includes(field)) errors.field = "Choose check-in or check-out.";
+  if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) errors.time = "Enter a valid requested time.";
+  if (!reason.trim()) errors.reason = "Enter a reason for this request.";
+  return errors;
+}
+
 function displayLocation(location) {
   if (typeof location === "string") {
     const coordinates = location.match(/^\s*(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)\s*$/);
@@ -115,6 +125,14 @@ export default function Attendance({ records = [], notify }) {
   const [correctionRequestsError, setCorrectionRequestsError] = useState("");
   const [correctionSubmitting, setCorrectionSubmitting] = useState(false);
   const [correctionErrors, setCorrectionErrors] = useState({});
+  const [viewingCorrection, setViewingCorrection] = useState(null);
+  const [editingCorrection, setEditingCorrection] = useState(null);
+  const [editDate, setEditDate] = useState("");
+  const [editField, setEditField] = useState("checkIn");
+  const [editTime, setEditTime] = useState("");
+  const [editReason, setEditReason] = useState("");
+  const [editErrors, setEditErrors] = useState({});
+  const [editSubmitting, setEditSubmitting] = useState(false);
   const [requestDate, setRequestDate] = useState(localDateKey(new Date()));
   const [requestField, setRequestField] = useState("checkIn");
   const [requestedTime, setRequestedTime] = useState("");
@@ -127,6 +145,16 @@ export default function Attendance({ records = [], notify }) {
   useEffect(() => { let active = true; setWorkingDayConfiguration(null); setWorkingDaysLoading(true); staffApi.request(`/attendance/working-days/${month}`).then(value => active && setWorkingDayConfiguration(value)).catch(() => active && setWorkingDayConfiguration(null)).finally(() => active && setWorkingDaysLoading(false)); return () => { active = false; }; }, [month]);
   useEffect(() => { let active = true; staffApi.request("/attendance/correction-requests").then(value => active && setCorrectionRequests(Array.isArray(value) ? value : [])).catch(error => { if (active) { setCorrectionRequests([]); setCorrectionRequestsError(error.message || "Correction requests could not be loaded."); } }).finally(() => active && setCorrectionRequestsLoading(false)); return () => { active = false; }; }, []);
   useEffect(() => () => { if (photo?.url) URL.revokeObjectURL(photo.url); }, [photo]);
+  useEffect(() => {
+    if (!viewingCorrection && !editingCorrection) return undefined;
+    const closeOnEscape = event => {
+      if (event.key !== "Escape") return;
+      if (viewingCorrection) setViewingCorrection(null);
+      if (editingCorrection && !editSubmitting) setEditingCorrection(null);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [viewingCorrection, editingCorrection, editSubmitting]);
   async function reloadCorrectionRequests() {
     setCorrectionRequestsLoading(true);
     setCorrectionRequestsError("");
@@ -138,12 +166,7 @@ export default function Attendance({ records = [], notify }) {
   async function submitCorrectionRequest(event) {
     event.preventDefault();
     const trimmedReason = requestReason.trim();
-    const errors = {};
-    const parsedDate = /^\d{4}-\d{2}-\d{2}$/.test(requestDate) ? new Date(`${requestDate}T00:00:00Z`) : null;
-    if (!parsedDate || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== requestDate) errors.date = "Choose a valid date.";
-    if (!["checkIn", "checkOut"].includes(requestField)) errors.field = "Choose check-in or check-out.";
-    if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(requestedTime)) errors.time = "Enter a valid requested time.";
-    if (!trimmedReason) errors.reason = "Enter a reason for this request.";
+    const errors = validateCorrectionRequest(requestDate, requestField, requestedTime, trimmedReason);
     setCorrectionErrors(errors);
     if (Object.keys(errors).length || correctionSubmitting) return;
     setCorrectionSubmitting(true);
@@ -155,6 +178,32 @@ export default function Attendance({ records = [], notify }) {
       await reloadCorrectionRequests();
     } catch (error) { notify?.("error", error.message || "Correction request could not be sent."); }
     finally { setCorrectionSubmitting(false); }
+  }
+  function beginCorrectionEdit(item) {
+    if (item.status !== "Pending") return;
+    setEditingCorrection(item);
+    setEditDate(item.workDate || "");
+    setEditField(item.requestedValues?.checkOut ? "checkOut" : "checkIn");
+    setEditTime(item.requestedValues?.checkIn || item.requestedValues?.checkOut || "");
+    setEditReason(item.reason || "");
+    setEditErrors({});
+  }
+  async function saveCorrectionEdit(event) {
+    event.preventDefault();
+    if (!editingCorrection || editingCorrection.status !== "Pending") return;
+    const trimmedReason = editReason.trim();
+    const errors = validateCorrectionRequest(editDate, editField, editTime, trimmedReason);
+    setEditErrors(errors);
+    if (Object.keys(errors).length || editSubmitting) return;
+    setEditSubmitting(true);
+    try {
+      const requestId = editingCorrection._id || editingCorrection.id;
+      await staffApi.request(`/attendance/correction-requests/${encodeURIComponent(requestId)}`, { method: "PATCH", body: { date: editDate, requestedValues: { [editField]: editTime }, reason: trimmedReason } });
+      notify?.("success", "Correction request updated.");
+      setEditingCorrection(null);
+      await reloadCorrectionRequests();
+    } catch (error) { notify?.("error", error.message || "Correction request could not be updated."); }
+    finally { setEditSubmitting(false); }
   }
   async function viewPhoto(record) { setPhotoError(""); try { const url = await getStaffAttendancePhoto(record.id); setPhoto({ url, date: record.date }); } catch (error) { setPhotoError(error.message || "Attendance photo could not be loaded."); } }
   const monthlyRecords = useMemo(() => records.filter(record => record.date.startsWith(month)).sort((a, b) => b.date.localeCompare(a.date) || (b.checkin || "").localeCompare(a.checkin || "")), [records, month]);
@@ -185,12 +234,14 @@ export default function Attendance({ records = [], notify }) {
         <label className="attendance-correction-reason" htmlFor="attendance-correction-reason"><span className="attendance-field-label">Reason <span className="attendance-required" aria-hidden="true">*</span><span className="attendance-sr-only">(required)</span></span><textarea id="attendance-correction-reason" value={requestReason} onChange={event => { setRequestReason(event.target.value); clearCorrectionError("reason"); }} maxLength="1000" required aria-invalid={Boolean(correctionErrors.reason)} aria-describedby={correctionErrors.reason ? "attendance-correction-reason-error" : undefined} />{correctionErrors.reason && <span id="attendance-correction-reason-error" className="attendance-field-error" role="alert">{correctionErrors.reason}</span>}</label>
         <button className="portal-button-primary" type="submit" disabled={correctionSubmitting}>{correctionSubmitting ? "Submitting…" : "Submit request"}</button>
       </form>
-      <section className="attendance-my-corrections" aria-labelledby="attendance-my-corrections-heading">
-        <div className="attendance-my-corrections-heading"><div><h3 id="attendance-my-corrections-heading">My Correction Requests</h3><p>Your submitted requests, with the latest shown first.</p></div><button type="button" onClick={reloadCorrectionRequests} disabled={correctionRequestsLoading}>{correctionRequestsLoading ? "Refreshing…" : "Refresh"}</button></div>
-        {correctionRequestsError && <p className="attendance-correction-history-error" role="alert">{correctionRequestsError}</p>}
-        {correctionRequestsLoading ? <p className="attendance-correction-history-message" role="status">Loading your correction requests…</p> : sortedCorrectionRequests.length ? <div className="attendance-correction-history-wrap"><table className="attendance-correction-history"><thead><tr><th scope="col">Date</th><th scope="col">Field</th><th scope="col">Requested time</th><th scope="col">Reason</th><th scope="col">Submitted</th><th scope="col">Status</th></tr></thead><tbody>{sortedCorrectionRequests.map(item => { const requestedField = item.requestedValues?.checkIn ? "Check-in" : item.requestedValues?.checkOut ? "Check-out" : "—"; const time = item.requestedValues?.checkIn || item.requestedValues?.checkOut || "—"; return <tr key={item._id || item.id}><td data-label="Date">{formatRequestDate(item.workDate)}</td><td data-label="Field">{requestedField}</td><td data-label="Requested time">{time}</td><td data-label="Reason" className="attendance-correction-history-reason">{item.reason || "—"}{item.status === "Rejected" && item.reviewReason && <small>Review note: {item.reviewReason}</small>}</td><td data-label="Submitted">{formatRequestSubmittedAt(item.createdAt)}</td><td data-label="Status"><span className={`attendance-status attendance-status--${statusClass(item.status)}`}>{item.status || "Unknown"}</span></td></tr>; })}</tbody></table></div> : <p className="attendance-correction-history-message">You haven’t submitted any correction requests yet.</p>}
-      </section>
     </article>
+    <article className="portal-card attendance-recent attendance-my-corrections-card" aria-labelledby="attendance-my-corrections-heading">
+      <div className="attendance-my-corrections-heading"><div><h2 id="attendance-my-corrections-heading">My Correction Requests</h2><p>Your submitted requests, with the latest shown first.</p></div><button type="button" onClick={reloadCorrectionRequests} disabled={correctionRequestsLoading}>{correctionRequestsLoading ? "Refreshing…" : "Refresh"}</button></div>
+      {correctionRequestsError && <p className="attendance-correction-history-error" role="alert">{correctionRequestsError}</p>}
+      {correctionRequestsLoading ? <p className="attendance-correction-history-message" role="status">Loading your correction requests…</p> : sortedCorrectionRequests.length ? <div className="attendance-correction-history-wrap"><table className="attendance-correction-history"><thead><tr><th scope="col">Date</th><th scope="col">Field</th><th scope="col">Requested time</th><th scope="col">Reason</th><th scope="col">Submitted</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead><tbody>{sortedCorrectionRequests.map(item => { const requestedField = item.requestedValues?.checkIn ? "Check-in" : item.requestedValues?.checkOut ? "Check-out" : "—"; const time = item.requestedValues?.checkIn || item.requestedValues?.checkOut || "—"; return <tr key={item._id || item.id}><td data-label="Date">{formatRequestDate(item.workDate)}</td><td data-label="Field">{requestedField}</td><td data-label="Requested time">{time}</td><td data-label="Reason" className="attendance-correction-history-reason">{item.reason || "—"}{item.status === "Rejected" && item.reviewReason && <small>Review note: {item.reviewReason}</small>}</td><td data-label="Submitted">{formatRequestSubmittedAt(item.createdAt)}</td><td data-label="Status"><span className={`attendance-status attendance-status--${statusClass(item.status)}`}>{item.status || "Unknown"}</span></td><td data-label="Action"><span className="attendance-correction-actions"><button type="button" onClick={() => setViewingCorrection(item)}>View</button>{item.status === "Pending" && <button type="button" onClick={() => beginCorrectionEdit(item)}>Edit</button>}</span></td></tr>; })}</tbody></table></div> : <p className="attendance-correction-history-message">You haven’t submitted any correction requests yet.</p>}
+    </article>
+    {viewingCorrection && <div className="attendance-request-modal-overlay" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setViewingCorrection(null); }}><section className="attendance-request-modal" role="dialog" aria-modal="true" aria-labelledby="attendance-request-view-heading"><div className="attendance-request-modal-heading"><div><span className="portal-eyebrow">ATTENDANCE REQUEST</span><h2 id="attendance-request-view-heading">Correction request details</h2></div><button type="button" className="attendance-modal-close" onClick={() => setViewingCorrection(null)} aria-label="Close request details">×</button></div><dl className="attendance-request-details"><div><dt>Attendance date</dt><dd>{formatRequestDate(viewingCorrection.workDate)}</dd></div><div><dt>Requested field</dt><dd>{viewingCorrection.requestedValues?.checkIn ? "Check-in" : viewingCorrection.requestedValues?.checkOut ? "Check-out" : "—"}</dd></div><div><dt>Requested time</dt><dd>{viewingCorrection.requestedValues?.checkIn || viewingCorrection.requestedValues?.checkOut || "—"}</dd></div><div><dt>Submission date and time</dt><dd>{formatRequestSubmittedAt(viewingCorrection.createdAt)}</dd></div><div className="attendance-request-detail-wide"><dt>Reason</dt><dd>{viewingCorrection.reason || "—"}</dd></div><div><dt>Current status</dt><dd><span className={`attendance-status attendance-status--${statusClass(viewingCorrection.status)}`}>{viewingCorrection.status || "Unknown"}</span></dd></div>{viewingCorrection.reviewReason && <div className="attendance-request-detail-wide"><dt>Review reason/comment</dt><dd>{viewingCorrection.reviewReason}</dd></div>}</dl><div className="attendance-request-modal-footer"><button type="button" className="portal-button-primary" onClick={() => setViewingCorrection(null)}>Close</button></div></section></div>}
+    {editingCorrection && <div className="attendance-request-modal-overlay" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !editSubmitting) setEditingCorrection(null); }}><section className="attendance-request-modal attendance-request-edit-modal" role="dialog" aria-modal="true" aria-labelledby="attendance-request-edit-heading"><div className="attendance-request-modal-heading"><div><span className="portal-eyebrow">PENDING REQUEST</span><h2 id="attendance-request-edit-heading">Edit correction request</h2></div><button type="button" className="attendance-modal-close" onClick={() => setEditingCorrection(null)} disabled={editSubmitting} aria-label="Close edit request">×</button></div><form className="attendance-correction-request attendance-correction-edit-form" onSubmit={saveCorrectionEdit} noValidate><label htmlFor="attendance-edit-date"><span className="attendance-field-label">Date <span className="attendance-required" aria-hidden="true">*</span><span className="attendance-sr-only">(required)</span></span><input id="attendance-edit-date" type="date" value={editDate} onChange={event => { setEditDate(event.target.value); setEditErrors(current => ({ ...current, date: undefined })); }} required aria-invalid={Boolean(editErrors.date)} />{editErrors.date && <span className="attendance-field-error" role="alert">{editErrors.date}</span>}</label><label htmlFor="attendance-edit-field"><span className="attendance-field-label">Field <span className="attendance-required" aria-hidden="true">*</span><span className="attendance-sr-only">(required)</span></span><select id="attendance-edit-field" value={editField} onChange={event => { setEditField(event.target.value); setEditErrors(current => ({ ...current, field: undefined })); }} required aria-invalid={Boolean(editErrors.field)}><option value="checkIn">Check-in</option><option value="checkOut">Check-out</option></select>{editErrors.field && <span className="attendance-field-error" role="alert">{editErrors.field}</span>}</label><label htmlFor="attendance-edit-time"><span className="attendance-field-label">Requested time <span className="attendance-required" aria-hidden="true">*</span><span className="attendance-sr-only">(required)</span></span><input id="attendance-edit-time" type="time" value={editTime} onChange={event => { setEditTime(event.target.value); setEditErrors(current => ({ ...current, time: undefined })); }} required aria-invalid={Boolean(editErrors.time)} />{editErrors.time && <span className="attendance-field-error" role="alert">{editErrors.time}</span>}</label><label className="attendance-correction-reason" htmlFor="attendance-edit-reason"><span className="attendance-field-label">Reason <span className="attendance-required" aria-hidden="true">*</span><span className="attendance-sr-only">(required)</span></span><textarea id="attendance-edit-reason" value={editReason} onChange={event => { setEditReason(event.target.value); setEditErrors(current => ({ ...current, reason: undefined })); }} maxLength="1000" required aria-invalid={Boolean(editErrors.reason)} />{editErrors.reason && <span className="attendance-field-error" role="alert">{editErrors.reason}</span>}</label><div className="attendance-request-edit-actions"><button type="button" className="attendance-secondary-button" onClick={() => setEditingCorrection(null)} disabled={editSubmitting}>Cancel</button><button type="submit" className="portal-button-primary" disabled={editSubmitting}>{editSubmitting ? "Saving…" : "Save changes"}</button></div></form></section></div>}
     <p className="portal-disclaimer">Attendance status follows your organization&apos;s policy. A missing record does not imply an absence.</p>
   </section>;
 }
